@@ -2,20 +2,23 @@ import * as Avatar from '@/components/ui/avatar';
 
 export default function AvatarPlaceholder() {
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <div className='flex gap-6'>
       <Avatar.Root />
-      <Avatar.Root placeholderType="company" />
+      <Avatar.Root color='yellow' placeholderType='company' />
+      <Avatar.Root color='purple' />
     </div>
   );
 }
 
 export const code = `import * as Avatar from '@/components/ui/avatar';
 
-export default function AvatarPlaceholder() {
+export function AvatarPlaceholder() {
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <div className='flex gap-6'>
       <Avatar.Root />
-      <Avatar.Root placeholderType="company" />
+      <Avatar.Root color='yellow' placeholderType='company' />
+      <Avatar.Root color='purple' />
     </div>
   );
-}`;
+}
+`;

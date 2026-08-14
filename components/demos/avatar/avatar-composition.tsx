@@ -1,65 +1,73 @@
 import * as React from 'react';
 
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
-import * as AvatarPrimitive from '@/components/ui/avatar';
-import { avatarVariants } from '@/components/ui/avatar';
-import type { VariantProps } from '@/utils/tv';
+import * as AvatarPrimitives from '@/components/ui/avatar';
+import { assetPath } from '@/lib/shared';
 
-type AvatarProps = VariantProps<typeof avatarVariants> &
-  React.HTMLAttributes<HTMLDivElement> & {
-    asChild?: boolean;
-    src?: string;
-    alt?: string;
-  };
+type AvatarProps = {
+  src?: string;
+} & React.ComponentPropsWithoutRef<typeof AvatarPrimitives.Root> &
+  React.ComponentPropsWithoutRef<typeof AvatarPrimitives.Status>;
 
 const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
-  ({ src, alt, children, ...rest }, forwardedRef) => {
+  ({ src, status, ...rest }, forwardedRef) => {
     return (
-      <AvatarPrimitive.Root ref={forwardedRef} {...rest}>
-        {src ? (
-          <AvatarPrimitive.Image src={src} alt={alt} />
-        ) : (
-          children
+      <AvatarPrimitives.Root ref={forwardedRef} {...rest}>
+        {src && <AvatarPrimitives.Image src={src} />}
+        {status && (
+          <AvatarPrimitives.Indicator position='bottom'>
+            <AvatarPrimitives.Status status={status} />
+          </AvatarPrimitives.Indicator>
         )}
-      </AvatarPrimitive.Root>
+      </AvatarPrimitives.Root>
     );
   },
 );
 Avatar.displayName = 'Avatar';
 
 export default function AvatarComposition() {
-  return <Avatar src={AVATAR_IMAGES[0]} alt="" size="80" />;
+  return (
+    <Avatar
+      src={assetPath('/images/avatar/illustration/wei.png')}
+      status='online'
+      size='64'
+      color='yellow'
+    />
+  );
 }
 
 export const code = `import * as React from 'react';
 
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
-import * as AvatarPrimitive from '@/components/ui/avatar';
-import { avatarVariants } from '@/components/ui/avatar';
-import type { VariantProps } from '@/utils/tv';
+import * as AvatarPrimitives from '@/components/ui/avatar';
 
-type AvatarProps = VariantProps<typeof avatarVariants> &
-  React.HTMLAttributes<HTMLDivElement> & {
-    asChild?: boolean;
-    src?: string;
-    alt?: string;
-  };
+type AvatarProps = {
+  src?: string;
+} & React.ComponentPropsWithoutRef<typeof AvatarPrimitives.Root> &
+  React.ComponentPropsWithoutRef<typeof AvatarPrimitives.Status>;
 
 const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
-  ({ src, alt, children, ...rest }, forwardedRef) => {
+  ({ src, status, ...rest }, forwardedRef) => {
     return (
-      <AvatarPrimitive.Root ref={forwardedRef} {...rest}>
-        {src ? (
-          <AvatarPrimitive.Image src={src} alt={alt} />
-        ) : (
-          children
+      <AvatarPrimitives.Root ref={forwardedRef} {...rest}>
+        {src && <AvatarPrimitives.Image src={src} />}
+        {status && (
+          <AvatarPrimitives.Indicator position='bottom'>
+            <AvatarPrimitives.Status status={status} />
+          </AvatarPrimitives.Indicator>
         )}
-      </AvatarPrimitive.Root>
+      </AvatarPrimitives.Root>
     );
   },
 );
 Avatar.displayName = 'Avatar';
 
-export default function AvatarComposition() {
-  return <Avatar src={AVATAR_IMAGES[0]} alt="" size="80" />;
-}`;
+export function AvatarComposition() {
+  return (
+    <Avatar
+      src='/images/avatar/illustration/wei.png'
+      status='online'
+      size='64'
+      color='yellow'
+    />
+  );
+}
+`;

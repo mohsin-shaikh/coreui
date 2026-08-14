@@ -1,27 +1,87 @@
 import * as Avatar from '@/components/ui/avatar';
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
+import { assetPath } from '@/lib/shared';
 
 export default function AvatarStatus() {
   return (
-    <Avatar.Root size="80">
-      <Avatar.Image src={AVATAR_IMAGES[0]} alt="" />
-      <Avatar.Indicator>
-        <Avatar.Status status="online" />
-      </Avatar.Indicator>
-    </Avatar.Root>
+    <div className='flex w-full max-w-96 flex-wrap justify-center gap-6'>
+      <Avatar.Root>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator>
+          <Avatar.Status status='online' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator>
+          <Avatar.Status status='offline' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator>
+          <Avatar.Status status='busy' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator>
+          <Avatar.Status status='away' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator>
+          <Avatar.Status className='bg-blue-400' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+    </div>
   );
 }
 
 export const code = `import * as Avatar from '@/components/ui/avatar';
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
 
-export default function AvatarStatus() {
+export function AvatarStatus() {
   return (
-    <Avatar.Root size="80">
-      <Avatar.Image src={AVATAR_IMAGES[0]} alt="" />
-      <Avatar.Indicator>
-        <Avatar.Status status="online" />
-      </Avatar.Indicator>
-    </Avatar.Root>
+    <div className='flex w-full max-w-96 flex-wrap justify-center gap-6'>
+      <Avatar.Root>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator>
+          <Avatar.Status status='online' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator>
+          <Avatar.Status status='offline' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator>
+          <Avatar.Status status='busy' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator>
+          <Avatar.Status status='away' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator>
+          <Avatar.Status className='bg-blue-400' />
+        </Avatar.Indicator>
+      </Avatar.Root>
+    </div>
   );
-}`;
+}
+`;

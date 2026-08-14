@@ -1,13 +1,18 @@
 import Image from 'next/image';
 
 import * as Avatar from '@/components/ui/avatar';
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
+import { assetPath } from '@/lib/shared';
 
 export default function AvatarAsNextImage() {
   return (
-    <Avatar.Root size="80">
+    <Avatar.Root>
       <Avatar.Image asChild>
-        <Image src={AVATAR_IMAGES[0]} alt="" width={80} height={80} />
+        <Image
+          src={assetPath('/images/avatar/photo/arthur.jpg')}
+          alt=''
+          width={80}
+          height={80}
+        />
       </Avatar.Image>
     </Avatar.Root>
   );
@@ -16,14 +21,19 @@ export default function AvatarAsNextImage() {
 export const code = `import Image from 'next/image';
 
 import * as Avatar from '@/components/ui/avatar';
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
 
-export default function AvatarAsNextImage() {
+export function AvatarNextImage() {
   return (
-    <Avatar.Root size="80">
+    <Avatar.Root>
       <Avatar.Image asChild>
-        <Image src={AVATAR_IMAGES[0]} alt="" width={80} height={80} />
+        <Image
+          src='/images/avatar/photo/arthur.jpg'
+          alt=''
+          width={80}
+          height={80}
+        />
       </Avatar.Image>
     </Avatar.Root>
   );
-}`;
+}
+`;

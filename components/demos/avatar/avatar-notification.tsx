@@ -1,27 +1,143 @@
 import * as Avatar from '@/components/ui/avatar';
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
+import { assetPath } from '@/lib/shared';
 
 export default function AvatarNotification() {
   return (
-    <Avatar.Root size="80">
-      <Avatar.Image src={AVATAR_IMAGES[0]} alt="" />
-      <Avatar.Indicator>
-        <Avatar.Notification />
-      </Avatar.Indicator>
-    </Avatar.Root>
+    <div className='flex w-full max-w-96 flex-wrap items-center justify-center gap-6'>
+      <Avatar.Root>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='72'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='64'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='56'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='48'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='40'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='32'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='24'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='20'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+    </div>
   );
 }
 
 export const code = `import * as Avatar from '@/components/ui/avatar';
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
 
-export default function AvatarNotification() {
+export function AvatarNotification() {
   return (
-    <Avatar.Root size="80">
-      <Avatar.Image src={AVATAR_IMAGES[0]} alt="" />
-      <Avatar.Indicator>
-        <Avatar.Notification />
-      </Avatar.Indicator>
-    </Avatar.Root>
+    <div className='flex w-full max-w-96 flex-wrap items-center justify-center gap-6'>
+      <Avatar.Root>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='72'>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='64'>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='56'>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='48'>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='40'>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='32'>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='24'>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+
+      <Avatar.Root size='20'>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+        <Avatar.Indicator position='top'>
+          <Avatar.Notification />
+        </Avatar.Indicator>
+      </Avatar.Root>
+    </div>
   );
-}`;
+}
+`;

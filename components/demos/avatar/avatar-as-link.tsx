@@ -1,29 +1,25 @@
-import Link from 'next/link';
-
 import * as Avatar from '@/components/ui/avatar';
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
+import { assetPath } from '@/lib/shared';
 
 export default function AvatarAsLink() {
   return (
     <Avatar.Root asChild>
-      <Link href="#">
-        <Avatar.Image src={AVATAR_IMAGES[0]} alt="" />
-      </Link>
+      <a href='#'>
+        <Avatar.Image src={assetPath('/images/avatar/photo/arthur.jpg')} />
+      </a>
     </Avatar.Root>
   );
 }
 
-export const code = `import Link from 'next/link';
+export const code = `import * as Avatar from '@/components/ui/avatar';
 
-import * as Avatar from '@/components/ui/avatar';
-import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
-
-export default function AvatarAsLink() {
+export function AvatarAsLink() {
   return (
     <Avatar.Root asChild>
-      <Link href="#">
-        <Avatar.Image src={AVATAR_IMAGES[0]} alt="" />
-      </Link>
+      <a href='#'>
+        <Avatar.Image src='/images/avatar/photo/arthur.jpg' />
+      </a>
     </Avatar.Root>
   );
-}`;
+}
+`;
