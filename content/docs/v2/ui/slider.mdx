@@ -1,0 +1,51 @@
+---
+title: Slider
+description: Adjust a number along a track.
+---
+
+<ComponentPreview name="v2-slider-demo" />
+
+Slider in v2 uses [UI SDK](https://ui-sdk.dev) for the thumb, keyboard, and form value. CoreUI supplies the track and the thumb.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `slider.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/slider.tsx" title="components/ui/v2/slider.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+Name the thumb with `aria-label`. Arrow keys move it one step. Home and End jump to the ends.

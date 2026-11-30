@@ -1,5 +1,5 @@
 {
   "title": "Components",
   "defaultOpen": true,
-  "pages": ["tabs", "select", "switch", "checkbox", "radio"]
+  "pages": ["tabs", "select", "switch", "checkbox", "radio", "slider"]
 }
