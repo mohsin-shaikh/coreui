@@ -119,6 +119,12 @@ export const docsPageLinks: Record<string, DocsPageLink[]> = {
       href: 'https://www.radix-ui.com/primitives/docs/components/tabs',
     },
   ],
+  '/docs/v2/ui/checkbox': [
+    {
+      label: '@ui-sdk/react',
+      href: 'https://ui-sdk.dev/docs/components/checkbox',
+    },
+  ],
   '/docs/v2/ui/switch': [
     {
       label: '@ui-sdk/react',
