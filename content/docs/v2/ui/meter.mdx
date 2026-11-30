@@ -1,0 +1,104 @@
+---
+title: Meter
+description: Display a measurement within a known range, with a label and formatted value.
+---
+
+<ComponentPreview name="v2-meter-demo" />
+
+Adjust the storage slider to update its meter. The other examples show a battery percentage, API quota, and occupied seats.
+
+Meter in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/meter) for range calculations, formatting, labels, and accessibility. CoreUI supplies the label, value, track, and indicator styles.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `meter.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/meter.tsx" title="components/ui/v2/meter.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as Meter from '@/components/ui/v2/meter';
+
+<Meter.Root value={68}>
+  <div className="flex items-center justify-between gap-3">
+    <Meter.Label>Storage used</Meter.Label>
+    <Meter.Value />
+  </div>
+  <Meter.Track>
+    <Meter.Indicator />
+  </Meter.Track>
+</Meter.Root>
+```
+
+Root exposes the meter role, accessible value, and range. Label gives it a visible name, or use `aria-label` on Root. Value displays the formatted reading and is hidden from assistive technology to avoid announcing it twice. Track holds the SDK-sized Indicator.
+
+## Measurement and range
+
+Use Meter for measurements such as storage used, battery level, or account quotas. Use [Progress Bar](/docs/v2/ui/progress-bar) for a task advancing toward completion. A meter always has a numeric `value` and has no indeterminate state.
+
+`min` and `max` default to 0 and 100. The SDK clamps the fill, percentage, and `aria-valuenow` to that range. State retains the original value, and formats other than percent display the original reading. For example, `value={90}` with `max={60}` fills the track and reports an accessible numeric value of 60, while decimal formatting still displays 90.
+
+Pass a new `value` when the reading changes. Meter is a display with no value-change callback or controller. It does not add a tab stop. The demo's separate Slider updates application state through its change callback, and the meter follows that state.
+
+## Formatting and accessible text
+
+The default percentage represents the value's position between the bounds. Use `format` with `Intl.NumberFormat` options for units, decimal precision, or currency, or a function for custom text. Set `locale` for a specific language; otherwise the SDK reads the page's language after mounting, with the browser's language as a fallback. Initial server and client rendering use English until then.
+
+```tsx
+<Meter.Root
+  value={125}
+  max={250}
+  format={(value) => value + ' GB / 250 GB'}
+  getValueLabel={(value, details) => value + ' of 250 gigabytes used, ' + details.percent + '%'}
+>
+  <Meter.Label>Storage used</Meter.Label>
+  <Meter.Value />
+  <Meter.Track><Meter.Indicator /></Meter.Track>
+</Meter.Root>
+```
+
+`getValueLabel` supplies `aria-valuetext` when the visible number needs more context. It receives the reading and details containing `formatted`, `percent`, `min`, and `max`. Value accepts custom children or a render function with `value`, `percent`, and `text`; use `format` or `getValueLabel` to keep accessible text aligned with custom content.
+
+## Color and customization
+
+Root accepts `color="blue"`, `red`, `orange`, or `green`; blue is the default. Colors use CoreUI tokens through `--meter-fill`. Choose the color for the meaning of your measurement; the wrapper does not infer thresholds or status from a number.
+
+All five parts forward refs, `render`, and state-based classes and styles. Every part exposes `value` and `percent`, while Value adds formatted `text`. The SDK supplies `--meter-value` on Root and the indicator's width. The fill transitions on changes and respects reduced motion. Direction inherits from the page, including right-to-left layouts.
+
+Meters are readable in agent snapshots and expose no editing actions. An agent changes a reading through the application control responsible for it, such as the Slider in the demo.
