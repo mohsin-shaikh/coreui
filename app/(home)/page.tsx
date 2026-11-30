@@ -51,13 +51,19 @@ export default function HomePage() {
         {description}
       </p>
 
-      <div className="mt-8 flex justify-center">
+      <div className="mt-8 flex flex-col items-center gap-4">
         <FancyButton.Root asChild>
           <Link href="/docs/v0.1/introduction">
             Get started
             <FancyButton.Icon as={RiArrowRightLine} />
           </Link>
         </FancyButton.Root>
+        <Link
+          href="/docs/v2/introduction"
+          className="text-fd-muted-foreground hover:text-fd-foreground text-sm"
+        >
+          Preview v2
+        </Link>
       </div>
 
       <hr className="border-fd-border mt-12" />

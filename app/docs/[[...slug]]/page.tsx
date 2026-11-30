@@ -14,9 +14,19 @@ import { createRelativeLink } from 'fumadocs-ui/mdx';
 
 const defaultDocsPath = '/docs/v0.1/introduction';
 
+const versionIndexRedirects: Record<string, string> = {
+  'v0.1': '/docs/v0.1/introduction',
+  v2: '/docs/v2/introduction',
+};
+
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
   if (!params.slug?.length) redirect(defaultDocsPath);
+
+  if (params.slug.length === 1) {
+    const destination = versionIndexRedirects[params.slug[0]];
+    if (destination) redirect(destination);
+  }
 
   const page = source.getPage(params.slug);
   if (!page) notFound();
