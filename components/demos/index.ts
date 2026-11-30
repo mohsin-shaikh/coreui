@@ -570,6 +570,7 @@ import V2FileInputDemo, { code as v2FileInputDemoCode } from './v2/file-input-de
 import V2ToastDemo, { code as v2ToastDemoCode } from './v2/toast-demo';
 import V2CalendarDemo, { code as v2CalendarDemoCode } from './v2/calendar-demo';
 import V2DateInputDemo, { code as v2DateInputDemoCode } from './v2/date-input-demo';
+import V2TimeInputDemo, { code as v2TimeInputDemoCode } from './v2/time-input-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1613,6 +1614,10 @@ export const Index: Record<
   'v2-collapsible-demo': {
     component: V2CollapsibleDemo,
     code: v2CollapsibleDemoCode,
+  },
+  'v2-time-input-demo': {
+    component: V2TimeInputDemo,
+    code: v2TimeInputDemoCode,
   },
   'v2-date-input-demo': {
     component: V2DateInputDemo,

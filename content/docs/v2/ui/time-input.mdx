@@ -1,0 +1,110 @@
+---
+title: Time Input
+description: Enter a time in accessible segments, with 12-hour or 24-hour clocks and form validation.
+---
+
+<ComponentPreview name="v2-time-input-demo" />
+
+Edit the meeting time, then save or reset the form. It accepts times from 9:00 AM to 5:00 PM. The second example uses a 24-hour clock with seconds. Saving only updates this demo.
+
+Time Input in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/time-input) for segmented editing, locale formatting, keyboard navigation, validation, and form integration. CoreUI supplies the field box and segment styles.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `time-input.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/time-input.tsx" title="components/ui/v2/time-input.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as TimeInput from '@/components/ui/v2/time-input';
+import * as Field from '@/components/ui/v2/field';
+
+<Field.Root>
+  <Field.Label>Meeting time</Field.Label>
+  <TimeInput.Root name="meeting" locale="en-US" hourCycle={12} defaultValue="09:30" required />
+  <Field.Description>Enter the hour, minute, and AM or PM.</Field.Description>
+  <Field.Error />
+</Field.Root>
+```
+
+Root supplies styled segments automatically. Editable segments are inputs; separators are text spans. Field labels the group, connects the description and error, and focuses the first segment when its label is pressed.
+
+## Values and clocks
+
+Values are always 24-hour strings such as `"14:30"`, even when the field displays 2:30 PM. A value is `null` while empty or partly entered. It represents a time of day without a date or time zone.
+
+Use `defaultValue` for an uncontrolled input, or `value` with `onValueChange(value, details)` for application state. `details.cancel()` refuses a change. Keep application state in this callback so controller and agent edits update it too.
+
+`locale` determines the clock and labels; set it explicitly for predictable server markup. `hourCycle={12}` or `{24}` overrides the clock. The default granularity is `"minute"`; use `"hour"` to show only hours or `"second"` to add seconds.
+
+```tsx
+<TimeInput.Root aria-label="Precise time" locale="en-GB"
+  hourCycle={24} granularity="second" defaultValue="14:30:15" />
+```
+
+## Bounds, forms, and states
+
+`min` and `max` take 24-hour values such as `"09:00"` and `"17:00"`. A value outside them is invalid and prevents form submission. Use Field.Error to show the validation message.
+
+Set `name` to submit the time. An empty or partial time submits an empty string. Partial values and required empty values block submission. Enter submits its form. Reset restores `defaultValue` and reports the `reset` reason. Set `form` to associate an external form.
+
+`disabled` prevents interaction and submission, including through a disabled fieldset. `readOnly` keeps the value available without edits. Invalid, empty, disabled, read-only, and required states are exposed through SDK data attributes.
+
+## Keyboard and paste
+
+Digits fill each segment, then advance when complete; typing a separator advances too. Arrow Left and Arrow Right move between segments, while Tab moves through them and out. Arrow Up and Arrow Down step a segment; Home and End choose its bounds. Backspace or Delete clears a segment; Backspace on an empty one moves back. A or P changes AM or PM on a 12-hour clock.
+
+Paste a complete time into any segment. Segment names, numeric bounds, and the day period come from the SDK. Application values remain in 24-hour format.
+
+## Controllers and customization
+
+`createTimeInputController()` exposes `getValue`, `setValue`, `clear`, and `focus(segment?)`. Pass it to Root as `controller`. Writes run the same change callback as editing.
+
+```tsx
+<TimeInput.Root aria-label="Start time" locale="en-US">
+  {({ segments }) => segments.map((segment) => (
+    <TimeInput.Segment key={segment.key} segment={segment} />
+  ))}
+</TimeInput.Root>
+```
+
+Root and Segment preserve refs, `render`, and state-based class and style callbacks. Editable segments render inputs; literals render spans and accept replacement text. Keep stable `segment.key` keys in custom renderers.
+
+`TimeInputController`, `TimeInputGranularity`, `TimeInputSegmentData`, `TimeInputSegmentType`, and `HourCycle` are re-exported.
