@@ -1,0 +1,79 @@
+---
+title: Rating
+description: Choose a star rating or display a read-only average.
+---
+
+<ComponentPreview name="v2-rating-demo" />
+
+Rating in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/rating) for selection, hover previews, keyboard navigation, and form values. CoreUI supplies its existing star icons, partial fill, and focus rings.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `rating.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/rating.tsx" title="components/ui/v2/rating.tsx" />
+  </Step>
+  <Step>
+    ### Copy the shared star icons and check the import paths.
+
+    The component imports `SVGStarFill` and `SVGStarLine` from the existing CoreUI icon file:
+
+    <ComponentSource src="components/ui/svg-rating-icons.tsx" title="components/ui/svg-rating-icons.tsx" />
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as Rating from '@/components/ui/v2/rating';
+
+<Rating.Root aria-label="Rate your experience" defaultValue={3} />
+```
+
+`Root` supplies one star template, which UI SDK repeats for the `max` score (five by default). To customize the icon or its size, put one `Item` inside the root; do not map an item for every star.
+
+Name an interactive rating with `aria-label`, or use a UI SDK Field label. Tab enters on the selected score, arrow keys change it, and the next Tab leaves. Arrow keys stop at the ends unless `loop` is set. Set `step={0.5}` for half stars; each half has its own named radio.
+
+Use `defaultValue` for an initial score, or `value` with `onValueChange` for controlled state. `null` means no score. Set `deselectable` to clear the current score by pressing it again or pressing Space. Hover previews change the displayed stars without changing the saved score. Partial fill follows UI SDK's `--rating-fill`, including in right-to-left layouts.
+
+## Read-only and disabled
+
+Use `readOnly` to display an average such as `value={4.2}`. It becomes one accessible image and accepts arbitrary fractional values. Use `getValueLabel` to include both the context and score in its name, as in the demo; an `aria-label` would replace that name.
+
+Set `disabled` to prevent selection and focus. Disabled ratings submit nothing. Read-only ratings keep their score and do not offer interactive radios.
+
+## Forms
+
+Add `name` to submit the selected score as a single form value. `required` blocks submission until a score is chosen, and a form reset restores `defaultValue`. Use `form` to associate a rating with a form elsewhere on the page.
+
+`getValueLabel` also names the individual scores, and `max` changes the number of stars. Both parts support `render`, refs, and state-based classes. An item's children function receives its `fill`, `checked`, and `highlighted` state for custom content. Call `details.cancel()` inside `onValueChange` to reject a change.

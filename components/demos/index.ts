@@ -546,6 +546,7 @@ import V2ProgressBarDemo, { code as v2ProgressBarDemoCode } from './v2/progress-
 import V2PaginationDemo, { code as v2PaginationDemoCode } from './v2/pagination-demo';
 import V2ProgressCircleDemo, { code as v2ProgressCircleDemoCode } from './v2/progress-circle-demo';
 import V2AvatarDemo, { code as v2AvatarDemoCode } from './v2/avatar-demo';
+import V2RatingDemo, { code as v2RatingDemoCode } from './v2/rating-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1577,6 +1578,10 @@ export const Index: Record<
   'v2-avatar-demo': {
     component: V2AvatarDemo,
     code: v2AvatarDemoCode,
+  },
+  'v2-rating-demo': {
+    component: V2RatingDemo,
+    code: v2RatingDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,
