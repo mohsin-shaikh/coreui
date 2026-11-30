@@ -550,6 +550,7 @@ import V2RatingDemo, { code as v2RatingDemoCode } from './v2/rating-demo';
 import V2DividerDemo, { code as v2DividerDemoCode } from './v2/divider-demo';
 import V2CollapsibleDemo, { code as v2CollapsibleDemoCode } from './v2/collapsible-demo';
 import V2LabelDemo, { code as v2LabelDemoCode } from './v2/label-demo';
+import V2FieldDemo, { code as v2FieldDemoCode } from './v2/field-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1593,6 +1594,10 @@ export const Index: Record<
   'v2-collapsible-demo': {
     component: V2CollapsibleDemo,
     code: v2CollapsibleDemoCode,
+  },
+  'v2-field-demo': {
+    component: V2FieldDemo,
+    code: v2FieldDemoCode,
   },
   'v2-label-demo': {
     component: V2LabelDemo,

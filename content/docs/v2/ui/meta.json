@@ -1,5 +1,5 @@
 {
   "title": "Components",
   "defaultOpen": true,
-  "pages": ["tabs", "select", "switch", "checkbox", "radio", "slider", "input", "textarea", "tooltip", "popover", "dialog", "dropdown", "drawer", "accordion", "button", "button-group", "segmented-control", "digit-input", "progress-bar", "pagination", "progress-circle", "avatar", "rating", "divider", "collapsible", "label"]
+  "pages": ["tabs", "select", "switch", "checkbox", "radio", "slider", "input", "textarea", "tooltip", "popover", "dialog", "dropdown", "drawer", "accordion", "button", "button-group", "segmented-control", "digit-input", "progress-bar", "pagination", "progress-circle", "avatar", "rating", "divider", "collapsible", "label", "field"]
 }
