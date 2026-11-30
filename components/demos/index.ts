@@ -524,6 +524,7 @@ import SegmentedControlRounded, {
 import TabMenuHorizontalDemo, {
   code as tabMenuHorizontalDemoCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-demo';
+import TabsDemo, { code as tabsDemoCode } from './v2/tabs-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1467,6 +1468,10 @@ export const Index: Record<
   'tab-menu-horizontal-demo': {
     component: TabMenuHorizontalDemo,
     code: tabMenuHorizontalDemoCode,
+  },
+  'tabs-demo': {
+    component: TabsDemo,
+    code: tabsDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,

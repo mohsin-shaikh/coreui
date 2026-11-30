@@ -119,6 +119,12 @@ export const docsPageLinks: Record<string, DocsPageLink[]> = {
       href: 'https://www.radix-ui.com/primitives/docs/components/tabs',
     },
   ],
+  '/docs/v2/ui/tabs': [
+    {
+      label: '@ui-sdk/react',
+      href: 'https://ui-sdk.dev/docs/components/tabs',
+    },
+  ],
   '/docs/v0.1/ui/tab-menu-horizontal': [
     {
       label: '@radix-ui/react-tabs',

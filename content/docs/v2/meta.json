@@ -3,5 +3,5 @@
   "description": "CoreUI documentation for v2",
   "root": true,
   "pagesIndex": "index",
-  "pages": ["(getting-started)"]
+  "pages": ["(getting-started)", "---", "ui"]
 }
