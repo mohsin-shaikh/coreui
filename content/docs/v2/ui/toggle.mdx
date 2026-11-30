@@ -1,0 +1,93 @@
+---
+title: Toggle
+description: Keep buttons pressed individually or in groups with keyboard navigation.
+---
+
+<ComponentPreview name="v2-toggle-demo" />
+
+Toggle in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/toggle) for pressed states, selection, disabled behavior, and keyboard navigation. CoreUI supplies the spacing, pressed colors, focus ring, and icon styling.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `toggle.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/toggle.tsx" title="components/ui/v2/toggle.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as Toggle from '@/components/ui/v2/toggle';
+
+<Toggle.Root defaultPressed>Pin document</Toggle.Root>
+```
+
+`Root` renders a native button with `aria-pressed`. Keep its label the same in both states, so assistive technology can announce the change. It always uses `type="button"` and does not submit a form. Toggles do not contribute values to form data; use Checkbox or Radio for form choices.
+
+Use `defaultPressed` for an uncontrolled toggle, or `pressed` with `onPressedChange(pressed, details)` to control it. `details.cancel()` refuses a change. The demo's controlled toggle updates the document's pin status.
+
+## Groups
+
+```tsx
+<Toggle.Group multiple aria-label="Text formatting" defaultValue={['bold']}>
+  <Toggle.Root value="bold">Bold</Toggle.Root>
+  <Toggle.Root value="italic">Italic</Toggle.Root>
+  <Toggle.Root value="underline">Underline</Toggle.Root>
+</Toggle.Group>
+```
+
+Give every group an accessible name and each child a stable `value`. The group's value is always an array of strings in document order, even for single selection. `multiple` allows several pressed toggles. Without it, pressing one unpresses the others. Pair `deselectable={false}` with an initial value to keep one selected.
+
+Use `defaultValue`, or `value` with `onValueChange(value, details)` for a controlled group. The group owns its children's pressed states. In the demo, formatting and alignment update the text sample through these callbacks.
+
+## Keyboard and direction
+
+A group has one Tab stop. Left and Right move focus between horizontal items; `orientation="vertical"` uses Up and Down. Arrow keys move focus without changing selection. Space or Enter changes the focused toggle. Home and End move to the first and last item. Set `loop={false}` to stop at the ends.
+
+Horizontal arrow keys follow the page's text direction. Use Radio or Segmented Control when moving with the arrow keys should immediately select an option.
+
+## Disabled toggles
+
+A standalone disabled toggle uses native `disabled` and leaves the Tab order. `focusableWhenDisabled` keeps it focusable with `aria-disabled`; it still ignores presses. Disabled items in groups stay reachable with arrow keys and ignore presses. Disabling the group disables all its items while keeping the group discoverable.
+
+## Icons and custom rendering
+
+Wrap an icon in `Icon` to hide it from assistive technology and size it consistently. An icon-only toggle needs an `aria-label`. Set `mirror` on directional icons to flip them in right-to-left layouts.
+
+All three parts support refs, `render`, and state-based classes and styles. Root's state exposes `pressed` and `disabled`, and Group's state exposes its value and orientation. `Root` and `Group` also accept state-based children.
+
+`createToggleController` and `createToggleGroupController` are re-exported for programmatic changes and focus. Their changes use the same callbacks and cancellation rules as a user press.
