@@ -558,6 +558,7 @@ import V2ScrollAreaDemo, { code as v2ScrollAreaDemoCode } from './v2/scroll-area
 import V2ToolbarDemo, { code as v2ToolbarDemoCode } from './v2/toolbar-demo';
 import V2AlertDialogDemo, { code as v2AlertDialogDemoCode } from './v2/alert-dialog-demo';
 import V2ListboxDemo, { code as v2ListboxDemoCode } from './v2/listbox-demo';
+import V2AutocompleteDemo, { code as v2AutocompleteDemoCode } from './v2/autocomplete-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1601,6 +1602,10 @@ export const Index: Record<
   'v2-collapsible-demo': {
     component: V2CollapsibleDemo,
     code: v2CollapsibleDemoCode,
+  },
+  'v2-autocomplete-demo': {
+    component: V2AutocompleteDemo,
+    code: v2AutocompleteDemoCode,
   },
   'v2-listbox-demo': {
     component: V2ListboxDemo,
