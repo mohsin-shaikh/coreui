@@ -34,7 +34,7 @@ function Root({
   return (
     <CheckboxRoot
       className={cn(
-        'relative inline-flex size-5 shrink-0 items-center justify-center rounded bg-bg-soft-200 outline-none',
+        'relative inline-flex size-4 shrink-0 items-center justify-center rounded bg-bg-soft-200 outline-none',
         'transition duration-200 ease-out',
         'before:absolute before:inset-[1.5px] before:rounded-[2.6px] before:bg-bg-white-0 before:shadow-regular-xs before:transition before:duration-200',
         'hover:bg-bg-sub-300',
