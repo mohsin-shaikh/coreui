@@ -538,6 +538,7 @@ import V2DialogDemo, { code as v2DialogDemoCode } from './v2/dialog-demo';
 import V2DropdownDemo, { code as v2DropdownDemoCode } from './v2/dropdown-demo';
 import V2DrawerDemo, { code as v2DrawerDemoCode } from './v2/drawer-demo';
 import V2AccordionDemo, { code as v2AccordionDemoCode } from './v2/accordion-demo';
+import V2ButtonDemo, { code as v2ButtonDemoCode } from './v2/button-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1537,6 +1538,10 @@ export const Index: Record<
   'v2-accordion-demo': {
     component: V2AccordionDemo,
     code: v2AccordionDemoCode,
+  },
+  'v2-button-demo': {
+    component: V2ButtonDemo,
+    code: v2ButtonDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,

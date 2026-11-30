@@ -1,0 +1,51 @@
+---
+title: Button
+description: Run an action from a primary button.
+---
+
+<ComponentPreview name="v2-button-demo" />
+
+Button in v2 uses [UI SDK](https://ui-sdk.dev) for the press, the pending state, and keeping a disabled button reachable. CoreUI supplies the primary filled look.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `button.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/button.tsx" title="components/ui/v2/button.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+The label is the button’s name. Return a promise from `onClick` to hold the button until the action finishes. Stroke, ghost, and the other sizes stay in v0.1.
