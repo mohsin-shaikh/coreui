@@ -526,6 +526,7 @@ import TabMenuHorizontalDemo, {
 } from './tab-menu-horizontal/tab-menu-horizontal-demo';
 import TabsDemo, { code as tabsDemoCode } from './v2/tabs-demo';
 import V2SelectDemo, { code as v2SelectDemoCode } from './v2/select-demo';
+import V2SwitchDemo, { code as v2SwitchDemoCode } from './v2/switch-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1477,6 +1478,10 @@ export const Index: Record<
   'v2-select-demo': {
     component: V2SelectDemo,
     code: v2SelectDemoCode,
+  },
+  'v2-switch-demo': {
+    component: V2SwitchDemo,
+    code: v2SwitchDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,
