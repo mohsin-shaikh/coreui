@@ -7,6 +7,16 @@ declare global {
 
 globalThis.__UI_SDK_STRICT__ = true;
 
+// jsdom omits ClipboardEvent; UI SDK checks its constructor when it loads.
+globalThis.ClipboardEvent ??= class ClipboardEvent extends Event {
+  readonly clipboardData: DataTransfer | null;
+
+  constructor(type: string, init: ClipboardEventInit = {}) {
+    super(type, init);
+    this.clipboardData = init.clipboardData ?? null;
+  }
+};
+
 HTMLElement.prototype.showPopover = function () {};
 HTMLElement.prototype.hidePopover = function () {};
 Element.prototype.getAnimations = () => [];

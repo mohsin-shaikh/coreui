@@ -541,6 +541,7 @@ import V2AccordionDemo, { code as v2AccordionDemoCode } from './v2/accordion-dem
 import V2ButtonDemo, { code as v2ButtonDemoCode } from './v2/button-demo';
 import V2ButtonGroupDemo, { code as v2ButtonGroupDemoCode } from './v2/button-group-demo';
 import V2SegmentedControlDemo, { code as v2SegmentedControlDemoCode } from './v2/segmented-control-demo';
+import V2DigitInputDemo, { code as v2DigitInputDemoCode } from './v2/digit-input-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1552,6 +1553,10 @@ export const Index: Record<
   'v2-segmented-control-demo': {
     component: V2SegmentedControlDemo,
     code: v2SegmentedControlDemoCode,
+  },
+  'v2-digit-input-demo': {
+    component: V2DigitInputDemo,
+    code: v2DigitInputDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,
