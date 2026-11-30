@@ -555,6 +555,7 @@ import V2NumberInputDemo, { code as v2NumberInputDemoCode } from './v2/number-in
 import V2PasswordInputDemo, { code as v2PasswordInputDemoCode } from './v2/password-input-demo';
 import V2ToggleDemo, { code as v2ToggleDemoCode } from './v2/toggle-demo';
 import V2ScrollAreaDemo, { code as v2ScrollAreaDemoCode } from './v2/scroll-area-demo';
+import V2ToolbarDemo, { code as v2ToolbarDemoCode } from './v2/toolbar-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1598,6 +1599,10 @@ export const Index: Record<
   'v2-collapsible-demo': {
     component: V2CollapsibleDemo,
     code: v2CollapsibleDemoCode,
+  },
+  'v2-toolbar-demo': {
+    component: V2ToolbarDemo,
+    code: v2ToolbarDemoCode,
   },
   'v2-scroll-area-demo': {
     component: V2ScrollAreaDemo,
