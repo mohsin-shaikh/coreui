@@ -5,6 +5,8 @@ description: Search commands, run actions, and navigate nested command pages.
 
 <ComponentPreview name="v2-command-demo" />
 
+Click **Open command menu** to open the palette. Running an action closes it and returns focus to the opening button. Close it with the top-right close icon or Escape; opening it again starts with an empty search on the first page.
+
 Command in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/command) for filtering, keyboard navigation, shortcuts, action execution, and nested pages. CoreUI supplies the search frame, command surface, groups, match styling, and shortcut hints.
 
 ## Installation
@@ -79,7 +81,7 @@ Root renders the command surface. Give it a name for agents and give Input an ac
 
 Typing filters commands with the SDK's fuzzy matching. ItemText marks matched segments; `keywords` adds alternative search terms. Root's `filter` accepts `contains`, `startsWith`, a custom function, or `false` for externally filtered results. Render options with these styled parts to keep the CoreUI appearance.
 
-The list stays open. Up and Down move the highlight while focus stays in Input; Enter runs the highlighted command. Disabled items are skipped and cannot run. `autoHighlight={false}` waits for navigation instead of highlighting the first available command. Highlighted commands have a visible ring, and the list scrolls to keep them visible.
+While the palette is open, the list stays visible. Up and Down move the highlight while focus stays in Input; Enter runs the highlighted command. Disabled items are skipped and cannot run. `autoHighlight={false}` waits for navigation instead of highlighting the first available command. Highlighted commands have a visible ring, and the list scrolls to keep them visible.
 
 Group and GroupLabel name related commands. Separator divides groups, and groups and separators disappear when filtering leaves them empty. Place Empty and Status outside List. Empty has default text or accepts custom content; Status accepts a render function for result counts or loading messages.
 

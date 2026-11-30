@@ -1,22 +1,35 @@
 import { createRef, useState } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createAgent } from '@ui-sdk/react/agent';
 import { expect, test, vi } from 'vitest';
 
 import CommandDemo from '@/components/demos/v2/command-demo';
 import * as Command from '@/components/ui/v2/command';
-import * as Dialog from '@/components/ui/v2/dialog';
 
 const agent = createAgent();
 const input = () => screen.getByRole<HTMLInputElement>('combobox', { name: 'Find a command' });
 const item = (name: string) => screen.getByRole('option', { name });
 const result = () => screen.getByRole('status', { name: 'Command result' }).textContent;
-
-test('demo names the search, groups, commands, and reset control with decorative icons and shortcut hints', async () => {
-  const user = userEvent.setup();
+const trigger = () => screen.getByRole('button', { name: 'Open command menu' });
+async function openMenu(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(trigger());
+  await screen.findByRole('dialog', { name: 'Command palette' });
+  await waitFor(() => expect(document.activeElement).toBe(input()));
+}
+async function openDemo(user: ReturnType<typeof userEvent.setup>) {
   render(<CommandDemo />);
+  await openMenu(user);
+}
+async function expectClosed() {
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  expect(document.activeElement).toBe(trigger());
+}
+
+test('demo names the search and icon close control, keeps keyboard hints, and omits the search summary and reset button', async () => {
+  const user = userEvent.setup();
+  await openDemo(user);
   const list = screen.getByRole('listbox');
   expect(input().getAttribute('aria-controls')).toBe(list.id);
   expect(input().getAttribute('aria-expanded')).toBe('true');
@@ -27,38 +40,41 @@ test('demo names the search, groups, commands, and reset control with decorative
   expect(screen.getByRole('group', { name: 'Workspace' })).toBeTruthy();
   expect(screen.getByRole('group', { name: 'Preferences' })).toBeTruthy();
   expect(screen.getAllByRole('option')).toHaveLength(5);
-  expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Reset command menu' }).type).toBe('button');
+  const close = screen.getByRole<HTMLButtonElement>('button', { name: 'Close command menu' });
+  expect(close.type).toBe('button');
+  expect(close.textContent).toBe('');
+  expect(close.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+  expect(close.parentElement).toBe(input().parentElement);
+  expect(screen.queryByRole('button', { name: 'Reset command menu' })).toBeNull();
+  expect(screen.queryByText(/^Search:/)).toBeNull();
+  expect(screen.getByText('↑ ↓ Navigate · Enter Run · Esc Clear or go back')).toBeTruthy();
   expect(item('Create document').hasAttribute('aria-disabled')).toBe(false);
   expect(item('Create document').getAttribute('aria-keyshortcuts')?.toLowerCase()).toContain('shift');
   expect(item('Create document').querySelector('[data-slot="command-shortcut"]')?.textContent).toMatch(/N/i);
   expect(item('Create document').querySelector('[data-slot="command-item-icon"]')?.getAttribute('aria-hidden')).toBe('true');
   for (const option of screen.getAllByRole('option')) expect(option.tabIndex).toBe(-1);
-  await user.tab();
   expect(document.activeElement).toBe(input());
 });
 
-test('pointer actions report their values, disabled commands cannot run, and reset clears state and restores search focus', async () => {
+test('pointer actions report their values, disabled commands cannot run, and reopening restores search focus', async () => {
   const user = userEvent.setup();
-  render(<CommandDemo />);
+  await openDemo(user);
   expect(item('Export workspace').getAttribute('aria-disabled')).toBe('true');
   await user.click(item('Export workspace'));
   expect(result()).toBe('No action run yet.');
   for (const label of ['Create document', 'Open calendar', 'Edit profile']) {
     await user.click(item(label));
     expect(result()).toBe('Ran ' + label + '.');
+    await expectClosed();
+    await openMenu(user);
   }
-  await user.type(input(), 'profile');
-  expect(screen.getByText('Search: profile')).toBeTruthy();
-  await user.click(screen.getByRole('button', { name: 'Reset command menu' }));
   expect(input().value).toBe('');
-  expect(screen.getByText('Search: All commands')).toBeTruthy();
-  expect(result()).toBe('No action run yet.');
   expect(document.activeElement).toBe(input());
 });
 
 test('arrow navigation stays in the search, skips disabled commands, moves both ways, and Enter runs the highlight', async () => {
   const user = userEvent.setup();
-  render(<CommandDemo />);
+  await openDemo(user);
   await user.click(input());
   await waitFor(() => expect(input().getAttribute('aria-activedescendant')).toBe(item('Create document').id));
   await user.keyboard('{ArrowDown}');
@@ -66,14 +82,13 @@ test('arrow navigation stays in the search, skips disabled commands, moves both 
   await user.keyboard('{ArrowDown}');
   expect(input().getAttribute('aria-activedescendant')).toBe(item('Choose appearance').id);
   await user.keyboard('{ArrowUp}{Enter}');
-  expect(item('Open calendar').hasAttribute('data-highlighted')).toBe(true);
   expect(result()).toBe('Ran Open calendar.');
-  expect(document.activeElement).toBe(input());
+  await expectClosed();
 });
 
 test('filtering marks matches, keywords find commands, empty state is outside the list, and Escape clears the query', async () => {
   const user = userEvent.setup();
-  render(<CommandDemo />);
+  await openDemo(user);
   await user.type(input(), 'prof');
   expect(screen.getAllByRole('option')).toHaveLength(1);
   expect(item('Edit profile').querySelector('mark')?.textContent).toBe('prof');
@@ -94,9 +109,9 @@ test('filtering marks matches, keywords find commands, empty state is outside th
   expect(document.activeElement).toBe(input());
 });
 
-test('nested pages run every appearance choice, Return and Backspace restore the previous query, and reset returns to the first page', async () => {
+test('nested pages run every appearance choice, Return and Backspace restore the previous query, and reopening returns to the first page', async () => {
   const user = userEvent.setup();
-  render(<CommandDemo />);
+  await openDemo(user);
   await user.type(input(), 'appearance');
   await user.keyboard('{Enter}');
   expect(screen.getByText('Appearance options')).toBeTruthy();
@@ -105,6 +120,10 @@ test('nested pages run every appearance choice, Return and Backspace restore the
   for (const label of ['Light appearance', 'Dark appearance', 'System appearance']) {
     await user.click(item(label));
     expect(result()).toBe('Ran ' + label + '.');
+    await expectClosed();
+    await openMenu(user);
+    await user.type(input(), 'appearance');
+    await user.keyboard('{Enter}');
   }
   await user.click(item('Return to workspace'));
   expect(input().value).toBe('appearance');
@@ -114,7 +133,9 @@ test('nested pages run every appearance choice, Return and Backspace restore the
   expect(input().value).toBe('appearance');
   expect(screen.getByText('Workspace commands')).toBeTruthy();
   await user.keyboard('{Enter}');
-  await user.click(screen.getByRole('button', { name: 'Reset command menu' }));
+  await user.click(screen.getByRole('button', { name: 'Close command menu' }));
+  await expectClosed();
+  await openMenu(user);
   expect(screen.getByText('Workspace commands')).toBeTruthy();
   expect(input().value).toBe('');
   expect(document.activeElement).toBe(input());
@@ -122,7 +143,7 @@ test('nested pages run every appearance choice, Return and Backspace restore the
 
 test('Escape clears nested search before returning to the parent and shortcuts run commands even when search hides them', async () => {
   const user = userEvent.setup();
-  render(<CommandDemo />);
+  await openDemo(user);
   await user.click(item('Choose appearance'));
   await user.type(input(), 'dark');
   await user.keyboard('{Escape}');
@@ -134,8 +155,11 @@ test('Escape clears nested search before returning to the parent and shortcuts r
   expect(screen.queryByRole('option', { name: 'Edit profile' })).toBeNull();
   await user.keyboard('{Control>}{Shift>}e{/Shift}{/Control}');
   expect(result()).toBe('Ran Edit profile.');
+  await expectClosed();
+  await openMenu(user);
   await user.keyboard('{Control>}{Shift>}n{/Shift}{/Control}');
   expect(result()).toBe('Ran Create document.');
+  await expectClosed();
 });
 
 test('controlled highlight, query, and pages use the controller and callbacks, including cancellation', async () => {
@@ -213,58 +237,62 @@ test('refs, render, state classes, custom empty content, shortcut text, and stat
   expect(empty.current?.classList.contains('custom-empty')).toBe(true);
 });
 
-test('Command composes with the existing Dialog and returns focus after a command or dismissal', async () => {
+test('demo opens only on request, closes from its button or Escape, and resets search and pages when reopened', async () => {
   const user = userEvent.setup();
-  const action = vi.fn();
-  function Palette() {
-    const [open, setOpen] = useState(false);
-    return <Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Trigger>Open palette</Dialog.Trigger><Dialog.Backdrop /><Dialog.Content>
-      <Dialog.Title>Quick actions</Dialog.Title><Command.Root onAction={(value) => { action(value); setOpen(false); }}><Command.Input aria-label="Search palette" /><Command.List><Command.Item value="document">Create note</Command.Item></Command.List></Command.Root>
-      <Dialog.Close>Dismiss palette</Dialog.Close>
-    </Dialog.Content></Dialog.Root>;
-  }
-  render(<Palette />);
-  const trigger = screen.getByRole('button', { name: 'Open palette' });
-  await user.click(trigger);
-  const dialog = await screen.findByRole('dialog', { name: 'Quick actions' });
-  await waitFor(() => expect(document.activeElement).toBe(within(dialog).getByRole('combobox', { name: 'Search palette' })));
-  await user.keyboard('{Enter}');
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-  expect(action).toHaveBeenCalledWith('document');
-  expect(document.activeElement).toBe(trigger);
-  await user.click(trigger);
-  await user.click(await screen.findByRole('button', { name: 'Dismiss palette' }));
-  await waitFor(() => expect(document.activeElement).toBe(trigger));
+  render(<CommandDemo />);
   expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.queryByRole('combobox')).toBeNull();
+  await user.keyboard('{Control>}{Shift>}e{/Shift}{/Control}');
+  expect(result()).toBe('No action run yet.');
+  await openMenu(user);
+  await user.click(item('Choose appearance'));
+  await user.type(input(), 'dark');
+  await user.click(screen.getByRole('button', { name: 'Close command menu' }));
+  await expectClosed();
+  await openMenu(user);
+  expect(input().value).toBe('');
+  expect(screen.getByText('Workspace commands')).toBeTruthy();
+  await user.tab();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Close command menu' }));
+  await user.keyboard('{Enter}');
+  await expectClosed();
+  await openMenu(user);
+  await user.keyboard('{Escape}');
+  await expectClosed();
+  await user.keyboard('{Control>}{Shift>}n{/Shift}{/Control}');
+  expect(result()).toBe('No action run yet.');
 });
 
-test('server markup includes initial groups, disabled commands, and the always-open named search', () => {
+test('server markup includes the opening button and result while keeping the palette closed', () => {
   const host = document.createElement('div');
   host.innerHTML = renderToStaticMarkup(<CommandDemo />);
-  const field = host.querySelector<HTMLInputElement>('[role="combobox"]')!;
-  expect(field.getAttribute('aria-label')).toBe('Find a command');
-  expect(field.getAttribute('aria-expanded')).toBe('true');
-  expect(field.getAttribute('aria-controls')).toBe(host.querySelector('[role="listbox"]')?.id);
-  expect(host.querySelectorAll('[role="option"]')).toHaveLength(5);
-  expect([...host.querySelectorAll('[role="option"]')].find((option) => option.textContent === 'Export workspace')?.getAttribute('aria-disabled')).toBe('true');
-  expect(host.querySelector('[data-slot="command-empty"]')?.textContent).toBe('');
-  expect(host.querySelector('[data-slot="command-empty"]')?.hasAttribute('data-empty')).toBe(false);
+  expect([...host.querySelectorAll('button')].find((button) => button.textContent === 'Open command menu')?.getAttribute('aria-haspopup')).toBe('dialog');
+  expect(host.querySelector('[role="dialog"]')).toBeNull();
+  expect(host.querySelector('[role="combobox"]')).toBeNull();
+  expect(host.querySelector('output')?.textContent).toBe('No action run yet.');
 });
 
-test('agents find the menu and reset button, filter and run commands by label, visit pages, and update the application result', async () => {
+test('agents open the palette, find the menu, filter and run commands, visit pages and dismiss with the icon button', async () => {
   render(<CommandDemo />);
+  const initial = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== 'more' && entry.component !== 'closed');
+  for (const entry of initial) expect(entry.label).toBeTruthy();
+  expect(initial.some((entry) => entry.label === 'Open command menu')).toBe(true);
+  const opening = await agent.act({ steps: [{ ref: 'Open command menu', action: 'press' }] });
+  expect(opening.ok, opening.error?.message).toBe(true);
+  await screen.findByRole('dialog', { name: 'Command palette' });
   const entries = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== 'more' && entry.component !== 'closed');
   for (const entry of entries) expect(entry.label, `${entry.component} ${entry.ref} has no name`).toBeTruthy();
   const labels = entries.map((entry) => entry.label);
   expect(labels).toContain('Workspace actions');
-  expect(labels).toContain('Reset command menu');
+  expect(labels).not.toContain('Reset command menu');
   const filtered = await agent.act({ steps: [{ ref: 'Workspace actions', action: 'setQuery', args: ['profile'] }] });
   expect(filtered.ok, filtered.error?.message).toBe(true);
   expect(input().value).toBe('profile');
-  expect(screen.getByText('Search: profile')).toBeTruthy();
   const ran = await agent.act({ steps: [{ ref: 'Workspace actions', action: 'run', args: ['Edit profile'] }] });
   expect(ran.ok, ran.error?.message).toBe(true);
   expect(result()).toBe('Ran Edit profile.');
+  await expectClosed();
+  expect(await agent.act({ steps: [{ ref: 'Open command menu', action: 'press' }] })).toMatchObject({ ok: true });
   const opened = await agent.act({ steps: [
     { ref: 'Workspace actions', action: 'setQuery', args: [''] },
     { ref: 'Workspace actions', action: 'run', args: ['Choose appearance'] },
@@ -274,9 +302,12 @@ test('agents find the menu and reset button, filter and run commands by label, v
   const theme = await agent.act({ steps: [{ ref: 'Workspace actions', action: 'run', args: ['Dark appearance'] }] });
   expect(theme.ok, theme.error?.message).toBe(true);
   expect(result()).toBe('Ran Dark appearance.');
-  expect(await agent.act({ steps: [{ ref: 'Reset command menu', action: 'press' }] })).toMatchObject({ ok: true });
+  await expectClosed();
+  expect(await agent.act({ steps: [{ ref: 'Open command menu', action: 'press' }] })).toMatchObject({ ok: true });
   expect(screen.getByText('Workspace commands')).toBeTruthy();
-  expect(result()).toBe('No action run yet.');
+  expect(result()).toBe('Ran Dark appearance.');
   expect(input().value).toBe('');
   expect(document.activeElement).toBe(input());
+  expect(await agent.act({ steps: [{ ref: 'Command palette', action: 'press', args: ['Close command menu'] }] })).toMatchObject({ ok: true });
+  await expectClosed();
 });
