@@ -528,6 +528,7 @@ import TabsDemo, { code as tabsDemoCode } from './v2/tabs-demo';
 import V2SelectDemo, { code as v2SelectDemoCode } from './v2/select-demo';
 import V2SwitchDemo, { code as v2SwitchDemoCode } from './v2/switch-demo';
 import V2CheckboxDemo, { code as v2CheckboxDemoCode } from './v2/checkbox-demo';
+import V2RadioDemo, { code as v2RadioDemoCode } from './v2/radio-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1487,6 +1488,10 @@ export const Index: Record<
   'v2-checkbox-demo': {
     component: V2CheckboxDemo,
     code: v2CheckboxDemoCode,
+  },
+  'v2-radio-demo': {
+    component: V2RadioDemo,
+    code: v2RadioDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,
