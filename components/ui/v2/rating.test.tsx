@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createAgent } from '@ui-sdk/react/agent';
 import { expect, test, vi } from 'vitest';
@@ -109,7 +109,7 @@ test('whole stars submit one score, required blocks an empty selection, and rese
 
   rerender(
     <form aria-label="Review">
-      <Rating.Root aria-label="Service" name="service" required value={null} />
+      <Rating.Root key="empty" aria-label="Service" name="service" required />
     </form>,
   );
   expect(form.checkValidity()).toBe(false);
@@ -117,7 +117,7 @@ test('whole stars submit one score, required blocks an empty selection, and rese
 
   rerender(
     <form aria-label="Review">
-      <Rating.Root aria-label="Service" name="service" disabled defaultValue={2} />
+      <Rating.Root key="disabled" aria-label="Service" name="service" disabled defaultValue={2} />
     </form>,
   );
   expect(new FormData(form).has('service')).toBe(false);
