@@ -548,6 +548,7 @@ import V2ProgressCircleDemo, { code as v2ProgressCircleDemoCode } from './v2/pro
 import V2AvatarDemo, { code as v2AvatarDemoCode } from './v2/avatar-demo';
 import V2RatingDemo, { code as v2RatingDemoCode } from './v2/rating-demo';
 import V2DividerDemo, { code as v2DividerDemoCode } from './v2/divider-demo';
+import V2CollapsibleDemo, { code as v2CollapsibleDemoCode } from './v2/collapsible-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1587,6 +1588,10 @@ export const Index: Record<
   'v2-divider-demo': {
     component: V2DividerDemo,
     code: v2DividerDemoCode,
+  },
+  'v2-collapsible-demo': {
+    component: V2CollapsibleDemo,
+    code: v2CollapsibleDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,
