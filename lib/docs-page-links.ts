@@ -119,6 +119,12 @@ export const docsPageLinks: Record<string, DocsPageLink[]> = {
       href: 'https://www.radix-ui.com/primitives/docs/components/tabs',
     },
   ],
+  '/docs/v2/ui/popover': [
+    {
+      label: '@ui-sdk/react',
+      href: 'https://ui-sdk.dev/docs/components/popover',
+    },
+  ],
   '/docs/v2/ui/tooltip': [
     {
       label: '@ui-sdk/react',

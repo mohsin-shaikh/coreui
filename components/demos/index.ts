@@ -533,6 +533,7 @@ import V2SliderDemo, { code as v2SliderDemoCode } from './v2/slider-demo';
 import V2InputDemo, { code as v2InputDemoCode } from './v2/input-demo';
 import V2TextareaDemo, { code as v2TextareaDemoCode } from './v2/textarea-demo';
 import V2TooltipDemo, { code as v2TooltipDemoCode } from './v2/tooltip-demo';
+import V2PopoverDemo, { code as v2PopoverDemoCode } from './v2/popover-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1512,6 +1513,10 @@ export const Index: Record<
   'v2-tooltip-demo': {
     component: V2TooltipDemo,
     code: v2TooltipDemoCode,
+  },
+  'v2-popover-demo': {
+    component: V2PopoverDemo,
+    code: v2PopoverDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,
