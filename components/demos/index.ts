@@ -536,6 +536,7 @@ import V2TooltipDemo, { code as v2TooltipDemoCode } from './v2/tooltip-demo';
 import V2PopoverDemo, { code as v2PopoverDemoCode } from './v2/popover-demo';
 import V2DialogDemo, { code as v2DialogDemoCode } from './v2/dialog-demo';
 import V2DropdownDemo, { code as v2DropdownDemoCode } from './v2/dropdown-demo';
+import V2DrawerDemo, { code as v2DrawerDemoCode } from './v2/drawer-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1527,6 +1528,10 @@ export const Index: Record<
   'v2-dropdown-demo': {
     component: V2DropdownDemo,
     code: v2DropdownDemoCode,
+  },
+  'v2-drawer-demo': {
+    component: V2DrawerDemo,
+    code: v2DrawerDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,
