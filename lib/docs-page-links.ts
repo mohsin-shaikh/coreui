@@ -119,6 +119,12 @@ export const docsPageLinks: Record<string, DocsPageLink[]> = {
       href: 'https://www.radix-ui.com/primitives/docs/components/tabs',
     },
   ],
+  '/docs/v2/ui/button-group': [
+    {
+      label: '@ui-sdk/react',
+      href: 'https://ui-sdk.dev/docs/components/toggle',
+    },
+  ],
   '/docs/v2/ui/button': [
     {
       label: '@ui-sdk/react',
