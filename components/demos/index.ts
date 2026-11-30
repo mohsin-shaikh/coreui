@@ -543,6 +543,7 @@ import V2ButtonGroupDemo, { code as v2ButtonGroupDemoCode } from './v2/button-gr
 import V2SegmentedControlDemo, { code as v2SegmentedControlDemoCode } from './v2/segmented-control-demo';
 import V2DigitInputDemo, { code as v2DigitInputDemoCode } from './v2/digit-input-demo';
 import V2ProgressBarDemo, { code as v2ProgressBarDemoCode } from './v2/progress-bar-demo';
+import V2PaginationDemo, { code as v2PaginationDemoCode } from './v2/pagination-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1562,6 +1563,10 @@ export const Index: Record<
   'v2-progress-bar-demo': {
     component: V2ProgressBarDemo,
     code: v2ProgressBarDemoCode,
+  },
+  'v2-pagination-demo': {
+    component: V2PaginationDemo,
+    code: v2PaginationDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,
