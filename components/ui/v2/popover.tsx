@@ -60,11 +60,12 @@ function Content({
       {children}
       <PopoverArrow
         className={cn(
-          'size-3 border border-stroke-soft-200 bg-bg-white-0',
-          'data-[side=bottom]:-top-1.5 data-[side=bottom]:[clip-path:polygon(50%_0,0_100%,100%_100%)]',
-          'data-[side=top]:-bottom-1.5 data-[side=top]:[clip-path:polygon(0_0,100%_0,50%_100%)]',
-          'data-[side=left]:-right-1.5 data-[side=left]:[clip-path:polygon(0_0,0_100%,100%_50%)]',
-          'data-[side=right]:-left-1.5 data-[side=right]:[clip-path:polygon(0_50%,100%_0,100%_100%)]',
+          'size-[11px] border border-stroke-soft-200 bg-bg-white-0',
+          'rounded-bl-[3px] [clip-path:polygon(0_100%,0_0,100%_100%)]',
+          'data-[side=top]:-bottom-[4.5px] data-[side=top]:-rotate-45',
+          'data-[side=bottom]:-top-[4.5px] data-[side=bottom]:rotate-135',
+          'data-[side=left]:-right-[4.5px] data-[side=left]:rotate-45',
+          'data-[side=right]:-left-[4.5px] data-[side=right]:-rotate-135',
         )}
       />
     </PopoverContent>
