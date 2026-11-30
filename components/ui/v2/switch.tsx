@@ -11,7 +11,7 @@ function Root({
   return (
     <SwitchRoot
       className={cn(
-        'inline-flex h-5 w-8 shrink-0 items-center rounded-full bg-bg-soft-200 p-0.5 outline-none',
+        'inline-flex h-4 w-7 shrink-0 items-center rounded-full bg-bg-soft-200 p-0.5 outline-none',
         'transition duration-200 ease-out',
         'hover:bg-bg-sub-300',
         'focus-visible:ring-2 focus-visible:ring-primary-base focus-visible:ring-offset-2 focus-visible:ring-offset-bg-white-0',
@@ -25,7 +25,7 @@ function Root({
         className={cn(
           'pointer-events-none block size-3 rounded-full bg-static-white shadow-switch-thumb',
           'transition-transform duration-200 ease-out',
-          'data-checked:translate-x-4 rtl:data-checked:-translate-x-4',
+          'data-checked:translate-x-3 rtl:data-checked:-translate-x-3',
           'data-disabled:bg-bg-soft-200 data-disabled:shadow-none',
         )}
       />
