@@ -549,6 +549,7 @@ import V2AvatarDemo, { code as v2AvatarDemoCode } from './v2/avatar-demo';
 import V2RatingDemo, { code as v2RatingDemoCode } from './v2/rating-demo';
 import V2DividerDemo, { code as v2DividerDemoCode } from './v2/divider-demo';
 import V2CollapsibleDemo, { code as v2CollapsibleDemoCode } from './v2/collapsible-demo';
+import V2LabelDemo, { code as v2LabelDemoCode } from './v2/label-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1592,6 +1593,10 @@ export const Index: Record<
   'v2-collapsible-demo': {
     component: V2CollapsibleDemo,
     code: v2CollapsibleDemoCode,
+  },
+  'v2-label-demo': {
+    component: V2LabelDemo,
+    code: v2LabelDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,
