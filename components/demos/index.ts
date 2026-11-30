@@ -562,6 +562,7 @@ import V2AutocompleteDemo, { code as v2AutocompleteDemoCode } from './v2/autocom
 import V2ComboboxDemo, { code as v2ComboboxDemoCode } from './v2/combobox-demo';
 import V2CommandDemo, { code as v2CommandDemoCode } from './v2/command-demo';
 import V2HoverCardDemo, { code as v2HoverCardDemoCode } from './v2/hover-card-demo';
+import V2MenubarDemo, { code as v2MenubarDemoCode } from './v2/menubar-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1605,6 +1606,10 @@ export const Index: Record<
   'v2-collapsible-demo': {
     component: V2CollapsibleDemo,
     code: v2CollapsibleDemoCode,
+  },
+  'v2-menubar-demo': {
+    component: V2MenubarDemo,
+    code: v2MenubarDemoCode,
   },
   'v2-hover-card-demo': {
     component: V2HoverCardDemo,
