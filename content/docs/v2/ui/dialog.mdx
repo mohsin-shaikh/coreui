@@ -1,0 +1,51 @@
+---
+title: Dialog
+description: Open a task over the page.
+---
+
+<ComponentPreview name="v2-dialog-demo" />
+
+Dialog in v2 uses [UI SDK](https://ui-sdk.dev) for focus, Escape, and the dimmed page. CoreUI supplies the panel and the button.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `dialog.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/dialog.tsx" title="components/ui/v2/dialog.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+Give the dialog a title. The title names it. Escape, a close button, and a press on the dimmed page close it and return focus to the trigger.
