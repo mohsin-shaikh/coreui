@@ -33,6 +33,24 @@ import * as NumberInput from '@/components/ui/number-input';
 
 `Root` owns the numeric value and options. `Group` contains `Control` and optional `Decrement` and `Increment` buttons. Give the control a Field label or an `aria-label`. The buttons include default icons and names; use contextual names when several number inputs appear together. Each button points to its input with `aria-controls`.
 
+## Examples
+
+### Currency
+
+<ComponentPreview name="v2-number-input-currency-demo" />
+
+`format` takes `Intl.NumberFormat` options, so values can show as currency, percentages, or units.
+
+### Scrub Area
+
+<ComponentPreview name="v2-number-input-scrub-area-demo" />
+
+Drag the label left or right to change the value, like in a design tool.
+
+### Disabled
+
+<ComponentPreview name="v2-number-input-disabled-demo" />
+
 ## Keyboard and bounds
 
 Arrow Up and Arrow Down use `step` (1 by default). Shift with an arrow, Page Up, or Page Down uses `largeStep`; Alt with an arrow uses `smallStep`. Home and End go to the bounds. Step buttons disable at their bound and repeat while held. They stay outside the Tab order, since the input's arrow keys provide the same actions.

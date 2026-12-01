@@ -43,6 +43,18 @@ import * as Combobox from '@/components/ui/combobox';
 
 Root shares state without rendering an element. InputGroup is a styled native div; the other parts use the SDK's behavior. Name the input with Label or a Field label, and give each Item a unique value. Render options using these styled parts for the CoreUI appearance.
 
+## Examples
+
+### Multiple With Chips
+
+<ComponentPreview name="v2-combobox-multiple-demo" />
+
+### From Data
+
+<ComponentPreview name="v2-combobox-from-data-demo" />
+
+Keep `items` on `Root` so labels are ready before the list opens, and render them with `Items`.
+
 ## Values and search
 
 The selected option's value is separate from the input's query. Selecting Next.js displays its label and submits `next`. Typing filters options; closing without choosing restores the selected label. Use [Autocomplete](/docs/v2/ui/autocomplete) for free-form text.

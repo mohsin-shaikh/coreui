@@ -39,6 +39,18 @@ Root shares state without rendering a DOM element. InputGroup is a styled native
 
 The input text is the value. Choosing a suggestion fills it in, and text that matches no suggestion is still valid. Use a Combobox when the value must be a selected option.
 
+## Examples
+
+### From Data
+
+<ComponentPreview name="v2-autocomplete-from-data-demo" />
+
+`Items` renders suggestions, groups, and separators from an array.
+
+### Disabled
+
+<ComponentPreview name="v2-autocomplete-disabled-demo" />
+
 ## Filtering and keyboard
 
 Typing filters suggestions and opens the popup. Up and Down move the highlight while focus stays in the input; `aria-activedescendant` identifies the highlighted option. Enter chooses it and closes the popup without submitting the form. Escape closes suggestions and keeps the entered text.

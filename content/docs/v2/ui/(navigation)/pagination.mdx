@@ -23,6 +23,8 @@ Use `pageCount`, or `total` with `pageSize`, to describe the results. `defaultPa
 
 ## Examples
 
+`variant` on `Root` sets the layout: `basic` (default), `rounded`, or `group`.
+
 ### variant="rounded"
 
 <ComponentPreview name="v2-pagination-rounded-demo" />
@@ -50,16 +52,6 @@ import Link from 'next/link';
 ```
 
 Set `getHref` on the root when using router links, and keep the controlled `page` synchronized with your route. Call `details.cancel()` in `onPageChange` to reject a page change and stop its navigation.
-
-## Variants
-
-`variant` on `Root` sets the layout: `basic` (default), `rounded`, or `group`, which joins the pages in one bordered row, as in v1.
-
-```tsx
-<Pagination.Root variant="group" pageCount={16}>
-  {/* … */}
-</Pagination.Root>
-```
 
 ## Data attributes
 

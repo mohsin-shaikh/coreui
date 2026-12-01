@@ -17,6 +17,24 @@ Point `htmlFor` at the control's `id`, using `useId` when the same form can appe
 
 `Root` renders a native label. Use `render` for another element; UI SDK keeps the name and press behavior connected. A control with its own `aria-label` or `aria-labelledby` keeps that explicit name.
 
+## Examples
+
+### Required
+
+<ComponentPreview name="v2-label-required-demo" />
+
+`Asterisk` is decorative. Set `required` on the control too.
+
+### Optional
+
+<ComponentPreview name="v2-label-optional-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-label-disabled-demo" />
+
+`disabled` only dims the label. Disable the control as well.
+
 ## Required and optional fields
 
 ```tsx

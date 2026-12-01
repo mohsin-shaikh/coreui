@@ -32,6 +32,12 @@ import * as HoverCard from '@/components/ui/hover-card';
 
 Root shares state without adding an element. Trigger is a native link: give it a real `href` and meaningful text. Content is a preview beside the link, and Arrow is optional and explicitly composed.
 
+## Examples
+
+### Position
+
+<ComponentPreview name="v2-hover-card-position-demo" />
+
 ## Interaction
 
 `delay` is the wait before pointer hover or keyboard focus opens a card; the SDK default is 600 ms. `closeDelay` waits after the pointer leaves the trigger and card; its default is 300 ms. The demo uses 300 ms and 150 ms. Moving from the link into its preview keeps it open without moving focus.

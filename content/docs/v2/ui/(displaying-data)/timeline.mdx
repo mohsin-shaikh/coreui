@@ -38,6 +38,12 @@ import * as Timeline from '@/components/ui/timeline';
 
 Root is a named list and Item is a listitem. Title names its event, while Time and Description describe it. Use `dateTime` on Time for a machine-readable date. Give events stable `value` props and React keys when rendering a collection.
 
+## Examples
+
+### Titles Only
+
+<ComponentPreview name="v2-timeline-titles-only-demo" />
+
 ## Status and markers
 
 Item accepts `status="complete"`, `current`, or `upcoming`. Omit status for an ordinary activity history. Status attributes reach every part inside the event. The current event exposes `aria-current="step"` and takes the initial tab stop after hydration. Server markup keeps the tab stop on the first item until then.

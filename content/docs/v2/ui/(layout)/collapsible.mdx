@@ -31,6 +31,16 @@ Put `Trigger` and `Panel` inside `Root`. Give the trigger a stable visible name;
 
 Add content padding to an inner element so it does not interfere with the panel's measured height. The panel uses `--collapsible-panel-height`, with starting and ending styles for its transition. Reduced motion disables the transition.
 
+## Examples
+
+### Open by Default
+
+<ComponentPreview name="v2-collapsible-default-open-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-collapsible-disabled-demo" />
+
 ## State and disabled triggers
 
 The panel starts closed. Use `defaultOpen` to start open, or `open` with `onOpenChange` for controlled state. `details.cancel()` rejects a requested change. `onOpenChangeComplete` reports when the transition has finished.

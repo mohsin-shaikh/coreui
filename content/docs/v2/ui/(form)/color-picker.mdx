@@ -25,6 +25,18 @@ Root supplies an area, hue (blue in sRGB) and alpha sliders, a swatch, and a nam
 
 Area and Slider supply their respective thumb when children are omitted. The SDK positions thumbs and writes gradient and color CSS variables; CoreUI uses those variables for painting. Swatches and opacity tracks include a checkerboard beneath transparent colors.
 
+## Examples
+
+### With Popover
+
+<ComponentPreview name="v2-color-picker-with-popover-demo" />
+
+### Channel Inputs
+
+<ComponentPreview name="v2-color-picker-channel-inputs-demo" />
+
+`ChannelInput` edits one channel as a number, like red from 0 to 255.
+
 ## Values, spaces, and channels
 
 Use a CSS color string with `defaultValue`, or `value` and `onValueChange(value, details)`. The change callback runs during editing and supports `details.cancel()`. `onValueCommit` reports the completed interaction for work that should wait until a drag or key step finishes.

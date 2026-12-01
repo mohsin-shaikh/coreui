@@ -32,6 +32,12 @@ import * as Carousel from '@/components/ui/carousel';
 
 Name the Root and any icon-only controls. Item defaults to a full view and keeps the SDK's shrink, snap, and scrolling styles. Give slides an explicit accessible label or let the SDK name them by position. Slides outside the visible area become inert and hidden from assistive technology.
 
+## Examples
+
+### Basic
+
+<ComponentPreview name="v2-carousel-basic-demo" />
+
 ## Pages and indicators
 
 `defaultPage` sets an uncontrolled initial page. Use `page` with `onPageChange(page, details)` to keep application state, as in the demo. Pages start at 1. `details.cancel()` refuses a change, while `onPageChangeComplete` runs once movement comes to rest.

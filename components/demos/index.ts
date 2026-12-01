@@ -664,6 +664,56 @@ import V2SegmentedControlTextOnlyDemo, { code as v2SegmentedControlTextOnlyDemoC
 import V2SegmentedControlIconOnlyDemo, { code as v2SegmentedControlIconOnlyDemoCode } from './v2/segmented-control-icon-only-demo';
 import V2RatingReadOnlyDemo, { code as v2RatingReadOnlyDemoCode } from './v2/rating-read-only-demo';
 import V2RatingHalfStepsDemo, { code as v2RatingHalfStepsDemoCode } from './v2/rating-half-steps-demo';
+import V2AlertDialogDestructiveDemo, { code as v2AlertDialogDestructiveDemoCode } from './v2/alert-dialog-destructive-demo';
+import V2AlertDialogConfirmationDemo, { code as v2AlertDialogConfirmationDemoCode } from './v2/alert-dialog-confirmation-demo';
+import V2AutocompleteFromDataDemo, { code as v2AutocompleteFromDataDemoCode } from './v2/autocomplete-from-data-demo';
+import V2AutocompleteDisabledDemo, { code as v2AutocompleteDisabledDemoCode } from './v2/autocomplete-disabled-demo';
+import V2CalendarRangeDemo, { code as v2CalendarRangeDemoCode } from './v2/calendar-range-demo';
+import V2CalendarMultipleDemo, { code as v2CalendarMultipleDemoCode } from './v2/calendar-multiple-demo';
+import V2CalendarTwoMonthsDemo, { code as v2CalendarTwoMonthsDemoCode } from './v2/calendar-two-months-demo';
+import V2CalendarUnavailableDemo, { code as v2CalendarUnavailableDemoCode } from './v2/calendar-unavailable-demo';
+import V2CarouselBasicDemo, { code as v2CarouselBasicDemoCode } from './v2/carousel-basic-demo';
+import V2CollapsibleDefaultOpenDemo, { code as v2CollapsibleDefaultOpenDemoCode } from './v2/collapsible-default-open-demo';
+import V2CollapsibleDisabledDemo, { code as v2CollapsibleDisabledDemoCode } from './v2/collapsible-disabled-demo';
+import V2ComboboxMultipleDemo, { code as v2ComboboxMultipleDemoCode } from './v2/combobox-multiple-demo';
+import V2ComboboxFromDataDemo, { code as v2ComboboxFromDataDemoCode } from './v2/combobox-from-data-demo';
+import V2DateInputDateAndTimeDemo, { code as v2DateInputDateAndTimeDemoCode } from './v2/date-input-date-and-time-demo';
+import V2DateInputDisabledDemo, { code as v2DateInputDisabledDemoCode } from './v2/date-input-disabled-demo';
+import V2HoverCardPositionDemo, { code as v2HoverCardPositionDemoCode } from './v2/hover-card-position-demo';
+import V2ListboxMultipleDemo, { code as v2ListboxMultipleDemoCode } from './v2/listbox-multiple-demo';
+import V2ListboxFromDataDemo, { code as v2ListboxFromDataDemoCode } from './v2/listbox-from-data-demo';
+import V2ListboxDisabledDemo, { code as v2ListboxDisabledDemoCode } from './v2/listbox-disabled-demo';
+import V2MeterColorDemo, { code as v2MeterColorDemoCode } from './v2/meter-color-demo';
+import V2MeterCustomFormatDemo, { code as v2MeterCustomFormatDemoCode } from './v2/meter-custom-format-demo';
+import V2NumberInputCurrencyDemo, { code as v2NumberInputCurrencyDemoCode } from './v2/number-input-currency-demo';
+import V2NumberInputScrubAreaDemo, { code as v2NumberInputScrubAreaDemoCode } from './v2/number-input-scrub-area-demo';
+import V2NumberInputDisabledDemo, { code as v2NumberInputDisabledDemoCode } from './v2/number-input-disabled-demo';
+import V2PasswordInputHasErrorDemo, { code as v2PasswordInputHasErrorDemoCode } from './v2/password-input-has-error-demo';
+import V2PasswordInputDisabledDemo, { code as v2PasswordInputDisabledDemoCode } from './v2/password-input-disabled-demo';
+import V2TimeInput24HourDemo, { code as v2TimeInput24HourDemoCode } from './v2/time-input-24-hour-demo';
+import V2TimeInputSecondsDemo, { code as v2TimeInputSecondsDemoCode } from './v2/time-input-seconds-demo';
+import V2TimeInputDisabledDemo, { code as v2TimeInputDisabledDemoCode } from './v2/time-input-disabled-demo';
+import V2TimelineTitlesOnlyDemo, { code as v2TimelineTitlesOnlyDemoCode } from './v2/timeline-titles-only-demo';
+import V2ToggleIconOnlyDemo, { code as v2ToggleIconOnlyDemoCode } from './v2/toggle-icon-only-demo';
+import V2ToggleSingleDemo, { code as v2ToggleSingleDemoCode } from './v2/toggle-single-demo';
+import V2ToggleDisabledDemo, { code as v2ToggleDisabledDemoCode } from './v2/toggle-disabled-demo';
+import V2TreeCheckboxesDemo, { code as v2TreeCheckboxesDemoCode } from './v2/tree-checkboxes-demo';
+import V2TreeFromPathsDemo, { code as v2TreeFromPathsDemoCode } from './v2/tree-from-paths-demo';
+import V2ResizableVerticalDemo, { code as v2ResizableVerticalDemoCode } from './v2/resizable-vertical-demo';
+import V2ResizableCollapsibleDemo, { code as v2ResizableCollapsibleDemoCode } from './v2/resizable-collapsible-demo';
+import V2ScrollAreaHorizontalDemo, { code as v2ScrollAreaHorizontalDemoCode } from './v2/scroll-area-horizontal-demo';
+import V2FieldHasErrorDemo, { code as v2FieldHasErrorDemoCode } from './v2/field-has-error-demo';
+import V2FieldDisabledDemo, { code as v2FieldDisabledDemoCode } from './v2/field-disabled-demo';
+import V2LabelRequiredDemo, { code as v2LabelRequiredDemoCode } from './v2/label-required-demo';
+import V2LabelOptionalDemo, { code as v2LabelOptionalDemoCode } from './v2/label-optional-demo';
+import V2LabelDisabledDemo, { code as v2LabelDisabledDemoCode } from './v2/label-disabled-demo';
+import V2MenubarFromDataDemo, { code as v2MenubarFromDataDemoCode } from './v2/menubar-from-data-demo';
+import V2CommandInlineDemo, { code as v2CommandInlineDemoCode } from './v2/command-inline-demo';
+import V2FileInputSingleDemo, { code as v2FileInputSingleDemoCode } from './v2/file-input-single-demo';
+import V2FileInputDisabledDemo, { code as v2FileInputDisabledDemoCode } from './v2/file-input-disabled-demo';
+import V2DrawerStartSideDemo, { code as v2DrawerStartSideDemoCode } from './v2/drawer-start-side-demo';
+import V2ColorPickerWithPopoverDemo, { code as v2ColorPickerWithPopoverDemoCode } from './v2/color-picker-with-popover-demo';
+import V2ColorPickerChannelInputsDemo, { code as v2ColorPickerChannelInputsDemoCode } from './v2/color-picker-channel-inputs-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -2155,6 +2205,206 @@ export const Index: Record<
   'v2-rating-half-steps-demo': {
     component: V2RatingHalfStepsDemo,
     code: v2RatingHalfStepsDemoCode,
+  },
+  'v2-alert-dialog-destructive-demo': {
+    component: V2AlertDialogDestructiveDemo,
+    code: v2AlertDialogDestructiveDemoCode,
+  },
+  'v2-alert-dialog-confirmation-demo': {
+    component: V2AlertDialogConfirmationDemo,
+    code: v2AlertDialogConfirmationDemoCode,
+  },
+  'v2-autocomplete-from-data-demo': {
+    component: V2AutocompleteFromDataDemo,
+    code: v2AutocompleteFromDataDemoCode,
+  },
+  'v2-autocomplete-disabled-demo': {
+    component: V2AutocompleteDisabledDemo,
+    code: v2AutocompleteDisabledDemoCode,
+  },
+  'v2-calendar-range-demo': {
+    component: V2CalendarRangeDemo,
+    code: v2CalendarRangeDemoCode,
+  },
+  'v2-calendar-multiple-demo': {
+    component: V2CalendarMultipleDemo,
+    code: v2CalendarMultipleDemoCode,
+  },
+  'v2-calendar-two-months-demo': {
+    component: V2CalendarTwoMonthsDemo,
+    code: v2CalendarTwoMonthsDemoCode,
+  },
+  'v2-calendar-unavailable-demo': {
+    component: V2CalendarUnavailableDemo,
+    code: v2CalendarUnavailableDemoCode,
+  },
+  'v2-carousel-basic-demo': {
+    component: V2CarouselBasicDemo,
+    code: v2CarouselBasicDemoCode,
+  },
+  'v2-collapsible-default-open-demo': {
+    component: V2CollapsibleDefaultOpenDemo,
+    code: v2CollapsibleDefaultOpenDemoCode,
+  },
+  'v2-collapsible-disabled-demo': {
+    component: V2CollapsibleDisabledDemo,
+    code: v2CollapsibleDisabledDemoCode,
+  },
+  'v2-combobox-multiple-demo': {
+    component: V2ComboboxMultipleDemo,
+    code: v2ComboboxMultipleDemoCode,
+  },
+  'v2-combobox-from-data-demo': {
+    component: V2ComboboxFromDataDemo,
+    code: v2ComboboxFromDataDemoCode,
+  },
+  'v2-date-input-date-and-time-demo': {
+    component: V2DateInputDateAndTimeDemo,
+    code: v2DateInputDateAndTimeDemoCode,
+  },
+  'v2-date-input-disabled-demo': {
+    component: V2DateInputDisabledDemo,
+    code: v2DateInputDisabledDemoCode,
+  },
+  'v2-hover-card-position-demo': {
+    component: V2HoverCardPositionDemo,
+    code: v2HoverCardPositionDemoCode,
+  },
+  'v2-listbox-multiple-demo': {
+    component: V2ListboxMultipleDemo,
+    code: v2ListboxMultipleDemoCode,
+  },
+  'v2-listbox-from-data-demo': {
+    component: V2ListboxFromDataDemo,
+    code: v2ListboxFromDataDemoCode,
+  },
+  'v2-listbox-disabled-demo': {
+    component: V2ListboxDisabledDemo,
+    code: v2ListboxDisabledDemoCode,
+  },
+  'v2-meter-color-demo': {
+    component: V2MeterColorDemo,
+    code: v2MeterColorDemoCode,
+  },
+  'v2-meter-custom-format-demo': {
+    component: V2MeterCustomFormatDemo,
+    code: v2MeterCustomFormatDemoCode,
+  },
+  'v2-number-input-currency-demo': {
+    component: V2NumberInputCurrencyDemo,
+    code: v2NumberInputCurrencyDemoCode,
+  },
+  'v2-number-input-scrub-area-demo': {
+    component: V2NumberInputScrubAreaDemo,
+    code: v2NumberInputScrubAreaDemoCode,
+  },
+  'v2-number-input-disabled-demo': {
+    component: V2NumberInputDisabledDemo,
+    code: v2NumberInputDisabledDemoCode,
+  },
+  'v2-password-input-has-error-demo': {
+    component: V2PasswordInputHasErrorDemo,
+    code: v2PasswordInputHasErrorDemoCode,
+  },
+  'v2-password-input-disabled-demo': {
+    component: V2PasswordInputDisabledDemo,
+    code: v2PasswordInputDisabledDemoCode,
+  },
+  'v2-time-input-24-hour-demo': {
+    component: V2TimeInput24HourDemo,
+    code: v2TimeInput24HourDemoCode,
+  },
+  'v2-time-input-seconds-demo': {
+    component: V2TimeInputSecondsDemo,
+    code: v2TimeInputSecondsDemoCode,
+  },
+  'v2-time-input-disabled-demo': {
+    component: V2TimeInputDisabledDemo,
+    code: v2TimeInputDisabledDemoCode,
+  },
+  'v2-timeline-titles-only-demo': {
+    component: V2TimelineTitlesOnlyDemo,
+    code: v2TimelineTitlesOnlyDemoCode,
+  },
+  'v2-toggle-icon-only-demo': {
+    component: V2ToggleIconOnlyDemo,
+    code: v2ToggleIconOnlyDemoCode,
+  },
+  'v2-toggle-single-demo': {
+    component: V2ToggleSingleDemo,
+    code: v2ToggleSingleDemoCode,
+  },
+  'v2-toggle-disabled-demo': {
+    component: V2ToggleDisabledDemo,
+    code: v2ToggleDisabledDemoCode,
+  },
+  'v2-tree-checkboxes-demo': {
+    component: V2TreeCheckboxesDemo,
+    code: v2TreeCheckboxesDemoCode,
+  },
+  'v2-tree-from-paths-demo': {
+    component: V2TreeFromPathsDemo,
+    code: v2TreeFromPathsDemoCode,
+  },
+  'v2-resizable-vertical-demo': {
+    component: V2ResizableVerticalDemo,
+    code: v2ResizableVerticalDemoCode,
+  },
+  'v2-resizable-collapsible-demo': {
+    component: V2ResizableCollapsibleDemo,
+    code: v2ResizableCollapsibleDemoCode,
+  },
+  'v2-scroll-area-horizontal-demo': {
+    component: V2ScrollAreaHorizontalDemo,
+    code: v2ScrollAreaHorizontalDemoCode,
+  },
+  'v2-field-has-error-demo': {
+    component: V2FieldHasErrorDemo,
+    code: v2FieldHasErrorDemoCode,
+  },
+  'v2-field-disabled-demo': {
+    component: V2FieldDisabledDemo,
+    code: v2FieldDisabledDemoCode,
+  },
+  'v2-label-required-demo': {
+    component: V2LabelRequiredDemo,
+    code: v2LabelRequiredDemoCode,
+  },
+  'v2-label-optional-demo': {
+    component: V2LabelOptionalDemo,
+    code: v2LabelOptionalDemoCode,
+  },
+  'v2-label-disabled-demo': {
+    component: V2LabelDisabledDemo,
+    code: v2LabelDisabledDemoCode,
+  },
+  'v2-menubar-from-data-demo': {
+    component: V2MenubarFromDataDemo,
+    code: v2MenubarFromDataDemoCode,
+  },
+  'v2-command-inline-demo': {
+    component: V2CommandInlineDemo,
+    code: v2CommandInlineDemoCode,
+  },
+  'v2-file-input-single-demo': {
+    component: V2FileInputSingleDemo,
+    code: v2FileInputSingleDemoCode,
+  },
+  'v2-file-input-disabled-demo': {
+    component: V2FileInputDisabledDemo,
+    code: v2FileInputDisabledDemoCode,
+  },
+  'v2-drawer-start-side-demo': {
+    component: V2DrawerStartSideDemo,
+    code: v2DrawerStartSideDemoCode,
+  },
+  'v2-color-picker-with-popover-demo': {
+    component: V2ColorPickerWithPopoverDemo,
+    code: v2ColorPickerWithPopoverDemoCode,
+  },
+  'v2-color-picker-channel-inputs-demo': {
+    component: V2ColorPickerChannelInputsDemo,
+    code: v2ColorPickerChannelInputsDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,

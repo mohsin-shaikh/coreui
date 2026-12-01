@@ -32,6 +32,12 @@ Give `Root` a bounded size. `Viewport` fills it and is the actual scroller; put 
 
 Give important viewports a region role and an accessible name. A scrolling viewport with no focusable content becomes a Tab stop; when it contains links or fields, those provide keyboard access. Arrow keys, Page Up, Page Down, Home, End, Space, wheel, touch, and find-in-page use the browser's native behavior.
 
+## Examples
+
+### Horizontal
+
+<ComponentPreview name="v2-scroll-area-horizontal-demo" />
+
 ## Horizontal and both axes
 
 Set `orientation="horizontal"` on the scrollbar for horizontal content, such as a wide row of cards. Horizontal content can grow beyond the viewport without wrapping. To style both axes, render both scrollbars and an optional `Corner` where they meet. The parts follow the surrounding text direction.

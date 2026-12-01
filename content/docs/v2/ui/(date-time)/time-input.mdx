@@ -29,6 +29,22 @@ import * as Field from '@/components/ui/field';
 
 Root supplies styled segments automatically. Editable segments are inputs; separators are text spans. Field labels the group, connects the description and error, and focuses the first segment when its label is pressed.
 
+## Examples
+
+### 24-Hour Clock
+
+<ComponentPreview name="v2-time-input-24-hour-demo" />
+
+### With Seconds
+
+<ComponentPreview name="v2-time-input-seconds-demo" />
+
+`granularity="second"` adds a seconds segment.
+
+### Disabled
+
+<ComponentPreview name="v2-time-input-disabled-demo" />
+
 ## Values and clocks
 
 Values are always 24-hour strings such as `"14:30"`, even when the field displays 2:30 PM. A value is `null` while empty or partly entered. It represents a time of day without a date or time zone.

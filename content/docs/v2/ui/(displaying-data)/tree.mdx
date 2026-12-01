@@ -32,6 +32,20 @@ Root's default renderer uses the styled Item, ItemLabel, ItemIndicator, Group, a
 
 Pass `paths` instead of `items` to build a hierarchy from file paths. `treeFromPaths` is also exported. Keep full `items` or `paths` on the Root when supplying a custom row layout so navigation and controllers know collapsed descendants too.
 
+## Examples
+
+### Checkboxes
+
+<ComponentPreview name="v2-tree-checkboxes-demo" />
+
+`checkable` adds a checkbox to every item. Checking a branch checks its children, and a partly checked branch shows a mixed state.
+
+### From Paths
+
+<ComponentPreview name="v2-tree-from-paths-demo" />
+
+Pass file paths to `paths` and the tree builds its folders for you.
+
 ## Selection and checking
 
 Single mode is the default and uses a string or `null`. `mode="multiple"` uses a string array; `mode="none"` removes selection. Use `defaultValue`, or `value` with `onValueChange` to control the selection. `activation="manual"` waits for a press, Enter, or Space rather than selecting while focus moves.

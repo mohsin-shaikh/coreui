@@ -40,6 +40,14 @@ import * as Command from '@/components/ui/command';
 
 Root renders the command surface. Give it a name for agents and give Input an accessible name for people using assistive technology. InputGroup is a styled native div. Give each Item a unique value and perform application actions in Root's `onAction(value, details)` so keyboard, pointer, shortcuts, controllers, and agents reach the same code.
 
+## Examples
+
+### Inline
+
+<ComponentPreview name="v2-command-inline-demo" />
+
+A command list also works outside a dialog, as a searchable list on the page.
+
 ## Search and keyboard
 
 Typing filters commands with the SDK's fuzzy matching. ItemText marks matched segments; `keywords` adds alternative search terms. Root's `filter` accepts `contains`, `startsWith`, a custom function, or `false` for externally filtered results. Render options with these styled parts to keep the CoreUI appearance.

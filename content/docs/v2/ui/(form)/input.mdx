@@ -26,6 +26,8 @@ Give the field a visible label and point that label at the input with `htmlFor`.
 
 ## Examples
 
+`size` on `Root` sets the height, corners, and padding of the control and the clear button: `medium` (default), `small`, or `xsmall`.
+
 ### Size
 
 <ComponentPreview name="v2-input-size-demo" />
@@ -51,16 +53,6 @@ Give the field a visible label and point that label at the input with `htmlFor`.
 <ComponentPreview name="v2-input-clear-demo" />
 
 Put `Clear` after the control. It shows only while the input has text, empties it, and returns focus to the input. Escape in a filled input clears it the same way. Give it an `aria-label` that names what it clears.
-
-## Sizes
-
-`size` on `Root` sets the height, corners, and padding of the control and the clear button: `medium` (default), `small`, or `xsmall`, as in v1.
-
-```tsx
-<Input.Root size="small">
-  <Input.Control aria-label="Search" />
-</Input.Root>
-```
 
 ## Data attributes
 

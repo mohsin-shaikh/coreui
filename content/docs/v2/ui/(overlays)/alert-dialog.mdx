@@ -38,6 +38,20 @@ Put the question in `Title`, the consequence in `Description`, and Cancel before
 
 The demo clears only its local draft, and Restore example brings the text back. Its app state changes in the dialog callback, so pointer, keyboard, and agent actions follow the same path.
 
+## Examples
+
+### Destructive
+
+<ComponentPreview name="v2-alert-dialog-destructive-demo" />
+
+Use `variant="error" mode="filled"` on the confirming `Close` when the action cannot be undone.
+
+### Confirmation
+
+<ComponentPreview name="v2-alert-dialog-confirmation-demo" />
+
+For a choice that is easy to reverse, keep both answers neutral or make the confirming one primary.
+
 ## Focus and dismissal
 
 Opening with a keyboard focuses the first Close part, so put the least destructive choice first. Tab stays inside the modal, and closing returns focus to the trigger. Touch opens focus the content by default. Use Content's `initialFocus` and `finalFocus` for specific targets.

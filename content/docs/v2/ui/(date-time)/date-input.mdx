@@ -29,6 +29,18 @@ import * as Field from '@/components/ui/field';
 
 Root supplies its styled segments automatically. Each editable segment is an input, while separators are text spans. Field labels the group, associates the description, and focuses the first segment when its label is pressed.
 
+## Examples
+
+### Date and Time
+
+<ComponentPreview name="v2-date-input-date-and-time-demo" />
+
+`granularity="minute"` adds hour and minute segments. `hourCycle` picks a 12- or 24-hour clock.
+
+### Disabled
+
+<ComponentPreview name="v2-date-input-disabled-demo" />
+
 ## Values and locale
 
 Use ISO strings such as `"2026-12-16"`. A partial or empty date has value `null`; application callbacks receive a complete date once all segments are filled. Use `defaultValue` for an uncontrolled input, or `value` with `onValueChange(value, details)` to control it. `details.cancel()` refuses a change.

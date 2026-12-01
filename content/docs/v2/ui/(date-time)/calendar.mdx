@@ -43,6 +43,28 @@ Root supplies a styled heading, Previous and Next buttons, and one grid per disp
 
 Grid supplies styled Weekdays and Weeks when omitted. Weekdays builds the header row; Weeks builds the date rows and empty cells. Keep Day on its native table cell, and let the SDK supply grid roles, date names, and selection attributes.
 
+## Examples
+
+### Range
+
+<ComponentPreview name="v2-calendar-range-demo" />
+
+### Multiple Dates
+
+<ComponentPreview name="v2-calendar-multiple-demo" />
+
+`mode="multiple"` keeps a sorted list of the chosen dates.
+
+### Two Months
+
+<ComponentPreview name="v2-calendar-two-months-demo" />
+
+### Unavailable Dates
+
+<ComponentPreview name="v2-calendar-unavailable-demo" />
+
+`min`, `max`, and `unavailable` limit what can be chosen. Here weekends are unavailable.
+
 ## Values and modes
 
 Dates are ISO strings such as `"2026-12-16"`, with no time or time zone attached. Single mode uses a string or `null`; `mode="multiple"` uses a sorted string array; `mode="range"` uses `[start, end]` or `null`.

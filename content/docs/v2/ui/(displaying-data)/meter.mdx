@@ -31,6 +31,20 @@ import * as Meter from '@/components/ui/meter';
 
 Root exposes the meter role, accessible value, and range. Label gives it a visible name, or use `aria-label` on Root. Value displays the formatted reading and is hidden from assistive technology to avoid announcing it twice. Track holds the SDK-sized Indicator.
 
+## Examples
+
+### Color
+
+<ComponentPreview name="v2-meter-color-demo" />
+
+Pick the color for what the measurement means. The meter does not infer it from the value.
+
+### Custom Format
+
+<ComponentPreview name="v2-meter-custom-format-demo" />
+
+`format` sets the visible text. `getValueLabel` gives screen readers the same reading in words.
+
 ## Measurement and range
 
 Use Meter for measurements such as storage used, battery level, or account quotas. Use [Progress Bar](/docs/v2/ui/progress-bar) for a task advancing toward completion. A meter always has a numeric `value` and has no indeterminate state.

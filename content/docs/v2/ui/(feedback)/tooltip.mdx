@@ -28,6 +28,8 @@ import * as Tooltip from '@/components/ui/tooltip';
 
 ## Examples
 
+`Content` takes `size` (`xsmall`, `small` by default, or `medium`) and `variant` (`dark` by default, or `light`). The arrow follows both.
+
 ### Light
 
 <ComponentPreview name="v2-tooltip-light-demo" />
@@ -60,16 +62,6 @@ Set `toggleable` for an info button whose only job is the tip, so a press opens 
 
 ```tsx
 <Tooltip.Content side="right">Keyboard shortcuts</Tooltip.Content>
-```
-
-## Sizes and variants
-
-`Content` takes v1's `size` (`xsmall`, `small` by default, or `medium`) and `variant` (`dark` by default, or `light`). The arrow follows both.
-
-```tsx
-<Tooltip.Content size="medium" variant="light">
-  Saved automatically
-</Tooltip.Content>
 ```
 
 ## Data attributes

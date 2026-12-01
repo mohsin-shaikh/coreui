@@ -32,6 +32,20 @@ Use one control per `Root`, such as V2 Input, Textarea, Checkbox, Switch, Select
 
 `Label` shows a decorative required marker when its control is required. The marker is hidden from assistive technology; `required` belongs on the control. Use Field's `Label` inside a field so its validation and disabled state stay connected.
 
+## Examples
+
+### Has Error
+
+<ComponentPreview name="v2-field-has-error-demo" />
+
+Set `invalid` to show an error now, or let a submit find the control invalid. `match` shows an `Error` only for a specific problem.
+
+### Disabled
+
+<ComponentPreview name="v2-field-disabled-demo" />
+
+`disabled` on the field disables its control and dims its label and description.
+
 ## Validation
 
 Put fields in a native form and set constraints such as `required`, `type="email"`, or `pattern` on the control. Errors appear after an invalid submit attempt and update as the value changes. The first invalid control receives focus. `Error` without children uses the browser's validation message; `match` selects a native validity condition. Reset restores default values and hides errors.
