@@ -12,6 +12,7 @@ import {
 } from '@ui-sdk/react/alert-dialog';
 
 import { cn } from '@/utils/cn';
+import { tv, type VariantProps } from '@/utils/v2/tv';
 
 function Root(props: React.ComponentProps<typeof AlertDialog>) {
   return <AlertDialog {...props} />;
@@ -84,23 +85,34 @@ function Description({ className, ...props }: React.ComponentProps<typeof AlertD
   );
 }
 
-function Close({ className, variant = 'neutral', ...props }: React.ComponentProps<typeof AlertDialogClose> & { variant?: 'neutral' | 'danger' }) {
+const closeVariants = tv({
+  base: [
+    'inline-flex h-9 items-center justify-center rounded-lg px-3 text-label-sm outline-none',
+    'shadow-regular-xs ring-1 ring-inset transition duration-200 ease-out hover:shadow-none focus-visible:ring-2',
+    'data-disabled:cursor-not-allowed data-disabled:bg-bg-weak-50 data-disabled:text-text-disabled-300 data-disabled:shadow-none data-disabled:hover:bg-bg-weak-50',
+    'data-pending:cursor-progress',
+  ],
+  variants: {
+    variant: {
+      neutral: 'bg-bg-white-0 text-text-strong-950 ring-stroke-soft-200 hover:bg-bg-weak-50 focus-visible:ring-primary-base',
+      danger: 'bg-error-base text-static-white ring-transparent hover:bg-red-700 focus-visible:shadow-button-error-focus focus-visible:ring-error-base',
+    },
+  },
+  defaultVariants: {
+    variant: 'neutral',
+  },
+});
+
+type CloseVariantProps = VariantProps<typeof closeVariants>;
+
+function Close({ className, variant, ...props }: React.ComponentProps<typeof AlertDialogClose> & CloseVariantProps) {
   return (
     <AlertDialogClose
-      className={(state) => cn(
-        'inline-flex h-9 items-center justify-center rounded-lg bg-bg-white-0 px-3 text-label-sm text-text-strong-950 shadow-regular-xs outline-none',
-        'ring-1 ring-inset ring-stroke-soft-200 transition duration-200 ease-out',
-        'hover:bg-bg-weak-50 hover:shadow-none focus-visible:ring-2 focus-visible:ring-primary-base',
-        variant === 'danger' && 'bg-error-base text-static-white ring-transparent hover:bg-red-700 focus-visible:shadow-button-error-focus focus-visible:ring-error-base',
-        'data-disabled:cursor-not-allowed data-disabled:bg-bg-weak-50 data-disabled:text-text-disabled-300 data-disabled:shadow-none data-disabled:hover:bg-bg-weak-50',
-        'data-pending:cursor-progress',
-        typeof className === 'function' ? className(state) : className,
-      )}
+      className={(state) => cn(closeVariants({ variant }), typeof className === 'function' ? className(state) : className)}
       {...props}
     />
   );
 }
-
 
 /** Shows the trigger's `shortcut` keys. Put it inside `Trigger`. */
 function Shortcut({ className, ...props }: React.ComponentProps<typeof AlertDialogShortcut>) {

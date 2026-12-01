@@ -9,27 +9,37 @@ import {
 } from '@ui-sdk/react/progress';
 
 import { cn } from '@/utils/cn';
+import { tv, type VariantProps } from '@/utils/v2/tv';
 
-const colors = {
-  blue: '[--progress-fill:var(--color-information-base)]',
-  red: '[--progress-fill:var(--color-error-base)]',
-  orange: '[--progress-fill:var(--color-warning-base)]',
-  green: '[--progress-fill:var(--color-success-base)]',
-};
+const progressBarVariants = tv({
+  base: 'flex w-full flex-col gap-2',
+  variants: {
+    // The indicator reads --progress-fill.
+    color: {
+      blue: '[--progress-fill:var(--color-information-base)]',
+      red: '[--progress-fill:var(--color-error-base)]',
+      orange: '[--progress-fill:var(--color-warning-base)]',
+      green: '[--progress-fill:var(--color-success-base)]',
+    },
+  },
+  defaultVariants: {
+    color: 'blue',
+  },
+});
 
-type ProgressBarColor = keyof typeof colors;
+type ProgressBarVariantProps = VariantProps<typeof progressBarVariants>;
+type ProgressBarColor = NonNullable<ProgressBarVariantProps['color']>;
 
 function Root({
   className,
-  color = 'blue',
+  color,
   ...props
-}: Omit<React.ComponentProps<typeof Progress>, 'color'> & { color?: ProgressBarColor }) {
+}: Omit<React.ComponentProps<typeof Progress>, 'color'> & ProgressBarVariantProps) {
   return (
     <Progress
       className={(state) =>
         cn(
-          'flex w-full flex-col gap-2',
-          colors[color],
+          progressBarVariants({ color }),
           typeof className === 'function' ? className(state) : className,
         )
       }
@@ -107,4 +117,4 @@ function Indicator({
   );
 }
 
-export { Root, Label, Value, Track, Indicator, type ProgressBarColor };
+export { Root, Label, Value, Track, Indicator, progressBarVariants, type ProgressBarVariantProps, type ProgressBarColor };

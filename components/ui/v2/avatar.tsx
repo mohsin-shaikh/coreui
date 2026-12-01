@@ -3,47 +3,52 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@ui-sdk/react/avatar';
 
 import { cn } from '@/utils/cn';
+import { tv, type VariantProps } from '@/utils/v2/tv';
 
-const sizes = {
-  '80': 'size-20 text-title-h5',
-  '72': 'size-18 text-title-h5',
-  '64': 'size-16 text-title-h5',
-  '56': 'size-14 text-label-lg',
-  '48': 'size-12 text-label-lg',
-  '40': 'size-10 text-label-md',
-  '32': 'size-8 text-label-sm',
-  '24': 'size-6 text-label-xs',
-  '20': 'size-5 text-label-xs',
-};
+const avatarVariants = tv({
+  base: 'relative inline-flex shrink-0 items-center justify-center rounded-full text-center select-none',
+  variants: {
+    size: {
+      '80': 'size-20 text-title-h5',
+      '72': 'size-18 text-title-h5',
+      '64': 'size-16 text-title-h5',
+      '56': 'size-14 text-label-lg',
+      '48': 'size-12 text-label-lg',
+      '40': 'size-10 text-label-md',
+      '32': 'size-8 text-label-sm',
+      '24': 'size-6 text-label-xs',
+      '20': 'size-5 text-label-xs',
+    },
+    color: {
+      gray: 'bg-bg-soft-200 text-text-strong-950',
+      yellow: 'bg-yellow-200 text-yellow-950',
+      blue: 'bg-blue-200 text-blue-950',
+      sky: 'bg-sky-200 text-sky-950',
+      purple: 'bg-purple-200 text-purple-950',
+      red: 'bg-red-200 text-red-950',
+    },
+  },
+  defaultVariants: {
+    size: '80',
+    color: 'gray',
+  },
+});
 
-const colors = {
-  gray: 'bg-bg-soft-200 text-text-strong-950',
-  yellow: 'bg-yellow-200 text-yellow-950',
-  blue: 'bg-blue-200 text-blue-950',
-  sky: 'bg-sky-200 text-sky-950',
-  purple: 'bg-purple-200 text-purple-950',
-  red: 'bg-red-200 text-red-950',
-};
-
-type AvatarSize = keyof typeof sizes;
-type AvatarColor = keyof typeof colors;
+type AvatarVariantProps = VariantProps<typeof avatarVariants>;
+type AvatarSize = NonNullable<AvatarVariantProps['size']>;
+type AvatarColor = NonNullable<AvatarVariantProps['color']>;
 
 function Root({
   className,
-  size = '80',
-  color = 'gray',
+  size,
+  color,
   ...props
-}: Omit<React.ComponentProps<typeof Avatar>, 'color'> & {
-  size?: AvatarSize;
-  color?: AvatarColor;
-}) {
+}: Omit<React.ComponentProps<typeof Avatar>, 'color'> & AvatarVariantProps) {
   return (
     <Avatar
       className={(state) =>
         cn(
-          'relative inline-flex shrink-0 items-center justify-center rounded-full text-center select-none',
-          sizes[size],
-          colors[color],
+          avatarVariants({ size, color }),
           typeof className === 'function' ? className(state) : className,
         )
       }
@@ -86,4 +91,4 @@ function Fallback({
   );
 }
 
-export { Root, Image, Fallback, type AvatarSize, type AvatarColor };
+export { Root, Image, Fallback, avatarVariants, type AvatarVariantProps, type AvatarSize, type AvatarColor };
