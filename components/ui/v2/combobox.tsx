@@ -11,6 +11,13 @@ import {
   ComboboxItem,
   ComboboxItemText,
   ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxSeparator,
+  ComboboxItemIcon,
+  ComboboxStatus,
+  ComboboxSelectAll,
+  ComboboxCreate,
   ComboboxItemIndicator,
   ComboboxChips,
   ComboboxChip,
@@ -194,5 +201,113 @@ function ChipRemove({ className, children, ...props }: React.ComponentProps<type
   </ComboboxChipRemove>;
 }
 
-export { Root, Label, InputGroup, Input, Trigger, Clear, Content, List, Item, ItemText, ItemIndicator, Empty, Chips, Chip, ChipRemove };
+function Group({ className, ...props }: React.ComponentProps<typeof ComboboxGroup>) {
+  return (
+    <ComboboxGroup
+      className={(state) => cn('flex flex-col', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+function GroupLabel({ className, ...props }: React.ComponentProps<typeof ComboboxGroupLabel>) {
+  return (
+    <ComboboxGroupLabel
+      className={(state) => cn('px-2 py-1.5 text-label-xs text-text-sub-600', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+function Separator({ className, ...props }: React.ComponentProps<typeof ComboboxSeparator>) {
+  return (
+    <ComboboxSeparator
+      className={(state) => cn('-mx-2 my-1 h-px shrink-0 bg-stroke-soft-200', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+function ItemIcon({ className, ...props }: React.ComponentProps<typeof ComboboxItemIcon>) {
+  return (
+    <ComboboxItemIcon
+      className={(state) => cn(
+        'inline-flex size-5 shrink-0 items-center justify-center text-text-sub-600 [&_svg]:size-5 data-mirror:rtl:-scale-x-100',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function Status({ className, children, ...props }: React.ComponentProps<typeof ComboboxStatus>) {
+  return (
+    <ComboboxStatus
+      className={(state) => cn('px-2 py-1.5 text-paragraph-xs text-text-soft-400 empty:p-0', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    >
+      {(state) => {
+        if (children !== undefined) return typeof children === 'function' ? children(state) : children;
+        if (state.loading) return 'Searching…';
+        return state.count ? `${state.count} ${state.count === 1 ? 'result' : 'results'}` : '';
+      }}
+    </ComboboxStatus>
+  );
+}
+
+const checkIcon = <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const minusIcon = <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
+
+function SelectAll({ className, children = 'Select all', ...props }: Omit<React.ComponentProps<typeof ComboboxSelectAll>, 'children'> & { children?: React.ReactNode }) {
+  return (
+    <ComboboxSelectAll
+      className={(state) => cn(
+        'flex min-h-9 cursor-pointer items-center gap-2 rounded-lg p-2 text-label-sm text-text-strong-950 outline-none',
+        'data-highlighted:bg-bg-weak-50 data-disabled:cursor-not-allowed data-disabled:text-text-disabled-300',
+        'group-data-[modality=keyboard]/combobox-content:data-highlighted:ring-2 group-data-[modality=keyboard]/combobox-content:data-highlighted:ring-inset group-data-[modality=keyboard]/combobox-content:data-highlighted:ring-primary-base',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    >
+      {(state) => (
+        <>
+          <span className="min-w-0 flex-1">{children}</span>
+          <span className="ms-auto inline-flex size-5 shrink-0 items-center justify-center text-primary-base">
+            {state.checked ? checkIcon : state.indeterminate ? minusIcon : null}
+          </span>
+        </>
+      )}
+    </ComboboxSelectAll>
+  );
+}
+
+function Create({ className, children, ...props }: React.ComponentProps<typeof ComboboxCreate>) {
+  return (
+    <ComboboxCreate
+      className={(state) => cn(
+        'flex min-h-9 cursor-pointer items-center gap-2 rounded-lg p-2 text-paragraph-sm text-text-strong-950 outline-none',
+        'data-highlighted:bg-bg-weak-50 data-pending:cursor-wait data-pending:text-text-sub-600',
+        'group-data-[modality=keyboard]/combobox-content:data-highlighted:ring-2 group-data-[modality=keyboard]/combobox-content:data-highlighted:ring-inset group-data-[modality=keyboard]/combobox-content:data-highlighted:ring-primary-base',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    >
+      {(state) => children !== undefined ? (typeof children === 'function' ? children(state) : children) : (
+        <>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" className={cn('shrink-0 text-text-sub-600', state.pending && 'animate-spin motion-reduce:animate-none')}>
+            {state.pending
+              ? <path d="M10 3.5a6.5 6.5 0 1 0 6.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              : <path d="M10 4.5v11M4.5 10h11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />}
+          </svg>
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate">{state.pending ? `Creating “${state.query}”…` : `Create “${state.query}”`}</span>
+            {state.error ? <span className="text-paragraph-xs text-error-base">{state.error instanceof Error ? state.error.message : String(state.error)}</span> : null}
+          </span>
+        </>
+      )}
+    </ComboboxCreate>
+  );
+}
+
+export { Root, Label, InputGroup, Input, Trigger, Clear, Content, List, Item, ItemText, ItemIndicator, Empty, Chips, Chip, ChipRemove, Group, GroupLabel, Separator, ItemIcon, Status, SelectAll, Create };
 export { ComboboxValue as Value, createComboboxController } from '@ui-sdk/react/combobox';

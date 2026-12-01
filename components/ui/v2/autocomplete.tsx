@@ -11,6 +11,11 @@ import {
   AutocompleteItem,
   AutocompleteItemText,
   AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
+  AutocompleteSeparator,
+  AutocompleteItemIcon,
+  AutocompleteStatus,
 } from '@ui-sdk/react/autocomplete';
 
 import { cn } from '@/utils/cn';
@@ -156,5 +161,59 @@ function Content({ className, sideOffset = 8, collisionPadding = 8, ...props }: 
   );
 }
 
-export { Root, Label, InputGroup, Input, Trigger, Clear, Content, List, Item, ItemText, Empty };
+function Group({ className, ...props }: React.ComponentProps<typeof AutocompleteGroup>) {
+  return (
+    <AutocompleteGroup
+      className={(state) => cn('flex flex-col', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+function GroupLabel({ className, ...props }: React.ComponentProps<typeof AutocompleteGroupLabel>) {
+  return (
+    <AutocompleteGroupLabel
+      className={(state) => cn('px-2 py-1.5 text-label-xs text-text-sub-600', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+function Separator({ className, ...props }: React.ComponentProps<typeof AutocompleteSeparator>) {
+  return (
+    <AutocompleteSeparator
+      className={(state) => cn('-mx-2 my-1 h-px shrink-0 bg-stroke-soft-200', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+function ItemIcon({ className, ...props }: React.ComponentProps<typeof AutocompleteItemIcon>) {
+  return (
+    <AutocompleteItemIcon
+      className={(state) => cn(
+        'inline-flex size-5 shrink-0 items-center justify-center text-text-sub-600 [&_svg]:size-5 data-mirror:rtl:-scale-x-100',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function Status({ className, children, ...props }: React.ComponentProps<typeof AutocompleteStatus>) {
+  return (
+    <AutocompleteStatus
+      className={(state) => cn('px-2 py-1.5 text-paragraph-xs text-text-soft-400 empty:p-0', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    >
+      {(state) => {
+        if (children !== undefined) return typeof children === 'function' ? children(state) : children;
+        if (state.loading) return 'Searching…';
+        return state.count ? `${state.count} ${state.count === 1 ? 'result' : 'results'}` : '';
+      }}
+    </AutocompleteStatus>
+  );
+}
+
+export { Root, Label, InputGroup, Input, Trigger, Clear, Content, List, Item, ItemText, Empty, Group, GroupLabel, Separator, ItemIcon, Status };
 export { createAutocompleteController } from '@ui-sdk/react/autocomplete';

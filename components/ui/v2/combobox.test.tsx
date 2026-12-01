@@ -6,6 +6,7 @@ import { createAgent } from '@ui-sdk/react/agent';
 import { expect, test, vi } from 'vitest';
 
 import ComboboxDemo from '@/components/demos/v2/combobox-demo';
+import ComboboxGroupsDemo from '@/components/demos/v2/combobox-groups-demo';
 import * as Combobox from '@/components/ui/v2/combobox';
 
 const agent = createAgent();
@@ -317,4 +318,44 @@ test('agents discover all fields and buttons, select by label, and update applic
   expect(input().value).toBe('Next.js');
   expect(screen.getByText('Primary: Next.js · Compare: Astro')).toBeTruthy();
   expect(result()).toBe('');
+});
+
+test('groups are named and filtering hides a group with no match', async () => {
+  const user = userEvent.setup();
+  render(<ComboboxGroupsDemo />);
+
+  await user.click(screen.getByRole('button', { name: 'Show labels' }));
+  expect(screen.getByRole('group', { name: 'Work' })).toBeTruthy();
+  expect(screen.getByRole('group', { name: 'Status' })).toBeTruthy();
+
+  await user.type(screen.getByRole('combobox', { name: 'Labels' }), 'blo');
+
+  expect(screen.getByRole('option', { name: 'Blocked' })).toBeTruthy();
+  expect(screen.queryByRole('group', { name: 'Work' })).toBeNull();
+});
+
+test('select all selects every option and then clears them', async () => {
+  const user = userEvent.setup();
+  render(<ComboboxGroupsDemo />);
+
+  await user.click(screen.getByRole('button', { name: 'Show labels' }));
+  const all = screen.getByRole('option', { name: 'Select all' });
+
+  await user.click(all);
+  for (const name of ['Bug', 'Feature', 'Docs', 'Blocked', 'In review']) {
+    expect(screen.getByRole('option', { name }).getAttribute('aria-selected')).toBe('true');
+  }
+
+  await user.click(screen.getByRole('option', { name: 'Select all' }));
+  expect(screen.getByRole('option', { name: 'Bug' }).getAttribute('aria-selected')).toBe('false');
+});
+
+test('the create option adds a new label and selects it', async () => {
+  const user = userEvent.setup();
+  render(<ComboboxGroupsDemo />);
+
+  await user.type(screen.getByRole('combobox', { name: 'Labels' }), 'Design');
+  await user.click(await screen.findByRole('option', { name: /Create “Design”/ }));
+
+  expect(await screen.findByRole('button', { name: 'Remove Design' })).toBeTruthy();
 });

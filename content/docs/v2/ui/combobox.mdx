@@ -117,3 +117,9 @@ The supplied Content styles target `presentation="popover"`. Content follows the
 Styled SDK parts forward refs, `render`, and state-based classes and styles. InputGroup takes native div props and refs. Trigger, Clear, ItemIndicator, Empty, and ChipRemove accept custom children; decorative default icons are hidden from assistive technology. Give ChipRemove a name identifying its value. Value is the SDK's render helper and renders no styled element.
 
 `createComboboxController` is re-exported for selecting, clearing, querying, opening, highlighting, and focusing. Controller and agent actions use the same change callbacks as user input.
+
+## Groups, select all and creating options
+
+<ComponentPreview name="v2-combobox-groups-demo" />
+
+`Group` and `GroupLabel` name a set of options, and `Separator` divides them. Filtering hides groups and separators with no match. In a `multiple` combobox, `SelectAll` selects or clears every matching option, or only its group's options when it sits inside a `Group`. `Create` offers the typed text when nothing matches it exactly. It doesn't select anything by itself: add the new option in `onCreate` and select it, as the demo does. Return a promise to show it as pending. `Status` shows the result count, or pass your own text. `ItemIcon` keeps an icon out of the option's name.
