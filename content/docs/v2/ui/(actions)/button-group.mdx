@@ -50,6 +50,37 @@ Button Group in v2 uses [UI SDK](https://ui-sdk.dev) so one item stays pressed a
 
 Give the group a name and every item a `value`. The pressed item is the current view. Left and Right move between the items.
 
+## Usage
+
+```tsx
+import * as ButtonGroup from '@/components/ui/v2/button-group';
+
+<ButtonGroup.Root defaultValue={['grid']} deselectable={false} aria-label="View">
+  <ButtonGroup.Item value="grid">Grid view</ButtonGroup.Item>
+  <ButtonGroup.Item value="list">List view</ButtonGroup.Item>
+</ButtonGroup.Root>
+```
+
+Button Group is a toggle group: each `Item` is a toggle button with a `value`, and `Root` keeps the pressed values as a list. Name the group with `aria-label`. `Icon` sizes a decorative icon beside an item's text.
+
+## One or several
+
+By default, pressing one item unpresses the others. Set `deselectable={false}` so one item always stays pressed, as a view switcher needs. Set `multiple` to let several stay pressed, like bold, italic and underline.
+
+Use `defaultValue`, or `value` with `onValueChange(value, details)` to control the pressed items.
+
+```tsx
+<ButtonGroup.Root multiple aria-label="Text style">
+  <ButtonGroup.Item value="bold">Bold</ButtonGroup.Item>
+  <ButtonGroup.Item value="italic">Italic</ButtonGroup.Item>
+  <ButtonGroup.Item value="underline">Underline</ButtonGroup.Item>
+</ButtonGroup.Root>
+```
+
+## Keyboard
+
+The group is one tab stop. Tab enters on the pressed item, or the first one. Left and Right Arrow move between items, swapped in right-to-left text, and Home and End go to the ends. Enter or Space presses the focused item.
+
 ## Data attributes
 
 Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.

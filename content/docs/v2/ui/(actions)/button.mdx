@@ -50,6 +50,36 @@ Button in v2 uses [UI SDK](https://ui-sdk.dev) for the press, the pending state,
 
 The label is the button’s name. Return a promise from `onClick` to hold the button until the action finishes. Stroke, ghost, and the other sizes stay in v1.
 
+## Usage
+
+```tsx
+import * as Button from '@/components/ui/v2/button';
+import { RiAddLine } from '@remixicon/react';
+
+<Button.Root>
+  <Button.Icon>
+    <RiAddLine />
+  </Button.Icon>
+  New project
+</Button.Root>
+```
+
+`Root` renders a native `button` with `type="button"` unless you pass another `type`. `Icon` sizes a decorative icon to sit beside the text. A button with only an icon needs an `aria-label`.
+
+## Pending actions
+
+Return a promise from `onClick` to keep the button pending until it settles. It keeps focus, ignores further presses, and gets `data-pending`, so a form can't submit twice. After a second, screen readers hear "Loading"; set `pendingAnnouncement` to change it, or pass an empty string to silence it.
+
+```tsx
+<Button.Root pendingAnnouncement="Saving" onClick={() => saveDraft()}>
+  Save draft
+</Button.Root>
+```
+
+## Disabled
+
+`disabled` works like the native attribute: the button can't be focused or pressed. Add `focusableWhenDisabled` to keep it in the tab order with `aria-disabled` instead, so it keeps focus while it becomes disabled and can host a tooltip that says why.
+
 ## Data attributes
 
 Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
