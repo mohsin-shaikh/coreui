@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import localFont from 'next/font/local';
-import { VersionBanner } from '@/components/version-banner';
+import { bannerDismissedScript, VersionBanner } from '@/components/version-banner';
 import { Provider } from '@/components/provider';
 import { cn } from '@/lib/cn';
 import { siteUrl } from '@/lib/shared';
@@ -43,6 +43,9 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       )}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bannerDismissedScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <VersionBanner />
         <Provider>{children}</Provider>
