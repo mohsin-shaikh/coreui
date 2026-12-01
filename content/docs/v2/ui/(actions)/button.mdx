@@ -1,17 +1,15 @@
 ---
 title: Button
-description: Run an action from a primary button.
+description: Run an action, in any of CoreUI's button looks.
 ---
 
 <ComponentPreview name="v2-button-demo" />
 
-Button in v2 uses [UI SDK](https://ui-sdk.dev) for the press, the pending state, and keeping a disabled button reachable. CoreUI supplies the primary filled look.
+Button in v2 uses [UI SDK](https://ui-sdk.dev) for the press, the pending state, and keeping a disabled button reachable. CoreUI supplies the variants, modes, and sizes.
 
 ## Installation
 
 <V2Installation name="button" />
-
-The label is the button’s name. Return a promise from `onClick` to hold the button until the action finishes. Stroke, ghost, and the other sizes stay in v1.
 
 ## Usage
 
@@ -29,15 +27,70 @@ import { RiAddLine } from '@remixicon/react';
 
 `Root` renders a native `button` with `type="button"` unless you pass another `type`. `Icon` sizes a decorative icon to sit beside the text. A button with only an icon needs an `aria-label`.
 
+## Variants, modes, and sizes
+
+<ComponentPreview name="v2-button-variants-demo" />
+
+`variant` sets the color: `primary` (default), `neutral`, or `error`. `mode` sets the weight: `filled` (default), `stroke`, `lighter`, or `ghost`. `size` sets the height: `medium` (40px, default), `small`, `xsmall`, or `xxsmall`. They are the same looks as v1's button, so a v1 button keeps its props when you move it to v2.
+
+```tsx
+<Button.Root variant="neutral" mode="stroke" size="small">
+  Cancel
+</Button.Root>
+```
+
+`className` is merged last, so it overrides any of them. It can also be a function of the button's state, `{ disabled, pending, error }`. To give another element a button's look, such as a link from your router, use `buttonClasses({ variant, mode, size })`.
+
 ## Pending actions
+
+<ComponentPreview name="v2-button-pending-demo" />
 
 Return a promise from `onClick` to keep the button pending until it settles. It keeps focus, ignores further presses, and gets `data-pending`, so a form can't submit twice. After a second, screen readers hear "Loading"; set `pendingAnnouncement` to change it, or pass an empty string to silence it.
 
+Mark content with `data-show="idle"` or `data-show="pending"` to swap it while the button waits. The button hides the other one for you. Keep the label the same and swap only the icon: a label that changes while the button has focus isn't reliably announced.
+
 ```tsx
-<Button.Root pendingAnnouncement="Saving" onClick={() => saveDraft()}>
+<Button.Root onClick={() => saveDraft()} pendingAnnouncement="Saving">
+  <Button.Icon data-show="idle"><RiSave3Line /></Button.Icon>
+  <Button.Icon data-show="pending"><RiLoader4Line className="animate-spin" /></Button.Icon>
   Save draft
 </Button.Root>
 ```
+
+## Errors
+
+If the handler throws or its promise rejects, the button's `error` state holds the reason until the next press. Pass a function as `children` to read it, for example to offer a retry.
+
+```tsx
+<Button.Root onClick={() => publish()}>
+  {(state) => (state.error ? 'Try again' : 'Publish')}
+</Button.Root>
+```
+
+Show what went wrong next to the button as well, so the reason is visible and not only the new label.
+
+## Links
+
+Pass an element to `render` to make the button a link. It keeps its `href` and link semantics, including opening in a new tab. A router's link works the same way. A disabled or pending button stops the navigation. This replaces v1's `asChild`.
+
+```tsx
+import Link from 'next/link';
+
+<Button.Root render={<Link href="/settings" />} variant="neutral" mode="stroke">
+  Settings
+</Button.Root>
+```
+
+## Forms
+
+`Root` defaults to `type="button"`, so it never submits a form by accident. Set `type="submit"` to submit, or `type="reset"` to restore the form's default values.
+
+```tsx
+<Button.Root type="submit">Subscribe</Button.Root>
+<Button.Root type="reset" variant="neutral" mode="ghost">Reset</Button.Root>
+```
+
+A button only tracks the promise from its own `onClick`. For an async form submit handler, keep your own pending flag and set `disabled` with `focusableWhenDisabled` while it runs.
 
 ## Disabled
 

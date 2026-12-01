@@ -13,7 +13,7 @@ v1 and v2 can live in the same project. v2 files go in `components/ui/v2`, so yo
 | Behavior | Radix UI, react-day-picker, react-aria-components, sonner | [UI SDK](https://ui-sdk.dev) for every component |
 | Files | `components/ui/*.tsx` | `components/ui/v2/*.tsx` |
 | Utilities | `cn`, `tv`, `recursiveCloneChildren`, `Polymorphic` | `cn` only |
-| Styling hooks | Variant props such as `variant`, `mode`, and `size` | `className` plus `data-slot` and state attributes |
+| Styling hooks | Variant props such as `variant`, `mode`, and `size` | Button keeps its variant props. Elsewhere, `className` plus `data-slot` and state attributes |
 | Custom elements | `asChild` | `render` |
 | Styles | `styles/coreui.css` | The same file, plus `@layer ui-sdk;` above Tailwind |
 
@@ -41,29 +41,16 @@ The design tokens didn't change. Colors, typography, shadows, and dark mode come
     ```
   </Step>
   <Step>
-    ### Replace variant props with classes
+    ### Check variant props and `asChild`
 
-    v2 components ship one default look. Where v1 took a prop, pass classes or target the component's data attributes. Each page has a **Data attributes** section listing them.
-
-    The example below rebuilds v1's `variant="neutral" mode="stroke"` button from the same classes v1 uses. `cn` drops the v2 defaults they replace, such as the primary background and focus ring, and keeps the size and typography.
+    Button keeps v1's `variant`, `mode`, and `size` props with the same looks, so those stay as they are. Replace `asChild` with `render`:
 
     ```tsx
-    // v1
-    <Button.Root variant="neutral" mode="stroke">Cancel</Button.Root>
-
-    // v2
-    <Button.Root
-      className={cn(
-        'bg-bg-white-0 text-text-sub-600 shadow-regular-xs ring-1 ring-inset ring-stroke-soft-200',
-        'hover:bg-bg-weak-50 hover:text-text-strong-950 hover:shadow-none hover:ring-transparent',
-        'focus-visible:text-text-strong-950 focus-visible:shadow-button-important-focus focus-visible:ring-stroke-strong-950',
-      )}
-    >
-      Cancel
-    </Button.Root>
+    <Button.Root asChild variant="neutral" mode="stroke"><Link href="/settings">Settings</Link></Button.Root> // [!code --]
+    <Button.Root render={<Link href="/settings" />} variant="neutral" mode="stroke">Settings</Button.Root> // [!code ++]
     ```
 
-    If you use a variant in many places, wrap it once in your own component rather than repeating the classes.
+    Other v2 components ship one default look. Where their v1 version took a styling prop, pass classes through `className` or target the component's data attributes. Each page lists them under **Data attributes**.
   </Step>
   <Step>
     ### Remove what you no longer use

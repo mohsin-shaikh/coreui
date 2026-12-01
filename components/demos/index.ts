@@ -545,6 +545,8 @@ import V2CheckboxGroupDemo, { code as v2CheckboxGroupDemoCode } from './v2/check
 import V2DrawerDemo, { code as v2DrawerDemoCode } from './v2/drawer-demo';
 import V2AccordionDemo, { code as v2AccordionDemoCode } from './v2/accordion-demo';
 import V2ButtonDemo, { code as v2ButtonDemoCode } from './v2/button-demo';
+import V2ButtonVariantsDemo, { code as v2ButtonVariantsDemoCode } from './v2/button-variants-demo';
+import V2ButtonPendingDemo, { code as v2ButtonPendingDemoCode } from './v2/button-pending-demo';
 import V2ButtonGroupDemo, { code as v2ButtonGroupDemoCode } from './v2/button-group-demo';
 import V2SegmentedControlDemo, { code as v2SegmentedControlDemoCode } from './v2/segmented-control-demo';
 import V2DigitInputDemo, { code as v2DigitInputDemoCode } from './v2/digit-input-demo';
@@ -1614,6 +1616,14 @@ export const Index: Record<
   'v2-button-demo': {
     component: V2ButtonDemo,
     code: v2ButtonDemoCode,
+  },
+  'v2-button-variants-demo': {
+    component: V2ButtonVariantsDemo,
+    code: v2ButtonVariantsDemoCode,
+  },
+  'v2-button-pending-demo': {
+    component: V2ButtonPendingDemo,
+    code: v2ButtonPendingDemoCode,
   },
   'v2-button-group-demo': {
     component: V2ButtonGroupDemo,
