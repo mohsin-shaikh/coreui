@@ -4,15 +4,15 @@ description: What changes when you move a component from v1 to v2.
 icon: ArrowRightLeft
 ---
 
-v1 and v2 can live in the same project. v2 files go in `components/ui/v2`, so you can move one component at a time and leave the rest on v1.
+You can move one component at a time. A v2 component replaces its v1 file at the same path, such as `components/ui/button.tsx`, so the rest of your app keeps importing it from the same place, and the other components stay on v1 until you move them.
 
 ## What changed
 
 | | v1 | v2 |
 | --- | --- | --- |
 | Behavior | Radix UI, react-day-picker, react-aria-components, sonner | [UI SDK](https://ui-sdk.dev) for every component |
-| Files | `components/ui/*.tsx` | `components/ui/v2/*.tsx` |
-| Utilities | `cn`, `tv`, `recursiveCloneChildren`, `Polymorphic` | `cn`, and `utils/v2/tv` for components with variants |
+| Files | `components/ui/*.tsx` | The same paths. A v2 file replaces its v1 file |
+| Utilities | `cn`, `tv`, `recursiveCloneChildren`, `Polymorphic` | `cn`, and `tv` for components with variants |
 | Styling hooks | Variant props such as `variant`, `mode`, and `size` | Button keeps its variant props. Elsewhere, `className` plus `data-slot` and state attributes |
 | Custom elements | `asChild` | `render` |
 | Styles | `styles/coreui.css` | The same file, plus `@layer ui-sdk;` above Tailwind |
@@ -28,20 +28,14 @@ The design tokens didn't change. Colors, typography, shadows, and dark mode come
     Install `@ui-sdk/react` and `@ui-sdk/core`, then put `@layer ui-sdk;` on the first line of your global stylesheet. The [installation guide](/docs/v2/installation) shows both.
   </Step>
   <Step>
-    ### Copy the v2 component
+    ### Replace the v1 file
 
-    Each component page lists the packages it needs and any other v2 components it builds on.
+    Paste the v2 component over the v1 file at the same path. Imports elsewhere in your app don't change. Each component page lists the packages it needs and any other components it builds on.
+
+    You can keep v1's `utils/tv.ts` while some components are still on v1. It exports the same `tv` and `VariantProps` the v2 components import, and `cn` resolves their classes either way.
   </Step>
   <Step>
-    ### Update the imports
-
-    ```tsx
-    import * as Button from '@/components/ui/button'; // [!code --]
-    import * as Button from '@/components/ui/v2/button'; // [!code ++]
-    ```
-  </Step>
-  <Step>
-    ### Check variant props and `asChild`
+    ### Check the props
 
     Button keeps v1's `variant`, `mode`, and `size` props with the same looks, so those stay as they are. Replace `asChild` with `render`:
 
@@ -50,12 +44,19 @@ The design tokens didn't change. Colors, typography, shadows, and dark mode come
     <Button.Root render={<Link href="/settings" />} variant="neutral" mode="stroke">Settings</Button.Root> // [!code ++]
     ```
 
+    `Button.Icon` wraps its icon instead of taking it through `as`:
+
+    ```tsx
+    <Button.Icon as={RiArrowRightLine} /> // [!code --]
+    <Button.Icon><RiArrowRightLine /></Button.Icon> // [!code ++]
+    ```
+
     Other v2 components ship one default look. Where their v1 version took a styling prop, pass classes through `className` or target the component's data attributes. Each page lists them under **Data attributes**.
   </Step>
   <Step>
     ### Remove what you no longer use
 
-    Once nothing imports a v1 file, delete it. When no v1 component is left, you can also remove `utils/tv.ts`, `recursiveCloneChildren`, `Polymorphic`, and the Radix packages. Keep the `tailwind-variants` package: v2's `utils/v2/tv.ts` uses it. If nothing else uses `tailwind-merge`, you can remove that too.
+    Once nothing imports a v1 file, delete it. When no v1 component is left, remove `recursiveCloneChildren`, `Polymorphic`, and the Radix packages, and replace `utils/tv.ts` with the v2 version from the [installation guide](/docs/v2/installation). It doesn't need `tailwind-merge`, so you can remove that too if nothing else uses it.
   </Step>
 </Steps>
 

@@ -19,10 +19,6 @@ function title(name: string) {
     .join(' ');
 }
 
-function article(name: string) {
-  return /^[aeiou]/.test(name) ? 'an' : 'a';
-}
-
 /**
  * Installation steps for a v2 component. The package list and the other v2
  * components it needs are read from the component's own imports, so the
@@ -59,7 +55,7 @@ export async function V2Installation({ name }: { name: string }) {
               <li key={component}>
                 <Link href={`/docs/v2/ui/${component}`}>{title(component)}</Link>
                 {' — '}
-                <code>{`components/ui/v2/${component}.tsx`}</code>
+                <code>{`components/ui/${component}.tsx`}</code>
               </li>
             ))}
           </ul>
@@ -67,7 +63,7 @@ export async function V2Installation({ name }: { name: string }) {
       ) : null}
       <Step>
         <h3>
-          Create {article(name)} <code>{`${name}.tsx`}</code> file and paste the following code into it.
+          Create <code>{`components/ui/${name}.tsx`}</code> and paste the following code into it.
         </h3>
         <ComponentSource src={file} title={file} />
       </Step>

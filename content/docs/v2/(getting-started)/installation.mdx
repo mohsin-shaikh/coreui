@@ -104,9 +104,9 @@ v2 components are files you copy into your project. [UI SDK](https://ui-sdk.dev)
       </Tab>
     </Tabs>
 
-    <ComponentSource src="utils/v2/tv.ts" title="utils/v2/tv.ts" />
+    <ComponentSource src="utils/v2/tv.ts" title="utils/tv.ts" />
 
-    It sits in `utils/v2` so it doesn't replace v1's `utils/tv.ts` if you use both.
+    Already using v1? Keep your existing `utils/tv.ts` for now. The [migration guide](/docs/v2/migrating-from-v1) explains why it works with v2 components too.
   </Step>
   <Step>
     ### Set up the Inter font
@@ -148,4 +148,4 @@ v2 components are files you copy into your project. [UI SDK](https://ui-sdk.dev)
 
 ## Path aliases
 
-The components import from `@/utils/cn`, `@/utils/v2/tv`, and `@/components/ui/v2/*`. If your project uses a different alias or folder, change those imports after you paste a file.
+The components import from `@/utils/cn`, `@/utils/tv`, and `@/components/ui/*`. If your project uses a different alias or folder, change those imports after you paste a file.

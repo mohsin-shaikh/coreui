@@ -3,6 +3,8 @@ import { join } from 'node:path';
 
 import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
 
+import { toProjectPath } from '@/lib/project-path';
+
 export async function ComponentSource({
   src,
   title,
@@ -17,7 +19,7 @@ export async function ComponentSource({
   append?: string;
 }) {
   const filePath = join(/* turbopackIgnore: true */ process.cwd(), src);
-  const body = await readFile(filePath, 'utf8');
+  const body = toProjectPath(await readFile(filePath, 'utf8'));
   const prependedCode = prepend ? `${prepend}${body}` : body;
   const code = append ? `${prependedCode}${append}` : prependedCode;
   const ext = src.split('.').pop() || 'tsx';
@@ -27,7 +29,7 @@ export async function ComponentSource({
       lang={ext}
       code={code}
       codeblock={{
-        title: title ?? src,
+        title: toProjectPath(title ?? src),
         'data-line-numbers': true,
       }}
     />

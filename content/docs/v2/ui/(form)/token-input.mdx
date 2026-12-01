@@ -16,7 +16,7 @@ CoreUI styles the installed [UI SDK Token Input](https://ui-sdk.dev/docs/react/c
 ## Usage
 
 ```tsx
-import * as TokenInput from '@/components/ui/v2/token-input';
+import * as TokenInput from '@/components/ui/token-input';
 
 <TokenInput.Root defaultValue={[
   'Review ',
@@ -69,7 +69,7 @@ Nest [Trigger Menu](/docs/v2/ui/trigger-menu) inside Root. It automatically uses
 </TokenInput.Root>
 ```
 
-Import TriggerMenu from `@/components/ui/v2/trigger-menu`. Choosing a suggestion inserts an atomic token, rather than the plain text inserted by a normal TriggerMenu.Input. Enter chooses a suggestion while the menu is open, before the editor's submit shortcut runs. The demo keeps its named suggestions Content mounted with `aria-label="Message suggestions"` so agents can identify the nested menu even while it is closed.
+Import TriggerMenu from `@/components/ui/trigger-menu`. Choosing a suggestion inserts an atomic token, rather than the plain text inserted by a normal TriggerMenu.Input. Enter chooses a suggestion while the menu is open, before the editor's submit shortcut runs. The demo keeps its named suggestions Content mounted with `aria-label="Message suggestions"` so agents can identify the nested menu even while it is closed.
 
 ## Keyboard and forms
 

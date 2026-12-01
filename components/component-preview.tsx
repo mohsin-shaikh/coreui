@@ -11,6 +11,7 @@ import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
 
 import { Index } from '@/components/demos';
 import { cn } from '@/lib/cn';
+import { toProjectPath } from '@/lib/project-path';
 import { Icons } from './icons';
 
 const tabTriggerClassName = cn(
@@ -42,7 +43,7 @@ export function ComponentPreview({
 
   async function onCopy() {
     try {
-      await navigator.clipboard.writeText(demo.code);
+      await navigator.clipboard.writeText(toProjectPath(demo.code));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -100,7 +101,7 @@ export function ComponentPreview({
         <Tabs.Content value="code">
           <DynamicCodeBlock
             lang="tsx"
-            code={demo.code}
+            code={toProjectPath(demo.code)}
             codeblock={{
               allowCopy: false,
               className: 'my-0',

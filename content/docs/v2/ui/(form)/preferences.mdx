@@ -21,7 +21,7 @@ Define preferences in client code and pass stable instances to Root:
 'use client';
 
 import { useState } from 'react';
-import * as Preferences from '@/components/ui/v2/preferences';
+import * as Preferences from '@/components/ui/preferences';
 
 function FileView({ children }: { children: React.ReactNode }) {
   const [view] = useState(() => Preferences.createPreference({
