@@ -1,7 +1,89 @@
 import type { DocsPageLink } from '@/components/docs-page-header';
 
+export const v2ComponentPages = [
+  'accordion',
+  'alert-dialog',
+  'autocomplete',
+  'avatar',
+  'button',
+  'button-group',
+  'calendar',
+  'carousel',
+  'checkbox',
+  'collapsible',
+  'color-picker',
+  'combobox',
+  'command',
+  'date-input',
+  'date-picker',
+  'dialog',
+  'digit-input',
+  'divider',
+  'drawer',
+  'dropdown',
+  'field',
+  'file-input',
+  'hover-card',
+  'image-cropper',
+  'input',
+  'label',
+  'listbox',
+  'menubar',
+  'meter',
+  'navigation-menu',
+  'number-input',
+  'pagination',
+  'password-input',
+  'popover',
+  'preferences',
+  'progress-bar',
+  'progress-circle',
+  'radio',
+  'rating',
+  'resizable',
+  'scroll-area',
+  'segmented-control',
+  'select',
+  'slider',
+  'switch',
+  'tabs',
+  'textarea',
+  'time-input',
+  'timeline',
+  'toast',
+  'toggle',
+  'token-input',
+  'toolbar',
+  'tooltip',
+  'tree',
+  'trigger-menu',
+  'waterfall',
+] as const;
+
+const uiSdkDocNames: Partial<Record<(typeof v2ComponentPages)[number], string>> = {
+  'button-group': 'toggle',
+  'digit-input': 'otp-input',
+  divider: 'separator',
+  dropdown: 'menu',
+  'progress-bar': 'progress',
+  'progress-circle': 'progress',
+};
+
+const v2DocsPageLinks: Record<string, DocsPageLink[]> = Object.fromEntries(
+  v2ComponentPages.map((page) => [
+    `/docs/v2/ui/${page}`,
+    [
+      {
+        label: '@ui-sdk/react',
+        href: `https://ui-sdk.dev/docs/components/${uiSdkDocNames[page] ?? page}`,
+      },
+    ],
+  ]),
+);
+
 /** Dependency / external badges shown under the page description. */
 export const docsPageLinks: Record<string, DocsPageLink[]> = {
+  ...v2DocsPageLinks,
   '/docs/v1/ui/button': [
     {
       label: '@radix-ui/react-slot',
@@ -117,102 +199,6 @@ export const docsPageLinks: Record<string, DocsPageLink[]> = {
     {
       label: '@radix-ui/react-tabs',
       href: 'https://www.radix-ui.com/primitives/docs/components/tabs',
-    },
-  ],
-  '/docs/v2/ui/button-group': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/toggle',
-    },
-  ],
-  '/docs/v2/ui/button': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/button',
-    },
-  ],
-  '/docs/v2/ui/accordion': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/accordion',
-    },
-  ],
-  '/docs/v2/ui/drawer': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/drawer',
-    },
-  ],
-  '/docs/v2/ui/dropdown': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/menu',
-    },
-  ],
-  '/docs/v2/ui/dialog': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/dialog',
-    },
-  ],
-  '/docs/v2/ui/popover': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/popover',
-    },
-  ],
-  '/docs/v2/ui/tooltip': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/tooltip',
-    },
-  ],
-  '/docs/v2/ui/textarea': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/textarea',
-    },
-  ],
-  '/docs/v2/ui/input': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/input',
-    },
-  ],
-  '/docs/v2/ui/slider': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/slider',
-    },
-  ],
-  '/docs/v2/ui/radio': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/radio',
-    },
-  ],
-  '/docs/v2/ui/checkbox': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/checkbox',
-    },
-  ],
-  '/docs/v2/ui/switch': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/switch',
-    },
-  ],
-  '/docs/v2/ui/select': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/select',
-    },
-  ],
-  '/docs/v2/ui/tabs': [
-    {
-      label: '@ui-sdk/react',
-      href: 'https://ui-sdk.dev/docs/components/tabs',
     },
   ],
   '/docs/v1/ui/tab-menu-horizontal': [
