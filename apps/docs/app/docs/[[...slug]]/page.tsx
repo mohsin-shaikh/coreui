@@ -1,4 +1,5 @@
 import { getPageImageUrl, source } from '@/lib/source';
+import { assetPath } from '@/lib/shared';
 import {
   DocsBody,
   DocsDescription,
@@ -79,7 +80,9 @@ export async function generateMetadata(
     title: page.data.title,
     description: page.data.description,
     openGraph: {
-      images: getPageImageUrl(page).url,
+      // Next resolves this against metadataBase (the origin) without adding
+      // basePath, so add it here or Pages serves the image from the wrong path.
+      images: assetPath(getPageImageUrl(page).url),
     },
   };
 }

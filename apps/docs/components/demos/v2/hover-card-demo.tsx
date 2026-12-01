@@ -1,12 +1,14 @@
 'use client';
 
+import NextLink from 'next/link';
+
 import * as HoverCard from '@coreui/ui/hover-card';
 
 export default function HoverCardDemo() {
   return <div className="flex flex-col items-start gap-4">
     <p className="text-paragraph-sm text-text-sub-600">Hover or focus a link to preview its destination.</p>
     <HoverCard.Root delay={300} closeDelay={150}>
-      <HoverCard.Trigger href="/docs/v2/introduction">CoreUI v2</HoverCard.Trigger>
+      <HoverCard.Trigger render={<NextLink href="/docs/v2/introduction" />}>CoreUI v2</HoverCard.Trigger>
       <HoverCard.Content align="start">
         <HoverCard.Arrow />
         <div className="flex items-start gap-3">
@@ -21,7 +23,7 @@ export default function HoverCardDemo() {
     </HoverCard.Root>
     <div className="flex flex-wrap items-center gap-2">
       <HoverCard.Root disabled delay={300} closeDelay={150}>
-        <HoverCard.Trigger href="/docs/v2/ui/button">V2 Button</HoverCard.Trigger>
+        <HoverCard.Trigger render={<NextLink href="/docs/v2/ui/button" />}>V2 Button</HoverCard.Trigger>
         <HoverCard.Content><p>Button component documentation.</p></HoverCard.Content>
       </HoverCard.Root>
       <span className="text-paragraph-xs text-text-sub-600">Preview disabled; the link still works.</span>
@@ -31,13 +33,15 @@ export default function HoverCardDemo() {
 
 export const code = `'use client';
 
+import NextLink from 'next/link';
+
 import * as HoverCard from '@coreui/ui/hover-card';
 
 export function HoverCardDemo() {
   return <div className="flex flex-col items-start gap-4">
     <p className="text-paragraph-sm text-text-sub-600">Hover or focus a link to preview its destination.</p>
     <HoverCard.Root delay={300} closeDelay={150}>
-      <HoverCard.Trigger href="/docs/v2/introduction">CoreUI v2</HoverCard.Trigger>
+      <HoverCard.Trigger render={<NextLink href="/docs/v2/introduction" />}>CoreUI v2</HoverCard.Trigger>
       <HoverCard.Content align="start">
         <HoverCard.Arrow />
         <div className="flex items-start gap-3">
@@ -52,7 +56,7 @@ export function HoverCardDemo() {
     </HoverCard.Root>
     <div className="flex flex-wrap items-center gap-2">
       <HoverCard.Root disabled delay={300} closeDelay={150}>
-        <HoverCard.Trigger href="/docs/v2/ui/button">V2 Button</HoverCard.Trigger>
+        <HoverCard.Trigger render={<NextLink href="/docs/v2/ui/button" />}>V2 Button</HoverCard.Trigger>
         <HoverCard.Content><p>Button component documentation.</p></HoverCard.Content>
       </HoverCard.Root>
       <span className="text-paragraph-xs text-text-sub-600">Preview disabled; the link still works.</span>
