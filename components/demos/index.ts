@@ -571,6 +571,8 @@ import V2ToastDemo, { code as v2ToastDemoCode } from './v2/toast-demo';
 import V2CalendarDemo, { code as v2CalendarDemoCode } from './v2/calendar-demo';
 import V2DateInputDemo, { code as v2DateInputDemoCode } from './v2/date-input-demo';
 import V2TimeInputDemo, { code as v2TimeInputDemoCode } from './v2/time-input-demo';
+import V2ColorPickerDemo, { code as v2ColorPickerDemoCode } from './v2/color-picker-demo';
+import V2DatePickerDemo, { code as v2DatePickerDemoCode } from './v2/date-picker-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1614,6 +1616,14 @@ export const Index: Record<
   'v2-collapsible-demo': {
     component: V2CollapsibleDemo,
     code: v2CollapsibleDemoCode,
+  },
+  'v2-date-picker-demo': {
+    component: V2DatePickerDemo,
+    code: v2DatePickerDemoCode,
+  },
+  'v2-color-picker-demo': {
+    component: V2ColorPickerDemo,
+    code: v2ColorPickerDemoCode,
   },
   'v2-time-input-demo': {
     component: V2TimeInputDemo,

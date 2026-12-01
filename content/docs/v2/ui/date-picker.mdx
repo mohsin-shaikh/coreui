@@ -1,0 +1,114 @@
+---
+title: Date Picker
+description: Type a date or choose from a calendar, with range selection and forms.
+---
+
+<ComponentPreview name="v2-date-picker-demo" />
+
+Choose a weekday due date, then save or reset the form. Travel dates demonstrate a controlled range and two visible months. Demo dates run from December 2026 through February 2027. Saving only updates the demo.
+
+Date Picker uses [UI SDK](https://ui-sdk.dev/docs/react/components/date-picker) for parsing, calendar selection, popup focus, dismissal, validation, and form submission. CoreUI reuses its V2 Calendar styles and supplies the field controls and popup.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core @remixicon/react
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core @remixicon/react
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core @remixicon/react
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `date-picker.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/date-picker.tsx" title="components/ui/v2/date-picker.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+Add [V2 Calendar](/docs/v2/ui/calendar) first; Date Picker imports its styled parts.
+
+```tsx
+import * as DatePicker from '@/components/ui/v2/date-picker';
+import * as Field from '@/components/ui/v2/field';
+
+<Field.Root>
+  <Field.Label>Due date</Field.Label>
+  <DatePicker.Root name="due" locale="en-US" defaultValue="2026-12-16" required />
+  <Field.Description>Type a date or open the calendar.</Field.Description>
+  <Field.Error />
+</Field.Root>
+```
+
+Root supplies Group, Input, Trigger, Hint, and Content when children are omitted. Content supplies a styled calendar grid for each `months` offset. All V2 Calendar parts work inside it. Custom compositions can add Clear, presets, or a different calendar layout.
+
+## Typed and selected values
+
+Single mode uses an ISO date string or `null`. Range mode uses `[start, end]` or `null`. A date carries no time or time zone. Use `defaultValue`, or `value` with `onValueChange(value, details)` for controlled state. Changes can be canceled with `details.cancel()`.
+
+Input commits text on Enter or blur, accepting ISO dates and locale date formats. Invalid text remains visible, marks the field invalid, and preserves the previous selected value until corrected or cleared. Hint describes the input's expected format. Set `locale` explicitly for deterministic labels and server markup.
+
+## Ranges and constraints
+
+```tsx
+<DatePicker.Root aria-label="Travel dates" mode="range" months={2} locale="en-GB"
+  defaultValue={['2026-12-21', '2026-12-24']} minDays={2} maxDays={14}>
+  <DatePicker.Group>
+    <DatePicker.Input aria-label="Check in" />
+    <DatePicker.Input end aria-label="Check out" />
+    <DatePicker.Trigger aria-label="Choose travel dates" />
+  </DatePicker.Group>
+  <DatePicker.Hint />
+  <DatePicker.Content aria-label="Choose travel dates" />
+</DatePicker.Root>
+```
+
+The calendar stays open after a range's start and closes after its end. Use a second Input with `end` for the range's end. `min` and `max` bound dates; `unavailable` accepts Calendar's matchers. `minDays` and `maxDays` count both ends. `allowUnavailable` permits a range to span unavailable interior dates.
+
+`months` controls the number of default grids. In custom Content children, provide each Calendar.Grid with its `offset`. `pageBy="page"` moves all displayed months together. `closeOnSelect={false}` keeps the popup open after selection.
+
+## Forms and actions
+
+`name` submits ISO values. In range mode, use `startName` and `endName` for distinct fields, or `name` to submit both ends under one name. `required` prevents an empty submission; invalid text also blocks submission. Reset restores `defaultValue`. `form` associates an external form. Field connects its label, description, and validation error to the input.
+
+For two independently named range inputs, use a fieldset with a legend rather than one Field.Label attached to the first input, as in the demo.
+
+Clear empties the value and focuses the input. Give icon controls a contextual accessible name, as in the demo. Preset accepts a `value` and a visible label, selects it, and normally closes the popup. `disabled` prevents interaction and submission, while `readOnly` preserves the date without edits.
+
+## Popup and keyboard
+
+Trigger opens a calendar dialog and focuses its selected date. Escape cancels an unfinished range first, then closes the dialog. Focus returns to the control that opened it: the trigger, or the input when opened with Alt+Down. Alt+Down Arrow opens from the input. The existing Calendar arrow, Home/End, and Page Up/Down keys work inside it.
+
+Content forwards placement, `container`, `keepMounted`, and `finalFocus` options. It scrolls within the available height and supports `presentation="popover"`, `"sheet"`, or `"auto"`. Sheet placement and touch behavior come from UI SDK. Set an accessible name on custom popup content.
+
+## Controllers and customization
+
+`createDatePickerController()` exposes value, month, focus, and popup methods, including `setValue`, `clear`, `setMonth`, `focus`, `setOpen`, `open`, `close`, and `toggle`. Its changes run the same callbacks as interaction.
+
+Root, Input, Trigger, Clear, Hint, Content, and Preset forward refs, `render`, and state-based class and style callbacks. Group forwards native div props and its ref. `DatePickerValue`, `DatePickerController`, `DatePickerMode`, and `DateMatchers` are re-exported.
