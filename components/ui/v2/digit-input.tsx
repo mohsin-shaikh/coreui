@@ -92,3 +92,4 @@ function Separator({
 }
 
 export { Root, Group, Slot, Separator };
+export { createOTPInputController } from '@ui-sdk/react/otp-input';

@@ -60,9 +60,7 @@ function Trigger({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof SelectTrigger>, 'children'> & {
-  children?: React.ReactNode;
-}) {
+}: React.ComponentProps<typeof SelectTrigger>) {
   return (
     <SelectTrigger
       className={(state) => cn(
@@ -75,11 +73,15 @@ function Trigger({
       )}
       {...props}
     >
-      {children}
-      <RiArrowDownSLine
-        aria-hidden
-        className="ms-auto size-5 shrink-0 text-text-sub-600 transition duration-200 ease-out group-data-open/trigger:rotate-180 group-data-placeholder/trigger:text-text-soft-400 group-data-disabled/trigger:text-text-disabled-300"
-      />
+      {(state) => (
+        <>
+          {typeof children === 'function' ? children(state) : children}
+          <RiArrowDownSLine
+            aria-hidden
+            className="ms-auto size-5 shrink-0 text-text-sub-600 transition duration-200 ease-out group-data-open/trigger:rotate-180 group-data-placeholder/trigger:text-text-soft-400 group-data-disabled/trigger:text-text-disabled-300"
+          />
+        </>
+      )}
     </SelectTrigger>
   );
 }
@@ -174,15 +176,17 @@ function Item({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof SelectItem>, 'children'> & {
-  children?: React.ReactNode;
-}) {
+}: React.ComponentProps<typeof SelectItem>) {
   return (
     <SelectItem className={(state) => cn(optionClasses, resolve(className, state))} {...props}>
-      <span className="min-w-0 flex-1 truncate">{children}</span>
-      <SelectItemIndicator className="absolute top-1/2 end-2 -translate-y-1/2 text-text-sub-600">
-        <RiCheckLine aria-hidden className="size-5" />
-      </SelectItemIndicator>
+      {(state) => (
+        <>
+          <span className="min-w-0 flex-1 truncate">{typeof children === 'function' ? children(state) : children}</span>
+          <SelectItemIndicator className="absolute top-1/2 end-2 -translate-y-1/2 text-text-sub-600">
+            <RiCheckLine aria-hidden className="size-5" />
+          </SelectItemIndicator>
+        </>
+      )}
     </SelectItem>
   );
 }
@@ -200,14 +204,12 @@ function SelectAll({
   className,
   children = 'Select all',
   ...props
-}: Omit<React.ComponentProps<typeof SelectSelectAll>, 'children'> & {
-  children?: React.ReactNode;
-}) {
+}: React.ComponentProps<typeof SelectSelectAll>) {
   return (
     <SelectSelectAll className={(state) => cn(optionClasses, 'font-medium data-disabled:hidden', resolve(className, state))} {...props}>
       {(state) => (
         <>
-          <span className="min-w-0 flex-1 truncate">{children}</span>
+          <span className="min-w-0 flex-1 truncate">{typeof children === 'function' ? children(state) : children}</span>
           {state.checked && <RiCheckLine aria-hidden className="absolute top-1/2 end-2 size-5 -translate-y-1/2 text-text-sub-600" />}
           {state.indeterminate && <RiSubtractLine aria-hidden className="absolute top-1/2 end-2 size-5 -translate-y-1/2 text-text-sub-600" />}
         </>

@@ -68,3 +68,4 @@ function Indicator({
 }
 
 export { Root, Item, Indicator };
+export { createSegmentedControlController } from '@ui-sdk/react/segmented-control';

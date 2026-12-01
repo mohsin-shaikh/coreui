@@ -22,13 +22,13 @@ function Trigger({
 }: React.ComponentProps<typeof DrawerTrigger>) {
   return (
     <DrawerTrigger
-      className={cn(
+      className={(state) => cn(
         'inline-flex h-10 items-center justify-center rounded-10 bg-bg-white-0 px-3.5 text-label-sm text-text-strong-950 shadow-regular-xs outline-none',
         'ring-1 ring-inset ring-stroke-soft-200',
         'transition duration-200 ease-out',
         'hover:bg-bg-weak-50 hover:shadow-none',
         'focus-visible:ring-2 focus-visible:ring-primary-base focus-visible:ring-offset-2 focus-visible:ring-offset-bg-white-0',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />
@@ -41,9 +41,9 @@ function Backdrop({
 }: React.ComponentProps<typeof DrawerBackdrop>) {
   return (
     <DrawerBackdrop
-      className={cn(
+      className={(state) => cn(
         'fixed inset-0 z-50 bg-overlay backdrop-blur-[10px]',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />
@@ -54,16 +54,14 @@ function Content({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof DrawerContent>, 'children'> & {
-  children?: React.ReactNode;
-}) {
+}: React.ComponentProps<typeof DrawerContent>) {
   return (
     <DrawerContent
-      className={cn(
+      className={(state) => cn(
         'flex h-full w-full max-w-100 flex-col bg-bg-white-0 outline-none',
         'border-stroke-soft-200',
         'data-[side=left]:border-r data-[side=right]:border-l',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     >
@@ -78,7 +76,7 @@ function Title({
 }: React.ComponentProps<typeof DrawerTitle>) {
   return (
     <DrawerTitle
-      className={cn('flex-1 text-label-lg text-text-strong-950', className)}
+      className={(state) => cn('flex-1 text-label-lg text-text-strong-950', typeof className === 'function' ? className(state) : className)}
       {...props}
     />
   );
@@ -105,13 +103,13 @@ function Close({
 }: React.ComponentProps<typeof DrawerClose>) {
   return (
     <DrawerClose
-      className={cn(
+      className={(state) => cn(
         'inline-flex h-10 items-center justify-center rounded-10 bg-bg-white-0 px-3.5 text-label-sm text-text-strong-950 shadow-regular-xs outline-none',
         'ring-1 ring-inset ring-stroke-soft-200',
         'transition duration-200 ease-out',
         'hover:bg-bg-weak-50 hover:shadow-none',
         'focus-visible:ring-2 focus-visible:ring-primary-base',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />

@@ -81,3 +81,4 @@ function Item({
 }
 
 export { Root, Item };
+export { createRatingController } from '@ui-sdk/react/rating';

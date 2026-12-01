@@ -10,26 +10,25 @@ import {
 
 import { cn } from '@/utils/cn';
 
-type RootProps = Omit<React.ComponentProps<typeof Slider>, 'children'> & {
-  className?: string;
-  children?: React.ReactNode;
-};
+type RootProps = React.ComponentProps<typeof Slider>;
 
 function Root({ className, children, ...props }: RootProps) {
   return (
     <Slider
-      className={cn(
+      className={(state) => cn(
         'relative flex w-full touch-none select-none items-center',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     >
-      <SliderControl className="relative flex h-4 w-full items-center">
-        <SliderTrack className="relative h-1.5 w-full rounded-full bg-bg-soft-200">
-          <SliderIndicator className="h-full rounded-full bg-primary-base data-disabled:bg-bg-soft-200" />
-          {children}
-        </SliderTrack>
-      </SliderControl>
+      {(state) => (
+        <SliderControl className="relative flex h-4 w-full items-center">
+          <SliderTrack className="relative h-1.5 w-full rounded-full bg-bg-soft-200">
+            <SliderIndicator className="h-full rounded-full bg-primary-base data-disabled:bg-bg-soft-200" />
+            {typeof children === 'function' ? children(state) : children}
+          </SliderTrack>
+        </SliderControl>
+      )}
     </Slider>
   );
 }
@@ -40,11 +39,11 @@ function Thumb({
 }: React.ComponentProps<typeof SliderThumb>) {
   return (
     <SliderThumb
-      className={cn(
+      className={(state) => cn(
         'box-content block size-1.5 shrink-0 cursor-pointer rounded-full border-[5px] border-static-white bg-primary-base shadow-toggle-switch outline-none',
         'has-focus-visible:ring-2 has-focus-visible:ring-primary-base',
         'data-disabled:cursor-not-allowed data-disabled:bg-bg-soft-200',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />
@@ -52,3 +51,4 @@ function Thumb({
 }
 
 export { Root, Thumb };
+export { createSliderController } from '@ui-sdk/react/slider';

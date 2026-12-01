@@ -258,7 +258,7 @@ function Status({ className, children, ...props }: React.ComponentProps<typeof C
 const checkIcon = <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const minusIcon = <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
 
-function SelectAll({ className, children = 'Select all', ...props }: Omit<React.ComponentProps<typeof ComboboxSelectAll>, 'children'> & { children?: React.ReactNode }) {
+function SelectAll({ className, children = 'Select all', ...props }: React.ComponentProps<typeof ComboboxSelectAll>) {
   return (
     <ComboboxSelectAll
       className={(state) => cn(
@@ -271,7 +271,7 @@ function SelectAll({ className, children = 'Select all', ...props }: Omit<React.
     >
       {(state) => (
         <>
-          <span className="min-w-0 flex-1">{children}</span>
+          <span className="min-w-0 flex-1">{typeof children === 'function' ? children(state) : children}</span>
           <span className="ms-auto inline-flex size-5 shrink-0 items-center justify-center text-primary-base">
             {state.checked ? checkIcon : state.indeterminate ? minusIcon : null}
           </span>

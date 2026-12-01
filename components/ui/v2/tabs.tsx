@@ -15,7 +15,7 @@ function Root({
   className,
   ...props
 }: React.ComponentProps<typeof TabsRoot>) {
-  return <TabsRoot className={cn('w-full', className)} {...props} />;
+  return <TabsRoot className={(state) => cn('w-full', typeof className === 'function' ? className(state) : className)} {...props} />;
 }
 
 function List({
@@ -24,9 +24,9 @@ function List({
 }: React.ComponentProps<typeof TabsList>) {
   return (
     <TabsList
-      className={cn(
+      className={(state) => cn(
         'no-scrollbar relative flex h-12 items-center gap-6 overflow-x-auto overflow-y-hidden whitespace-nowrap border-y border-stroke-soft-200',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />
@@ -39,11 +39,11 @@ function Tab({
 }: React.ComponentProps<typeof TabsTab>) {
   return (
     <TabsTab
-      className={cn(
+      className={(state) => cn(
         'group/tab flex h-12 items-center justify-center gap-1.5 py-3.5 text-label-sm text-text-sub-600 outline-none transition duration-200 ease-out',
         'focus-visible:ring-2 focus-visible:ring-primary-base',
         'data-selected:text-text-strong-950 data-disabled:cursor-not-allowed data-disabled:opacity-40',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />
@@ -56,9 +56,9 @@ function Icon({
 }: React.ComponentProps<typeof TabsTabIcon>) {
   return (
     <TabsTabIcon
-      className={cn(
+      className={(state) => cn(
         'inline-flex size-5 text-text-sub-600 transition duration-200 ease-out [&>svg]:size-5 group-data-selected/tab:text-primary-base',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />
@@ -71,11 +71,11 @@ function Indicator({
 }: React.ComponentProps<typeof TabsIndicator>) {
   return (
     <TabsIndicator
-      className={cn(
+      className={(state) => cn(
         'pointer-events-none absolute bottom-0 left-[var(--active-tab-left)] h-0.5 w-[var(--active-tab-width)] bg-primary-base',
         'transition-[left,width] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)]',
         'data-[activation-direction=none]:transition-none invisible data-visible:visible',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />
@@ -88,10 +88,11 @@ function Panel({
 }: React.ComponentProps<typeof TabsPanel>) {
   return (
     <TabsPanel
-      className={cn('pt-4 text-paragraph-sm text-text-strong-950', className)}
+      className={(state) => cn('pt-4 text-paragraph-sm text-text-strong-950', typeof className === 'function' ? className(state) : className)}
       {...props}
     />
   );
 }
 
 export { Root, List, Tab, Icon, Indicator, Panel };
+export { createTabsController } from '@ui-sdk/react/tabs';

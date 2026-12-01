@@ -161,3 +161,4 @@ function Ellipsis({
 }
 
 export { Root, List, Item, Link, Previous, Next, First, Last, Ellipsis };
+export { createPaginationController, paginationRange } from '@ui-sdk/react/pagination';
