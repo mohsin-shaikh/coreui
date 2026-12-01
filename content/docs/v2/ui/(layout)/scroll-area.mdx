@@ -9,49 +9,12 @@ Scroll Area in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/scroll-
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `scroll-area.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/scroll-area.tsx" title="components/ui/v2/scroll-area.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="scroll-area" />
 
 ## Usage
 
 ```tsx
-import * as ScrollArea from '@/components/ui/v2/scroll-area';
+import * as ScrollArea from '@/components/ui/scroll-area';
 
 <ScrollArea.Root className="h-64 w-full" type="auto">
   <ScrollArea.Viewport role="region" aria-label="Release notes">
@@ -68,6 +31,12 @@ import * as ScrollArea from '@/components/ui/v2/scroll-area';
 Give `Root` a bounded size. `Viewport` fills it and is the actual scroller; put content inside `Content`. Add one `Scrollbar` per styled axis, each with a `Thumb`. UI SDK positions the bars and sizes and moves the thumbs from measured overflow.
 
 Give important viewports a region role and an accessible name. A scrolling viewport with no focusable content becomes a Tab stop; when it contains links or fields, those provide keyboard access. Arrow keys, Page Up, Page Down, Home, End, Space, wheel, touch, and find-in-page use the browser's native behavior.
+
+## Examples
+
+### Horizontal
+
+<ComponentPreview name="v2-scroll-area-horizontal-demo" />
 
 ## Horizontal and both axes
 

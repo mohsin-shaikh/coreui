@@ -15,7 +15,7 @@ function Root({
   ...props
 }: React.ComponentProps<typeof Accordion>) {
   return (
-    <Accordion className={cn('flex w-full flex-col gap-6', className)} {...props} />
+    <Accordion className={(state) => cn('flex w-full flex-col gap-6', typeof className === 'function' ? className(state) : className)} {...props} />
   );
 }
 
@@ -25,13 +25,13 @@ function Item({
 }: React.ComponentProps<typeof AccordionItem>) {
   return (
     <AccordionItem
-      className={cn(
+      className={(state) => cn(
         'group/accordion rounded-10 bg-bg-white-0 p-3.5 ring-1 ring-inset ring-stroke-soft-200',
         'transition duration-200 ease-out',
         'hover:bg-bg-weak-50 hover:ring-transparent',
         'has-[:focus-visible]:bg-bg-weak-50 has-[:focus-visible]:ring-transparent',
         'data-open:bg-bg-weak-50 data-open:ring-transparent',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />
@@ -48,10 +48,10 @@ function Trigger({
 }: React.ComponentProps<typeof AccordionTrigger>) {
   return (
     <AccordionTrigger
-      className={cn(
+      className={(state) => cn(
         'grid w-[calc(100%+1.75rem)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 text-start text-label-sm text-text-strong-950 outline-none',
         '-m-3.5 p-3.5',
-        className,
+        typeof className === 'function' ? className(state) : className,
       )}
       {...props}
     />
@@ -106,19 +106,20 @@ function Panel({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof AccordionPanel>, 'children'> & {
-  children?: React.ReactNode;
-}) {
+}: React.ComponentProps<typeof AccordionPanel>) {
   return (
     <AccordionPanel
       className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0"
       {...props}
     >
-      <div className={cn('pt-1.5 text-paragraph-sm text-text-sub-600', className)}>
-        {children}
-      </div>
+      {(state) => (
+        <div className={cn('pt-1.5 text-paragraph-sm text-text-sub-600', typeof className === 'function' ? className(state) : className)}>
+          {typeof children === 'function' ? children(state) : children}
+        </div>
+      )}
     </AccordionPanel>
   );
 }
 
 export { Root, Item, Header, Trigger, Icon, Arrow, Panel };
+export { createAccordionController } from '@ui-sdk/react/accordion';

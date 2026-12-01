@@ -11,49 +11,12 @@ Resizable in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/resizable
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `resizable.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/resizable.tsx" title="components/ui/v2/resizable.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="resizable" />
 
 ## Usage
 
 ```tsx
-import * as Resizable from '@/components/ui/v2/resizable';
+import * as Resizable from '@/components/ui/resizable';
 
 <Resizable.Root aria-label="Workspace" className="h-72">
   <Resizable.Panel defaultSize={30} minSize={20} collapsible>
@@ -67,6 +30,18 @@ import * as Resizable from '@/components/ui/v2/resizable';
 ```
 
 Give Root a size and put Handle between the panels it should resize. Name every handle. Root and Panel retain the SDK's layout styles; put content padding on an inner element so it does not alter panel measurements.
+
+## Examples
+
+### Vertical
+
+<ComponentPreview name="v2-resizable-vertical-demo" />
+
+### Collapsible Panel
+
+<ComponentPreview name="v2-resizable-collapsible-demo" />
+
+A `collapsible` panel collapses when dragged past its minimum. Focus the handle and press Enter to collapse or restore it.
 
 ## Direction and keyboard
 

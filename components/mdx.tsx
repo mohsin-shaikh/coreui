@@ -6,6 +6,7 @@ import type { MDXComponents } from 'mdx/types';
 import { ComponentPreview } from '@/components/component-preview';
 import { ComponentSource } from '@/components/component-source';
 import { DataAttributes } from '@/components/data-attributes';
+import { V2Installation } from '@/components/v2-installation';
 import { ColorPalette } from '@/components/demos/color-showcase';
 import {
   TypographySample,
@@ -22,6 +23,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ComponentPreview,
     ComponentSource,
     DataAttributes,
+    V2Installation,
     ColorPalette,
     TypographySample,
     TypographySection,

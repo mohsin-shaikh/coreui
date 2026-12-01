@@ -9,49 +9,12 @@ Divider in v2 uses [UI SDK's Separator](https://ui-sdk.dev/docs/react/components
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `divider.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/divider.tsx" title="components/ui/v2/divider.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="divider" />
 
 ## Usage
 
 ```tsx
-import * as Divider from '@/components/ui/v2/divider';
+import * as Divider from '@/components/ui/divider';
 
 <Divider.Root />
 ```
@@ -60,11 +23,39 @@ The default divider is horizontal and spans its container. It uses the `separato
 
 Set `orientation="vertical"` to divide content in a flex row. It stretches to the row's height, including when the other items are centered. Give the row content or a height so there is space for the line to span.
 
+## Examples
+
+`Root` takes `variant="line"` (default) or `"line-spacing"`. For text, use `Label`, whose `variant` is `line-text` (default), `content`, `text`, or `solid-text`. `Label` is a plain element, so its text is read and its lines are decorative. `Root` can't hold text, because screen readers skip a separator's contents.
+
+### Line (Default)
+
+<ComponentPreview name="v2-divider-line-demo" />
+
+### Line Spacing
+
+<ComponentPreview name="v2-divider-line-spacing-demo" />
+
+### Line Text
+
+<ComponentPreview name="v2-divider-line-text-demo" />
+
+### Text
+
+<ComponentPreview name="v2-divider-text-demo" />
+
+### Solid Text
+
+<ComponentPreview name="v2-divider-solid-text-demo" />
+
+### Content
+
+<ComponentPreview name="v2-divider-content-demo" />
+
 ## Decorative lines and labels
 
 Set `decorative` when surrounding content already conveys the division. Decorative dividers use `role="none"` and omit `aria-orientation`; they retain `data-orientation` for styling. The demo's two lines beside "OR" are decorative, while its profile and metrics dividers remain semantic separators.
 
-For a text divider, place a label between two decorative `Root` parts in a flex row, as in the demo. Keep meaningful text outside the separator rather than putting it inside a role whose children are presentational.
+For a text divider, use [`Label`](#examples), or place a label between two decorative `Root` parts in a flex row, as in the demo. Either way, the text stays outside the separator: a separator's children are presentational, so screen readers would skip it.
 
 ## Custom rendering
 

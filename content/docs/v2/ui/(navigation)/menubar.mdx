@@ -11,49 +11,12 @@ Menubar in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/menubar) to
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `menubar.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/menubar.tsx" title="components/ui/v2/menubar.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="menubar" />
 
 ## Usage
 
 ```tsx
-import * as Menubar from '@/components/ui/v2/menubar';
+import * as Menubar from '@/components/ui/menubar';
 
 <Menubar.Root aria-label="Document editor">
   <Menubar.Menu onAction={(value) => runAction(value)}>
@@ -76,6 +39,14 @@ import * as Menubar from '@/components/ui/v2/menubar';
 Root renders the named bar. Each Menu automatically joins the surrounding bar; Trigger renders a button with the menuitem role. Give every trigger meaningful text and every action a unique value. Menu and Sub are re-exported SDK state providers and render no extra element. Use Menu's `onAction` for application actions, including actions in its submenus.
 
 This is an application menu pattern. Use ordinary navigation links for basic site navigation.
+
+## Examples
+
+### From Data
+
+<ComponentPreview name="v2-menubar-from-data-demo" />
+
+`Items` renders each menu from an array, like Dropdown.
 
 ## Keyboard and pointer
 

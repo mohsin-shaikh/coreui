@@ -128,3 +128,4 @@ function Group({ className, ...props }: React.ComponentProps<typeof FieldGroup>)
 }
 
 export { Root, Label, Description, Error, Control, Set, Legend, Group };
+export { useFieldControl } from '@ui-sdk/react/field';

@@ -9,49 +9,12 @@ Toolbar in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/toolbar) fo
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `toolbar.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/toolbar.tsx" title="components/ui/v2/toolbar.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="toolbar" />
 
 ## Usage
 
 ```tsx
-import * as Toolbar from '@/components/ui/v2/toolbar';
+import * as Toolbar from '@/components/ui/toolbar';
 
 <Toolbar.Root aria-label="Document tools">
   <Toolbar.Button>Undo</Toolbar.Button>
@@ -76,7 +39,7 @@ V2 Toggles and Toggle Groups join the toolbar automatically. Arrow navigation mo
 Render an existing V2 input through `Toolbar.Input` to give it toolbar navigation and keep it available to UI SDK agents:
 
 ```tsx
-import * as Input from '@/components/ui/v2/input';
+import * as Input from '@/components/ui/input';
 
 <Toolbar.Input
   aria-label="Document title"

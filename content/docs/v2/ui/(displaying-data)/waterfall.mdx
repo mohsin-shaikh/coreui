@@ -11,49 +11,12 @@ Waterfall wraps the **experimental** [UI SDK Waterfall](https://ui-sdk.dev/docs/
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `waterfall.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/waterfall.tsx" title="components/ui/v2/waterfall.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="waterfall" />
 
 ## Usage
 
 ```tsx
-import * as Waterfall from '@/components/ui/v2/waterfall';
+import * as Waterfall from '@/components/ui/waterfall';
 
 const items = [{
   value: 'request', label: 'GET /dashboard', start: 0, duration: 980,
@@ -127,7 +90,7 @@ Root is a named treegrid, with column headers, row headers, and grid cells. Rows
 
 Left and Right swap in right-to-left layouts. Command replaces Ctrl on a Mac. Indicator is a pointer affordance within the row header; keyboard users expand or collapse from the row.
 
-## Controller and customization
+## Controllers and customization
 
 A stable `createWaterfallController()` passed to Root exposes `getValue`, `setValue`, `getExpanded`, `setExpanded`, `isExpanded`, `expand`, `collapse`, `toggle`, `expandAll`, `collapseAll`, `reveal`, and `focus`. Collapsing a branch recovers focus from a hidden descendant; `reveal` opens ancestors before focusing a row. The demo's Expand/Collapse buttons use the controller while application state remains controlled.
 

@@ -9,49 +9,12 @@ Alert Dialog in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/alert-
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `alert-dialog.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/alert-dialog.tsx" title="components/ui/v2/alert-dialog.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="alert-dialog" />
 
 ## Usage
 
 ```tsx
-import * as AlertDialog from '@/components/ui/v2/alert-dialog';
+import * as AlertDialog from '@/components/ui/alert-dialog';
 
 <AlertDialog.Root onOpenChange={(open, details) => {
   if (!open && details.returnValue === 'confirm') discardDraft();
@@ -65,7 +28,7 @@ import * as AlertDialog from '@/components/ui/v2/alert-dialog';
     </div>
     <div className="flex justify-end gap-3 border-t border-stroke-soft-200 px-5 py-4">
       <AlertDialog.Close value="cancel">Cancel</AlertDialog.Close>
-      <AlertDialog.Close value="confirm" variant="danger">Discard changes</AlertDialog.Close>
+      <AlertDialog.Close value="confirm" variant="error" mode="filled">Discard changes</AlertDialog.Close>
     </div>
   </AlertDialog.Content>
 </AlertDialog.Root>
@@ -74,6 +37,20 @@ import * as AlertDialog from '@/components/ui/v2/alert-dialog';
 Put the question in `Title`, the consequence in `Description`, and Cancel before the agreeing action. The title names the `alertdialog`, and the description is announced with it. `value="confirm"` is the agreeing answer; other Close values identify other answers in `onOpenChange` through `details.returnValue`.
 
 The demo clears only its local draft, and Restore example brings the text back. Its app state changes in the dialog callback, so pointer, keyboard, and agent actions follow the same path.
+
+## Examples
+
+### Destructive
+
+<ComponentPreview name="v2-alert-dialog-destructive-demo" />
+
+Use `variant="error" mode="filled"` on the confirming `Close` when the action cannot be undone.
+
+### Confirmation
+
+<ComponentPreview name="v2-alert-dialog-confirmation-demo" />
+
+For a choice that is easy to reverse, keep both answers neutral or make the confirming one primary.
 
 ## Focus and dismissal
 
@@ -97,7 +74,7 @@ The demo marks only its agreeing Close part with `data-agent-confirm="Clears the
 
 Use `defaultOpen`, or `open` with `onOpenChange` for controlled state. Call `details.cancel()` to refuse a change. All styled parts support refs, `render`, and state-based classes; Content also supports typed payloads through `Content<Payload>`.
 
-Close defaults to `variant="neutral"`; use `variant="danger"` for a destructive choice. Both variants share disabled and pending styling, and accept custom children.
+`Trigger` and `Close` take [Button](/docs/v2/ui/button)'s `variant`, `mode`, and `size`. Close defaults to a small neutral stroke button; use `variant="error" mode="filled"` for a destructive choice. Every look shares the disabled and pending styling, and accepts custom children.
 
 `createAlertDialogController` is re-exported for opening, closing, payloads, and focus. `createConfirm` supplies a confirmation function with its own controller for questions started elsewhere in the app. These helpers use UI SDK's lifecycle and return-value rules.
 

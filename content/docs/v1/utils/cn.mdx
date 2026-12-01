@@ -5,6 +5,8 @@ description: Combines classNames with Tailwind v4's class conflict resolution.
 
 Every CoreUI component passes its classes through `cn`, which is what lets a `className` you pass in override the component's own styles instead of racing them in the cascade.
 
+It's built on the [`cn`](https://github.com/shadcn-ui/cn) package, a compiled drop-in replacement for `clsx` plus `tailwind-merge`.
+
 ## Installation
 
 <Steps>
@@ -14,17 +16,17 @@ Every CoreUI component passes its classes through `cn`, which is what lets a `cl
     <Tabs items={['npm', 'pnpm', 'yarn']}>
       <Tab value="npm">
         ```bash
-        npm install clsx tailwind-merge
+        npm install cn
         ```
       </Tab>
       <Tab value="pnpm">
         ```bash
-        pnpm add clsx tailwind-merge
+        pnpm add cn
         ```
       </Tab>
       <Tab value="yarn">
         ```bash
-        yarn add clsx tailwind-merge
+        yarn add cn
         ```
       </Tab>
     </Tabs>
@@ -65,7 +67,7 @@ Every CoreUI component passes its classes through `cn`, which is what lets a `cl
 
 ## Why the custom merge config
 
-`tailwind-merge` resolves conflicts by knowing which classes belong to the same group — it drops `px-2` when it sees a later `px-4`. It can't know that about CoreUI's typography scale, because `text-label-sm` and `text-paragraph-md` are custom utilities, not stock Tailwind ones.
+The merge resolves conflicts by knowing which classes belong to the same group — it drops `px-2` when it sees a later `px-4`. It can't know that about CoreUI's typography scale, because `text-label-sm` and `text-paragraph-md` are custom utilities, not stock Tailwind ones.
 
 Without the config, both would survive a merge and the winner would come down to source order. `twMergeConfig` registers every `title-*`, `label-*`, `paragraph-*`, `subheading-*` and `doc-*` name as a single `font-size` group, so the last one wins as you'd expect:
 

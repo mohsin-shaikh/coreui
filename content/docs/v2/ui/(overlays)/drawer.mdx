@@ -9,44 +9,7 @@ Drawer in v2 uses [UI SDK](https://ui-sdk.dev) for the sheet, drag, and dismissa
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `drawer.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/drawer.tsx" title="components/ui/v2/drawer.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="drawer" />
 
 Give the drawer a title. The title names it. `side` chooses the edge. Escape, a close button, a press on the dimmed page, or a drag toward the edge closes it and returns focus to the trigger.
 
@@ -55,7 +18,7 @@ Put a `Description` under the title. The drawer is described by it, so screen re
 ## Usage
 
 ```tsx
-import * as Drawer from '@/components/ui/v2/drawer';
+import * as Drawer from '@/components/ui/drawer';
 
 <Drawer.Root side="right">
   <Drawer.Trigger>Filters</Drawer.Trigger>
@@ -70,6 +33,14 @@ import * as Drawer from '@/components/ui/v2/drawer';
 
 `side` chooses the edge: `"left"` or `"right"`, or `"start"` and `"end"` to follow the writing direction. The content is a full-height panel that adds a border on the side facing the page.
 
+## Examples
+
+### Start Side
+
+<ComponentPreview name="v2-drawer-start-side-demo" />
+
+`side="start"` opens the drawer from the start edge: the left in left-to-right languages.
+
 ## Focus and dismissal
 
 A drawer is a dialog: opening moves focus inside, Tab stays inside while it's open, and closing returns focus to the trigger. Escape, a close button, a press on the backdrop, or a drag toward its edge closes it.
@@ -79,6 +50,16 @@ Set `dismissible={false}` while a form inside has unsaved changes, and use `onDi
 ## Controlled
 
 Use `open` with `onOpenChange(open, details)`, or create a controller with `createDrawerController()` and pass it to `Root` to open and close the drawer from elsewhere in the page.
+
+## Trigger and close buttons
+
+`Trigger` takes [Button](/docs/v2/ui/button)'s `variant`, `mode`, and `size`, and defaults to a medium neutral stroke button. `Close` defaults to a medium neutral stroke button.
+
+```tsx
+<Drawer.Trigger variant="primary" mode="filled">
+  New contact
+</Drawer.Trigger>
+```
 
 ## Data attributes
 

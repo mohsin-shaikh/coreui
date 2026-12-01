@@ -9,49 +9,12 @@ Listbox in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/listbox) fo
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `listbox.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/listbox.tsx" title="components/ui/v2/listbox.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="listbox" />
 
 ## Usage
 
 ```tsx
-import * as Listbox from '@/components/ui/v2/listbox';
+import * as Listbox from '@/components/ui/listbox';
 
 <Listbox.Root aria-label="Workspace" defaultValue="design">
   <Listbox.Item value="design">Design team<Listbox.Indicator /></Listbox.Item>
@@ -62,6 +25,22 @@ import * as Listbox from '@/components/ui/v2/listbox';
 Name the list with `aria-label`, `aria-labelledby`, or a Field label. Give each Item a stable, unique value and keep interactive controls outside the list. `Indicator` includes a decorative checkmark shown for selected options. `Icon` supports decorative leading icons and `mirror` for directional icons in right-to-left text.
 
 Use Group and GroupLabel to name related options, and Separator to divide sections. Separators are hidden from assistive technology; navigation and range selection continue across groups.
+
+## Examples
+
+### Multiple
+
+<ComponentPreview name="v2-listbox-multiple-demo" />
+
+`multiple` lets people choose several options. Shift selects a range.
+
+### From Data
+
+<ComponentPreview name="v2-listbox-from-data-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-listbox-disabled-demo" />
 
 ## Single and multiple selection
 

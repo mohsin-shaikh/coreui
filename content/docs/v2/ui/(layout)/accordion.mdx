@@ -9,51 +9,14 @@ Accordion in v2 uses [UI SDK](https://ui-sdk.dev) for opening one section at a t
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create an `accordion.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/accordion.tsx" title="components/ui/v2/accordion.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="accordion" />
 
 Give every item a `value`. The heading names the button. Opening one section closes the others. Press the open heading again to close it. Tab moves between the headings.
 
 ## Usage
 
 ```tsx
-import * as Accordion from '@/components/ui/v2/accordion';
+import * as Accordion from '@/components/ui/accordion';
 
 <Accordion.Root collapsible aria-label="Questions">
   <Accordion.Item value="account">
@@ -69,6 +32,20 @@ import * as Accordion from '@/components/ui/v2/accordion';
 ```
 
 Give each `Item` a `value`. `Header` renders an `h3`; pass `render={<h2 />}` when another level fits the page. `Icon` holds a decorative icon before the text, and `Arrow` shows a plus or a minus as the item opens and closes.
+
+## Examples
+
+### Arrow Position
+
+<ComponentPreview name="v2-accordion-arrow-position-demo" />
+
+Put `Arrow` before the text to show it at the start.
+
+### Multiple Open
+
+<ComponentPreview name="v2-accordion-multiple-demo" />
+
+`multiple` lets several items stay open at once.
 
 ## Open items
 

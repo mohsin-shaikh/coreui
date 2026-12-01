@@ -9,49 +9,12 @@ Autocomplete in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/autoco
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create an `autocomplete.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/autocomplete.tsx" title="components/ui/v2/autocomplete.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="autocomplete" />
 
 ## Usage
 
 ```tsx
-import * as Autocomplete from '@/components/ui/v2/autocomplete';
+import * as Autocomplete from '@/components/ui/autocomplete';
 
 <Autocomplete.Root name="city" presentation="popover" modal={false}>
   <div className="flex flex-col gap-1.5">
@@ -75,6 +38,18 @@ import * as Autocomplete from '@/components/ui/v2/autocomplete';
 Root shares state without rendering a DOM element. InputGroup is a styled native div that frames the input and optional Clear and Trigger buttons. Use Label or a Field label to name the input. Each Item needs a unique value. Map suggestions to these styled parts for the CoreUI appearance.
 
 The input text is the value. Choosing a suggestion fills it in, and text that matches no suggestion is still valid. Use a Combobox when the value must be a selected option.
+
+## Examples
+
+### From Data
+
+<ComponentPreview name="v2-autocomplete-from-data-demo" />
+
+`Items` renders suggestions, groups, and separators from an array.
+
+### Disabled
+
+<ComponentPreview name="v2-autocomplete-disabled-demo" />
 
 ## Filtering and keyboard
 

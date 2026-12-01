@@ -9,51 +9,14 @@ Tabs in v2 use [UI SDK](https://ui-sdk.dev) for keyboard, focus, and ARIA. CoreU
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `tabs.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/tabs.tsx" title="components/ui/v2/tabs.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="tabs" />
 
 Arrow keys move between tabs and select them. Home and End jump to the first and last tab. The underline follows the selected tab.
 
 ## Usage
 
 ```tsx
-import * as Tabs from '@/components/ui/v2/tabs';
+import * as Tabs from '@/components/ui/tabs';
 
 <Tabs.Root defaultValue="overview">
   <Tabs.List aria-label="Project">
@@ -67,6 +30,18 @@ import * as Tabs from '@/components/ui/v2/tabs';
 ```
 
 Match each `Tab` to a `Panel` by `value`. Name the list with `aria-label`. `Indicator` slides under the selected tab, and `Icon` holds a decorative icon in a tab.
+
+## Examples
+
+### Text Only
+
+<ComponentPreview name="v2-tabs-text-only-demo" />
+
+### Disabled Tab
+
+<ComponentPreview name="v2-tabs-disabled-demo" />
+
+Arrow keys still reach a disabled tab so people can find it, but it cannot be selected.
 
 ## Keyboard
 

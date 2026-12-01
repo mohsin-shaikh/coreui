@@ -11,49 +11,12 @@ Carousel uses [UI SDK](https://ui-sdk.dev/docs/react/components/carousel) for na
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `carousel.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/carousel.tsx" title="components/ui/v2/carousel.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="carousel" />
 
 ## Usage
 
 ```tsx
-import * as Carousel from '@/components/ui/v2/carousel';
+import * as Carousel from '@/components/ui/carousel';
 
 <Carousel.Root aria-label="Featured products">
   <Carousel.Viewport>
@@ -68,6 +31,12 @@ import * as Carousel from '@/components/ui/v2/carousel';
 ```
 
 Name the Root and any icon-only controls. Item defaults to a full view and keeps the SDK's shrink, snap, and scrolling styles. Give slides an explicit accessible label or let the SDK name them by position. Slides outside the visible area become inert and hidden from assistive technology.
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="v2-carousel-basic-demo" />
 
 ## Pages and indicators
 

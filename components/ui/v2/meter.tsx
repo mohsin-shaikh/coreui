@@ -9,27 +9,37 @@ import {
 } from '@ui-sdk/react/meter';
 
 import { cn } from '@/utils/cn';
+import { tv, type VariantProps } from '@/utils/v2/tv';
 
-const colors = {
-  blue: '[--meter-fill:var(--color-information-base)]',
-  red: '[--meter-fill:var(--color-error-base)]',
-  orange: '[--meter-fill:var(--color-warning-base)]',
-  green: '[--meter-fill:var(--color-success-base)]',
-};
+const meterVariants = tv({
+  base: 'flex w-full flex-col gap-2',
+  variants: {
+    // The indicator reads --meter-fill.
+    color: {
+      blue: '[--meter-fill:var(--color-information-base)]',
+      red: '[--meter-fill:var(--color-error-base)]',
+      orange: '[--meter-fill:var(--color-warning-base)]',
+      green: '[--meter-fill:var(--color-success-base)]',
+    },
+  },
+  defaultVariants: {
+    color: 'blue',
+  },
+});
 
-type MeterColor = keyof typeof colors;
+type MeterVariantProps = VariantProps<typeof meterVariants>;
+type MeterColor = NonNullable<MeterVariantProps['color']>;
 
 function Root({
   className,
-  color = 'blue',
+  color,
   ...props
-}: Omit<React.ComponentProps<typeof Meter>, 'color'> & { color?: MeterColor }) {
+}: Omit<React.ComponentProps<typeof Meter>, 'color'> & MeterVariantProps) {
   return (
     <Meter
       className={(state) =>
         cn(
-          'flex w-full flex-col gap-2',
-          colors[color],
+          meterVariants({ color }),
           typeof className === 'function' ? className(state) : className,
         )
       }
@@ -107,4 +117,4 @@ function Indicator({
   );
 }
 
-export { Root, Label, Value, Track, Indicator, type MeterColor };
+export { Root, Label, Value, Track, Indicator, meterVariants, type MeterVariantProps, type MeterColor };

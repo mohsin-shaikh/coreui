@@ -11,44 +11,7 @@ Preferences wraps the **experimental** [UI SDK Preferences API](https://ui-sdk.d
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `preferences.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/preferences.tsx" title="components/ui/v2/preferences.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="preferences" />
 
 ## Usage
 
@@ -58,7 +21,7 @@ Define preferences in client code and pass stable instances to Root:
 'use client';
 
 import { useState } from 'react';
-import * as Preferences from '@/components/ui/v2/preferences';
+import * as Preferences from '@/components/ui/preferences';
 
 function FileView({ children }: { children: React.ReactNode }) {
   const [view] = useState(() => Preferences.createPreference({
@@ -122,3 +85,15 @@ Preferences is experimental in the installed SDK. On the server, Root renders de
 Preferences contain functions and must be created/passed in client modules. Keep their instances stable. For request-specific cookie preferences, create an instance per request rather than sharing user state in a server module. See the [SDK server rendering guide](https://ui-sdk.dev/docs/react/server-rendering).
 
 Root forwards SDK props, including `preferences`, `nonce`, `style`, `className`, and refs. It preserves the SDK's display-contents behavior. `Panel` forwards native section props. `usePreference`, `createPreference`, `createColorScheme`, `createLocalStorage`, `createSessionStorage`, `createCookieStorage`, `Preference`, `PreferenceLike`, `PreferenceOptions`, and `ColorSchemeValue` are re-exported.
+
+## Data attributes
+
+Preferences doesn't add state attributes of its own. Each preference writes the attribute you name in `createPreference`, such as `data-view="grid"`, and `createColorScheme()` writes `data-color-scheme`. Style against those:
+
+```css
+[data-view="grid"] [data-slot="files"] {
+  display: grid;
+}
+```
+
+`Root` renders with `display: contents`, so it adds no box to the layout.

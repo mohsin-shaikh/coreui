@@ -11,50 +11,13 @@ Date Input in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/date-inp
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `date-input.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/date-input.tsx" title="components/ui/v2/date-input.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="date-input" />
 
 ## Usage
 
 ```tsx
-import * as DateInput from '@/components/ui/v2/date-input';
-import * as Field from '@/components/ui/v2/field';
+import * as DateInput from '@/components/ui/date-input';
+import * as Field from '@/components/ui/field';
 
 <Field.Root>
   <Field.Label>Appointment date</Field.Label>
@@ -65,6 +28,18 @@ import * as Field from '@/components/ui/v2/field';
 ```
 
 Root supplies its styled segments automatically. Each editable segment is an input, while separators are text spans. Field labels the group, associates the description, and focuses the first segment when its label is pressed.
+
+## Examples
+
+### Date and Time
+
+<ComponentPreview name="v2-date-input-date-and-time-demo" />
+
+`granularity="minute"` adds hour and minute segments. `hourCycle` picks a 12- or 24-hour clock.
+
+### Disabled
+
+<ComponentPreview name="v2-date-input-disabled-demo" />
 
 ## Values and locale
 

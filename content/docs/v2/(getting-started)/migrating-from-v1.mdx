@@ -1,0 +1,89 @@
+---
+title: Migrating from v1
+description: What changes when you move a component from v1 to v2.
+icon: ArrowRightLeft
+---
+
+You can move one component at a time. A v2 component replaces its v1 file at the same path, such as `components/ui/button.tsx`, so the rest of your app keeps importing it from the same place, and the other components stay on v1 until you move them.
+
+## What changed
+
+| | v1 | v2 |
+| --- | --- | --- |
+| Behavior | Radix UI, react-day-picker, react-aria-components, sonner | [UI SDK](https://ui-sdk.dev) for every component |
+| Files | `components/ui/*.tsx` | The same paths. A v2 file replaces its v1 file |
+| Utilities | `cn`, `tv`, `recursiveCloneChildren`, `Polymorphic` | `cn`, and `tv` for components with variants |
+| Styling hooks | Variant props such as `variant`, `mode`, and `size` | Button keeps its variant props. Elsewhere, `className` plus `data-slot` and state attributes |
+| Custom elements | `asChild` | `render` |
+| Styles | `styles/coreui.css` | The same file, plus `@layer ui-sdk;` above Tailwind |
+
+The design tokens didn't change. Colors, typography, shadows, and dark mode come from the same `coreui.css`, so v1 and v2 components look the same side by side.
+
+## Steps
+
+<Steps>
+  <Step>
+    ### Add UI SDK and the cascade layer
+
+    Install `@ui-sdk/react` and `@ui-sdk/core`, then put `@layer ui-sdk;` on the first line of your global stylesheet. The [installation guide](/docs/v2/installation) shows both.
+  </Step>
+  <Step>
+    ### Replace the v1 file
+
+    Paste the v2 component over the v1 file at the same path. Imports elsewhere in your app don't change. Each component page lists the packages it needs and any other components it builds on.
+
+    You can keep v1's `utils/tv.ts` while some components are still on v1. It exports the same `tv` and `VariantProps` the v2 components import, and `cn` resolves their classes either way.
+  </Step>
+  <Step>
+    ### Check the props
+
+    Button keeps v1's `variant`, `mode`, and `size` props with the same looks, so those stay as they are. Replace `asChild` with `render`:
+
+    ```tsx
+    <Button.Root asChild variant="neutral" mode="stroke"><Link href="/settings">Settings</Link></Button.Root> // [!code --]
+    <Button.Root render={<Link href="/settings" />} variant="neutral" mode="stroke">Settings</Button.Root> // [!code ++]
+    ```
+
+    `Button.Icon` wraps its icon instead of taking it through `as`:
+
+    ```tsx
+    <Button.Icon as={RiArrowRightLine} /> // [!code --]
+    <Button.Icon><RiArrowRightLine /></Button.Icon> // [!code ++]
+    ```
+
+    Other v2 components ship one default look. Where their v1 version took a styling prop, pass classes through `className` or target the component's data attributes. Each page lists them under **Data attributes**.
+  </Step>
+  <Step>
+    ### Remove what you no longer use
+
+    Once nothing imports a v1 file, delete it. When no v1 component is left, remove `recursiveCloneChildren`, `Polymorphic`, and the Radix packages, and replace `utils/tv.ts` with the v2 version from the [installation guide](/docs/v2/installation). It doesn't need `tailwind-merge`, so you can remove that too if nothing else uses it.
+  </Step>
+</Steps>
+
+## Renamed components
+
+| v1 | v2 |
+| --- | --- |
+| [Modal](/docs/v1/ui/modal) | [Dialog](/docs/v2/ui/dialog) and [Alert Dialog](/docs/v2/ui/alert-dialog) |
+| [Datepicker](/docs/v1/ui/datepicker) | [Calendar](/docs/v2/ui/calendar) and [Date Picker](/docs/v2/ui/date-picker) |
+| [Command Menu](/docs/v1/ui/command-menu) | [Command](/docs/v2/ui/command) |
+| [File Upload](/docs/v1/ui/file-upload) | [File Input](/docs/v2/ui/file-input) |
+| [Tab Menu](/docs/v1/ui/tab-menu-horizontal) | [Tabs](/docs/v2/ui/tabs) |
+| [Toast](/docs/v1/ui/toast) and [Notification](/docs/v1/ui/notification) | [Toast](/docs/v2/ui/toast) |
+| [Hint](/docs/v1/ui/hint) | [Field](/docs/v2/ui/field)'s `Description` and `Error` |
+
+Components with the same name in both versions, such as Checkbox, Select, and Slider, keep their names in v2.
+
+## Not in v2 yet
+
+These v1 components have no v2 version yet. Keep using them from v1 alongside your v2 components: both read the same design tokens, so they look the same side by side.
+
+| Group | Components |
+| --- | --- |
+| Feedback and status | [Alert](/docs/v1/ui/alert), [Banner](/docs/v1/ui/banner), [Badge](/docs/v1/ui/badge), [Status Badge](/docs/v1/ui/status-badge), [Tag](/docs/v1/ui/tag) |
+| Buttons and links | [Compact Button](/docs/v1/ui/compact-button), [Fancy Button](/docs/v1/ui/fancy-button), [Link Button](/docs/v1/ui/link-button), Social Button |
+| Avatars | [Avatar Group](/docs/v1/ui/avatar-group), [Avatar Group Compact](/docs/v1/ui/avatar-group-compact) |
+| Navigation and steps | [Breadcrumb](/docs/v1/ui/breadcrumb), [Tab Menu Vertical](/docs/v1/ui/tab-menu-vertical), [Horizontal Stepper](/docs/v1/ui/horizontal-stepper), [Vertical Stepper](/docs/v1/ui/vertical-stepper), [Dot Stepper](/docs/v1/ui/dot-stepper) |
+| Data and display | [Table](/docs/v1/ui/data-table), [Kbd](/docs/v1/ui/kbd), File Format Icon |
+
+Two of them are partly covered. v2 [Tabs](/docs/v2/ui/tabs) support a vertical orientation, but aren't styled as v1's vertical tab menu yet. The `Shortcut` parts in [Dialog](/docs/v2/ui/dialog), [Popover](/docs/v2/ui/popover), and [Tooltip](/docs/v2/ui/tooltip) show keys like Kbd does, but only inside those components.

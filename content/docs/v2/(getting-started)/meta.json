@@ -1,6 +1,6 @@
 {
   "title": "Getting Started",
   "defaultOpen": true,
-  "pages": ["introduction"],
+  "pages": ["introduction", "installation", "migrating-from-v1"],
   "pagesIndex": "introduction"
 }

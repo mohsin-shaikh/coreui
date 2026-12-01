@@ -9,50 +9,13 @@ Number Input in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/number
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `number-input.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/number-input.tsx" title="components/ui/v2/number-input.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="number-input" />
 
 ## Usage
 
 ```tsx
-import * as Field from '@/components/ui/v2/field';
-import * as NumberInput from '@/components/ui/v2/number-input';
+import * as Field from '@/components/ui/field';
+import * as NumberInput from '@/components/ui/number-input';
 
 <Field.Root name="quantity">
   <Field.Label>Quantity</Field.Label>
@@ -69,6 +32,24 @@ import * as NumberInput from '@/components/ui/v2/number-input';
 ```
 
 `Root` owns the numeric value and options. `Group` contains `Control` and optional `Decrement` and `Increment` buttons. Give the control a Field label or an `aria-label`. The buttons include default icons and names; use contextual names when several number inputs appear together. Each button points to its input with `aria-controls`.
+
+## Examples
+
+### Currency
+
+<ComponentPreview name="v2-number-input-currency-demo" />
+
+`format` takes `Intl.NumberFormat` options, so values can show as currency, percentages, or units.
+
+### Scrub Area
+
+<ComponentPreview name="v2-number-input-scrub-area-demo" />
+
+Drag the label left or right to change the value, like in a design tool.
+
+### Disabled
+
+<ComponentPreview name="v2-number-input-disabled-demo" />
 
 ## Keyboard and bounds
 

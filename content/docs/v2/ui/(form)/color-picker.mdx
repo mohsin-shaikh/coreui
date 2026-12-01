@@ -11,49 +11,12 @@ Color Picker uses the **experimental** [UI SDK Color Picker](https://ui-sdk.dev/
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `color-picker.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/color-picker.tsx" title="components/ui/v2/color-picker.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="color-picker" />
 
 ## Usage
 
 ```tsx
-import * as ColorPicker from '@/components/ui/v2/color-picker';
+import * as ColorPicker from '@/components/ui/color-picker';
 
 <ColorPicker.Root aria-label="Brand color" name="brand" defaultValue="#335cff" />
 ```
@@ -61,6 +24,18 @@ import * as ColorPicker from '@/components/ui/v2/color-picker';
 Root supplies an area, hue (blue in sRGB) and alpha sliders, a swatch, and a named text input when its children are omitted. Compose parts explicitly to add presets or a screen picker, as in the demo.
 
 Area and Slider supply their respective thumb when children are omitted. The SDK positions thumbs and writes gradient and color CSS variables; CoreUI uses those variables for painting. Swatches and opacity tracks include a checkerboard beneath transparent colors.
+
+## Examples
+
+### With Popover
+
+<ComponentPreview name="v2-color-picker-with-popover-demo" />
+
+### Channel Inputs
+
+<ComponentPreview name="v2-color-picker-channel-inputs-demo" />
+
+`ChannelInput` edits one channel as a number, like red from 0 to 255.
 
 ## Values, spaces, and channels
 

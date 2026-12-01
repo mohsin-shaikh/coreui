@@ -9,44 +9,7 @@ Pagination in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/paginati
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `pagination.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/pagination.tsx" title="components/ui/v2/pagination.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="pagination" />
 
 ## Usage
 
@@ -58,7 +21,25 @@ Use `pageCount`, or `total` with `pageSize`, to describe the results. `defaultPa
 
 `First`, `Previous`, `Next`, and `Last` have text labels by default. When replacing their text with icons, give each an `aria-label` as in the demo. Tab moves between controls, and Enter or Space activates buttons. Controls at the ends stay focusable and report `aria-disabled`. Set `disabled` on the root while results load. The demo updates its page number without loading results.
 
-## Links and routers
+## Examples
+
+`variant` on `Root` sets the layout: `basic` (default), `rounded`, or `group`.
+
+### variant="rounded"
+
+<ComponentPreview name="v2-pagination-rounded-demo" />
+
+### variant="group"
+
+<ComponentPreview name="v2-pagination-group-demo" />
+
+### As Link
+
+<ComponentPreview name="v2-pagination-links-demo" />
+
+Pass `getHref` and pages render as links. Add `render={<Link />}` to the parts to use your router.
+
+## Links and routing
 
 Pass ``getHref={(page) => `/posts?page=${page}`}`` to render page controls as anchors. They then support normal navigation and modifier clicks, and work before JavaScript loads. Endpoint controls lose their `href` when unavailable.
 

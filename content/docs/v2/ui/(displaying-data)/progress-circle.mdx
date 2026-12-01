@@ -9,49 +9,12 @@ Progress Circle in v2 uses [UI SDK's Progress](https://ui-sdk.dev/docs/react/com
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `progress-circle.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/progress-circle.tsx" title="components/ui/v2/progress-circle.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="progress-circle" />
 
 ## Usage
 
 ```tsx
-import * as ProgressCircle from '@/components/ui/v2/progress-circle';
+import * as ProgressCircle from '@/components/ui/progress-circle';
 
 <ProgressCircle.Root value={50} aria-label="Uploading files" />
 ```
@@ -61,6 +24,16 @@ The root includes its decorative ring and centered `Value`. Name it with `aria-l
 Pass the latest `value` as the task advances. The range defaults to 0–100; `min` and `max` support other ranges. The arc, percentage, and accessible numeric value use the same clamped progress. For example, `value={3} min={1} max={5}` fills half the ring.
 
 Omit `value` or set it to `null` when progress is unknown. A quarter-ring spins without displaying or announcing a percentage. Reduced motion leaves the arc still and disables progress transitions.
+
+## Examples
+
+### Size
+
+<ComponentPreview name="v2-progress-circle-size-demo" />
+
+### Color
+
+<ComponentPreview name="v2-progress-circle-color-demo" />
 
 ## Size and color
 

@@ -11,49 +11,12 @@ Tree uses [UI SDK](https://ui-sdk.dev/docs/react/components/tree) for hierarchy,
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `tree.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/tree.tsx" title="components/ui/v2/tree.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="tree" />
 
 ## Usage
 
 ```tsx
-import * as Tree from '@/components/ui/v2/tree';
+import * as Tree from '@/components/ui/tree';
 
 const items: Tree.TreeItemData[] = [
   { value: 'src', label: 'src', children: [
@@ -68,6 +31,20 @@ const items: Tree.TreeItemData[] = [
 Root's default renderer uses the styled Item, ItemLabel, ItemIndicator, Group, and optional ItemCheckbox parts. Each value must be unique across the whole tree. Items with `children`, including an empty array, are branches. Each row is indented by the SDK's `--tree-level`; styling belongs on the label so it does not color descendants.
 
 Pass `paths` instead of `items` to build a hierarchy from file paths. `treeFromPaths` is also exported. Keep full `items` or `paths` on the Root when supplying a custom row layout so navigation and controllers know collapsed descendants too.
+
+## Examples
+
+### Checkboxes
+
+<ComponentPreview name="v2-tree-checkboxes-demo" />
+
+`checkable` adds a checkbox to every item. Checking a branch checks its children, and a partly checked branch shows a mixed state.
+
+### From Paths
+
+<ComponentPreview name="v2-tree-from-paths-demo" />
+
+Pass file paths to `paths` and the tree builds its folders for you.
 
 ## Selection and checking
 

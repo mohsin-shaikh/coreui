@@ -9,48 +9,36 @@ Checkbox in v2 uses [UI SDK](https://ui-sdk.dev) for the checked state, keyboard
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
+<V2Installation name="checkbox" />
 
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+## Usage
 
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `checkbox.tsx` file and paste the following code into it.
+```tsx
+import * as Checkbox from '@/components/ui/checkbox';
 
-    <ComponentSource src="components/ui/v2/checkbox.tsx" title="components/ui/v2/checkbox.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<label className="flex items-center gap-2">
+  <Checkbox.Root name="terms" />
+  Accept terms
+</label>
+```
 
 Wrap the checkbox and its text in a label. The label names the option and stays the same in both states. Space checks or clears it. Enter does not.
 
-## Group
+## Examples
+
+### Disabled
+
+<ComponentPreview name="v2-checkbox-disabled-demo" />
+
+### With Label
+
+<ComponentPreview name="v2-checkbox-with-label-demo" />
+
+### With Advanced Label
+
+<ComponentPreview name="v2-checkbox-with-advanced-label-demo" />
+
+## Groups
 
 <ComponentPreview name="v2-checkbox-group-demo" />
 

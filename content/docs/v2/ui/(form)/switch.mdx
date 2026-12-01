@@ -9,51 +9,14 @@ Switch in v2 uses [UI SDK](https://ui-sdk.dev) for the pressed state, keyboard, 
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `switch.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/switch.tsx" title="components/ui/v2/switch.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="switch" />
 
 Wrap the switch and its text in a label. The label names the setting and stays the same in both states. Space turns it on or off. Enter does not.
 
 ## Usage
 
 ```tsx
-import * as Switch from '@/components/ui/v2/switch';
+import * as Switch from '@/components/ui/switch';
 
 <label className="flex items-center gap-2">
   <Switch.Root defaultChecked />
@@ -62,6 +25,20 @@ import * as Switch from '@/components/ui/v2/switch';
 ```
 
 Wrap the switch and its text in a label, so the text names it and pressing the text toggles it. Use a switch for a setting that takes effect at once; for a choice that's submitted later, use a [Checkbox](/docs/v2/ui/checkbox).
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="v2-switch-disabled-demo" />
+
+### With Label
+
+<ComponentPreview name="v2-switch-with-label-demo" />
+
+### With Advanced Label
+
+<ComponentPreview name="v2-switch-with-advanced-label-demo" />
 
 ## Keyboard
 

@@ -9,51 +9,14 @@ Radio in v2 uses [UI SDK](https://ui-sdk.dev) for the group, arrow keys, and for
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `radio.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/radio.tsx" title="components/ui/v2/radio.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="radio" />
 
 Give the group a name with `aria-label` or a field label. Wrap each radio and its text in a label. Arrow keys move the selection and check the next option. Enter submits the form.
 
 ## Usage
 
 ```tsx
-import * as Radio from '@/components/ui/v2/radio';
+import * as Radio from '@/components/ui/radio';
 
 <Radio.Group defaultValue="standard" aria-label="Shipping speed">
   <label className="flex items-center gap-2">
@@ -68,6 +31,20 @@ import * as Radio from '@/components/ui/v2/radio';
 ```
 
 Wrap each `Item` and its text in a label, so the text names it and pressing the text checks it. Name the group with `aria-label`, `aria-labelledby`, or a [Field](/docs/v2/ui/field) legend.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="v2-radio-disabled-demo" />
+
+### With Label
+
+<ComponentPreview name="v2-radio-with-label-demo" />
+
+### With Advanced Label
+
+<ComponentPreview name="v2-radio-with-advanced-label-demo" />
 
 ## Keyboard
 

@@ -14,3 +14,13 @@ html {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: 'calt';
 }
+
+/* The v2 beta banner, once closed. `nd-banner-oyzc2ytforqq` is set on <html>
+   before paint by the root layout script (see components/version-banner.tsx). */
+:root.nd-banner-oyzc2ytforqq {
+  --fd-banner-height: 0px;
+}
+
+.nd-banner-oyzc2ytforqq .v2-beta-banner {
+  display: none;
+}

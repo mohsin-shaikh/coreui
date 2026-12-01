@@ -7,6 +7,8 @@ import {
   NumberInputDecrement,
   NumberInputGroup,
   NumberInputIncrement,
+  NumberInputScrubArea,
+  NumberInputScrubAreaCursor,
 } from '@ui-sdk/react/number-input';
 
 import { cn } from '@/utils/cn';
@@ -107,5 +109,25 @@ function Increment({ className, children, ...props }: React.ComponentProps<typeo
   );
 }
 
-export { Root, Group, Control, Decrement, Increment };
+/** Drag it to change the value, like a label in a design tool. `pixelsPerStep` sets the speed. */
+function ScrubArea({ className, ...props }: React.ComponentProps<typeof NumberInputScrubArea>) {
+  return (
+    <NumberInputScrubArea
+      className={(state) => cn('cursor-ew-resize touch-none select-none', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+/** The cursor shown while scrubbing. Put an icon inside it. */
+function ScrubAreaCursor({ className, ...props }: React.ComponentProps<typeof NumberInputScrubAreaCursor>) {
+  return (
+    <NumberInputScrubAreaCursor
+      className={(state) => cn('pointer-events-none z-50 text-text-strong-950 drop-shadow-sm [&_svg]:size-5', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+export { Root, Group, Control, Decrement, Increment, ScrubArea, ScrubAreaCursor };
 export { createNumberInputController } from '@ui-sdk/react/number-input';

@@ -9,46 +9,44 @@ Input in v2 uses [UI SDK](https://ui-sdk.dev) for the value and the form field. 
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
+<V2Installation name="input" />
 
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+## Usage
 
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create an `input.tsx` file and paste the following code into it.
+```tsx
+import * as Input from '@/components/ui/input';
 
-    <ComponentSource src="components/ui/v2/input.tsx" title="components/ui/v2/input.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<label htmlFor="email">Email</label>
+<Input.Root>
+  <Input.Control id="email" type="email" autoComplete="email" />
+</Input.Root>
+```
 
 Give the field a visible label and point that label at the input with `htmlFor`. The label names the field and focuses it.
+
+## Examples
+
+`size` on `Root` sets the height, corners, and padding of the control and the clear button: `medium` (default), `small`, or `xsmall`.
+
+### Size
+
+<ComponentPreview name="v2-input-size-demo" />
+
+### With Label and Hint
+
+<ComponentPreview name="v2-input-with-label-and-hint-demo" />
+
+### Has Error
+
+<ComponentPreview name="v2-input-has-error-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-input-disabled-demo" />
+
+### With Button
+
+<ComponentPreview name="v2-input-with-button-demo" />
 
 ## Clear button
 

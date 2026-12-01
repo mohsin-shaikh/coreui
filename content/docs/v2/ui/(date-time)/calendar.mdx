@@ -11,49 +11,12 @@ Calendar in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/calendar) 
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `calendar.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/calendar.tsx" title="components/ui/v2/calendar.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="calendar" />
 
 ## Usage
 
 ```tsx
-import * as Calendar from '@/components/ui/v2/calendar';
+import * as Calendar from '@/components/ui/calendar';
 
 <Calendar.Root aria-label="Appointment date" defaultValue="2026-12-16" />
 ```
@@ -79,6 +42,28 @@ Root supplies a styled heading, Previous and Next buttons, and one grid per disp
 ```
 
 Grid supplies styled Weekdays and Weeks when omitted. Weekdays builds the header row; Weeks builds the date rows and empty cells. Keep Day on its native table cell, and let the SDK supply grid roles, date names, and selection attributes.
+
+## Examples
+
+### Range
+
+<ComponentPreview name="v2-calendar-range-demo" />
+
+### Multiple Dates
+
+<ComponentPreview name="v2-calendar-multiple-demo" />
+
+`mode="multiple"` keeps a sorted list of the chosen dates.
+
+### Two Months
+
+<ComponentPreview name="v2-calendar-two-months-demo" />
+
+### Unavailable Dates
+
+<ComponentPreview name="v2-calendar-unavailable-demo" />
+
+`min`, `max`, and `unavailable` limit what can be chosen. Here weekends are unavailable.
 
 ## Values and modes
 

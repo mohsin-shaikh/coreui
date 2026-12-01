@@ -1,6 +1,6 @@
 'use client';
 
-import { ColorPicker, ColorPickerArea, ColorPickerAreaCanvas, ColorPickerAreaThumb, ColorPickerEyeDropper, ColorPickerInput, ColorPickerSlider, ColorPickerSliderThumb, ColorPickerSwatch, ColorPickerSwatches, ColorPickerSwatchItem } from '@ui-sdk/react/color-picker';
+import { ColorPicker, ColorPickerArea, ColorPickerAreaCanvas, ColorPickerAreaThumb, ColorPickerEyeDropper, ColorPickerInput, ColorPickerSlider, ColorPickerSliderThumb, ColorPickerSwatch, ColorPickerSwatches, ColorPickerSwatchItem, ColorPickerChannelInput } from '@ui-sdk/react/color-picker';
 import { RiDropperLine } from '@remixicon/react';
 
 import { cn } from '@/utils/cn';
@@ -58,6 +58,16 @@ function SwatchItem({ className, ...props }: React.ComponentProps<typeof ColorPi
   return <ColorPickerSwatchItem className={(state) => cn(swatchClasses, 'size-8 cursor-pointer outline-none data-selected:ring-2 data-selected:ring-primary-base data-selected:ring-offset-2 data-selected:ring-offset-bg-white-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-base data-disabled:cursor-not-allowed data-disabled:opacity-50', typeof className === 'function' ? className(state) : className)} {...props} />;
 }
 
-export { Root, Area, AreaThumb, AreaCanvas, Slider, SliderThumb, Input, Swatch, EyeDropper, Swatches, SwatchItem };
+/** Edits one `channel` as a number, like red from 0 to 255. Give it an `aria-label`. */
+function ChannelInput({ className, ...props }: React.ComponentProps<typeof ColorPickerChannelInput>) {
+  return (
+    <ColorPickerChannelInput
+      className={(state) => cn(inputClasses, typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+export { Root, Area, AreaThumb, AreaCanvas, Slider, SliderThumb, Input, Swatch, EyeDropper, Swatches, SwatchItem, ChannelInput };
 export { createColorPickerController } from '@ui-sdk/react/color-picker';
 export type { Color, ColorChannel, ColorFormat, ColorGamut, ColorPickerSpace, ColorPickerController } from '@ui-sdk/react/color-picker';

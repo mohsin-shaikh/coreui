@@ -11,49 +11,12 @@ Command in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/command) fo
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `command.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/command.tsx" title="components/ui/v2/command.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="command" />
 
 ## Usage
 
 ```tsx
-import * as Command from '@/components/ui/v2/command';
+import * as Command from '@/components/ui/command';
 
 <Command.Root aria-label="Workspace actions" onAction={(value) => runAction(value)}>
   <Command.InputGroup>
@@ -76,6 +39,14 @@ import * as Command from '@/components/ui/v2/command';
 ```
 
 Root renders the command surface. Give it a name for agents and give Input an accessible name for people using assistive technology. InputGroup is a styled native div. Give each Item a unique value and perform application actions in Root's `onAction(value, details)` so keyboard, pointer, shortcuts, controllers, and agents reach the same code.
+
+## Examples
+
+### Inline
+
+<ComponentPreview name="v2-command-inline-demo" />
+
+A command list also works outside a dialog, as a searchable list on the page.
 
 ## Search and keyboard
 

@@ -11,49 +11,12 @@ CoreUI styles the installed [UI SDK Token Input](https://ui-sdk.dev/docs/react/c
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core @remixicon/react
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `token-input.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/token-input.tsx" title="components/ui/v2/token-input.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="token-input" />
 
 ## Usage
 
 ```tsx
-import * as TokenInput from '@/components/ui/v2/token-input';
+import * as TokenInput from '@/components/ui/token-input';
 
 <TokenInput.Root defaultValue={[
   'Review ',
@@ -106,7 +69,7 @@ Nest [Trigger Menu](/docs/v2/ui/trigger-menu) inside Root. It automatically uses
 </TokenInput.Root>
 ```
 
-Import TriggerMenu from `@/components/ui/v2/trigger-menu`. Choosing a suggestion inserts an atomic token, rather than the plain text inserted by a normal TriggerMenu.Input. Enter chooses a suggestion while the menu is open, before the editor's submit shortcut runs. The demo keeps its named suggestions Content mounted with `aria-label="Message suggestions"` so agents can identify the nested menu even while it is closed.
+Import TriggerMenu from `@/components/ui/trigger-menu`. Choosing a suggestion inserts an atomic token, rather than the plain text inserted by a normal TriggerMenu.Input. Enter chooses a suggestion while the menu is open, before the editor's submit shortcut runs. The demo keeps its named suggestions Content mounted with `aria-label="Message suggestions"` so agents can identify the nested menu even while it is closed.
 
 ## Keyboard and forms
 
