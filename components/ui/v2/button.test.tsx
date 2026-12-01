@@ -122,3 +122,27 @@ test('buttonClasses gives other elements the same look', () => {
   expect(V2Button.buttonClasses({ variant: 'error', mode: 'lighter', size: 'small' })).toContain('bg-red-alpha-10');
   expect(V2Button.buttonClasses({ variant: 'error', mode: 'lighter', size: 'small' })).toContain('h-9');
 });
+
+// v2 uses tailwind-variants/lite, which never merges. `cn` must be the step
+// that drops conflicting classes, including CoreUI's typography scale.
+test('cn resolves conflicts between the variant classes and className', () => {
+  render(
+    <V2Button.Root className="h-12 text-label-md bg-bg-strong-950">
+      Big
+    </V2Button.Root>,
+  );
+  const classes = screen.getByRole('button', { name: 'Big' }).className.split(' ');
+
+  expect(classes).toContain('h-12');
+  expect(classes).not.toContain('h-10');
+  expect(classes).toContain('text-label-md');
+  expect(classes).not.toContain('text-label-sm');
+  expect(classes).toContain('bg-bg-strong-950');
+  expect(classes).not.toContain('bg-primary-base');
+});
+
+test('the install steps list tailwind-variants for button', async () => {
+  const { getInstallInfo } = await import('@/lib/v2-installation');
+  const { packages } = await getInstallInfo('button');
+  expect(packages).toEqual(['@ui-sdk/react', '@ui-sdk/core', 'tailwind-variants']);
+});
