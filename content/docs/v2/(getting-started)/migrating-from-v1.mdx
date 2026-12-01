@@ -70,9 +70,20 @@ The design tokens didn't change. Colors, typography, shadows, and dark mode come
 | [File Upload](/docs/v1/ui/file-upload) | [File Input](/docs/v2/ui/file-input) |
 | [Tab Menu](/docs/v1/ui/tab-menu-horizontal) | [Tabs](/docs/v2/ui/tabs) |
 | [Toast](/docs/v1/ui/toast) and [Notification](/docs/v1/ui/notification) | [Toast](/docs/v2/ui/toast) |
+| [Hint](/docs/v1/ui/hint) | [Field](/docs/v2/ui/field)'s `Description` and `Error` |
 
 Components with the same name in both versions, such as Checkbox, Select, and Slider, keep their names in v2.
 
 ## Not in v2 yet
 
-Alert, Badge, Banner, Breadcrumb, Kbd, Link Button, Status Badge, the steppers, Table, and Tag are still v1 only. Keep using them from v1 alongside your v2 components.
+These v1 components have no v2 version yet. Keep using them from v1 alongside your v2 components: both read the same design tokens, so they look the same side by side.
+
+| Group | Components |
+| --- | --- |
+| Feedback and status | [Alert](/docs/v1/ui/alert), [Banner](/docs/v1/ui/banner), [Badge](/docs/v1/ui/badge), [Status Badge](/docs/v1/ui/status-badge), [Tag](/docs/v1/ui/tag) |
+| Buttons and links | [Compact Button](/docs/v1/ui/compact-button), [Fancy Button](/docs/v1/ui/fancy-button), [Link Button](/docs/v1/ui/link-button), Social Button |
+| Avatars | [Avatar Group](/docs/v1/ui/avatar-group), [Avatar Group Compact](/docs/v1/ui/avatar-group-compact) |
+| Navigation and steps | [Breadcrumb](/docs/v1/ui/breadcrumb), [Tab Menu Vertical](/docs/v1/ui/tab-menu-vertical), [Horizontal Stepper](/docs/v1/ui/horizontal-stepper), [Vertical Stepper](/docs/v1/ui/vertical-stepper), [Dot Stepper](/docs/v1/ui/dot-stepper) |
+| Data and display | [Table](/docs/v1/ui/data-table), [Kbd](/docs/v1/ui/kbd), File Format Icon |
+
+Two of them are partly covered. v2 [Tabs](/docs/v2/ui/tabs) support a vertical orientation, but aren't styled as v1's vertical tab menu yet. The `Shortcut` parts in [Dialog](/docs/v2/ui/dialog), [Popover](/docs/v2/ui/popover), and [Tooltip](/docs/v2/ui/tooltip) show keys like Kbd does, but only inside those components.
