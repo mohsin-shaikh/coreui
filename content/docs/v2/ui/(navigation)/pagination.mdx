@@ -35,6 +35,16 @@ import Link from 'next/link';
 
 Set `getHref` on the root when using router links, and keep the controlled `page` synchronized with your route. Call `details.cancel()` in `onPageChange` to reject a page change and stop its navigation.
 
+## Variants
+
+`variant` on `Root` sets the layout: `basic` (default), `rounded`, or `group`, which joins the pages in one bordered row, as in v1.
+
+```tsx
+<Pagination.Root variant="group" pageCount={16}>
+  {/* … */}
+</Pagination.Root>
+```
+
 ## Data attributes
 
 Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.

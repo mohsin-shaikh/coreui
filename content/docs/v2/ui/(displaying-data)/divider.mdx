@@ -27,11 +27,22 @@ Set `orientation="vertical"` to divide content in a flex row. It stretches to th
 
 Set `decorative` when surrounding content already conveys the division. Decorative dividers use `role="none"` and omit `aria-orientation`; they retain `data-orientation` for styling. The demo's two lines beside "OR" are decorative, while its profile and metrics dividers remain semantic separators.
 
-For a text divider, place a label between two decorative `Root` parts in a flex row, as in the demo. Keep meaningful text outside the separator rather than putting it inside a role whose children are presentational.
+For a text divider, use [`Label`](#variants-and-labels), or place a label between two decorative `Root` parts in a flex row, as in the demo. Either way, the text stays outside the separator: a separator's children are presentational, so screen readers would skip it.
 
 ## Custom rendering
 
 Use `render={<hr />}` for another element. The part supplies its role, orientation, handlers, and ref. Both string and state-based `className` props work; a state callback receives `orientation`. Style the two layouts with `data-orientation` rather than a generated ID.
+
+## Variants and labels
+
+`Root` takes `variant="line"` (default) or `"line-spacing"`, which adds a little room around the line.
+
+To put text in a divider, like "OR" between two sign-in options, use `Label`. It's a plain element, so its text is read, while its lines are decorative. Its `variant` is `line-text` (default), `content`, `text`, or `solid-text`, as in v1. `Root` can't hold text: screen readers skip a separator's contents.
+
+```tsx
+<Divider.Label>OR</Divider.Label>
+<Divider.Label variant="solid-text">Today</Divider.Label>
+```
 
 ## Data attributes
 

@@ -11,23 +11,24 @@ import {
   AlertDialogShortcut,
 } from '@ui-sdk/react/alert-dialog';
 
+import { buttonVariants, type ButtonVariantProps } from '@/components/ui/v2/button';
 import { cn } from '@/utils/cn';
-import { tv, type VariantProps } from '@/utils/v2/tv';
 
 function Root(props: React.ComponentProps<typeof AlertDialog>) {
   return <AlertDialog {...props} />;
 }
 
-function Trigger({ className, ...props }: React.ComponentProps<typeof AlertDialogTrigger>) {
+/** Opens the alert dialog. Takes Button's `variant`, `mode`, and `size`. */
+function Trigger({
+  className,
+  variant = 'neutral',
+  mode = 'stroke',
+  size = 'medium',
+  ...props
+}: React.ComponentProps<typeof AlertDialogTrigger> & ButtonVariantProps) {
   return (
     <AlertDialogTrigger
-      className={(state) => cn(
-        'inline-flex h-10 items-center justify-center rounded-10 bg-bg-white-0 px-3.5 text-label-sm text-text-strong-950 shadow-regular-xs outline-none',
-        'ring-1 ring-inset ring-stroke-soft-200 transition duration-200 ease-out',
-        'hover:bg-bg-weak-50 hover:shadow-none focus-visible:ring-2 focus-visible:ring-primary-base',
-        'data-disabled:cursor-not-allowed data-disabled:bg-bg-weak-50 data-disabled:text-text-disabled-300 data-disabled:shadow-none',
-        typeof className === 'function' ? className(state) : className,
-      )}
+      className={(state) => cn(buttonVariants({ variant, mode, size }), typeof className === 'function' ? className(state) : className)}
       {...props}
     />
   );
@@ -85,30 +86,18 @@ function Description({ className, ...props }: React.ComponentProps<typeof AlertD
   );
 }
 
-const closeVariants = tv({
-  base: [
-    'inline-flex h-9 items-center justify-center rounded-lg px-3 text-label-sm outline-none',
-    'shadow-regular-xs ring-1 ring-inset transition duration-200 ease-out hover:shadow-none focus-visible:ring-2',
-    'data-disabled:cursor-not-allowed data-disabled:bg-bg-weak-50 data-disabled:text-text-disabled-300 data-disabled:shadow-none data-disabled:hover:bg-bg-weak-50',
-    'data-pending:cursor-progress',
-  ],
-  variants: {
-    variant: {
-      neutral: 'bg-bg-white-0 text-text-strong-950 ring-stroke-soft-200 hover:bg-bg-weak-50 focus-visible:ring-primary-base',
-      danger: 'bg-error-base text-static-white ring-transparent hover:bg-red-700 focus-visible:shadow-button-error-focus focus-visible:ring-error-base',
-    },
-  },
-  defaultVariants: {
-    variant: 'neutral',
-  },
-});
 
-type CloseVariantProps = VariantProps<typeof closeVariants>;
-
-function Close({ className, variant, ...props }: React.ComponentProps<typeof AlertDialogClose> & CloseVariantProps) {
+/** Closes the alert dialog. With a `value`, reports it as the answer. Takes Button's `variant`, `mode`, and `size`. */
+function Close({
+  className,
+  variant = 'neutral',
+  mode = 'stroke',
+  size = 'small',
+  ...props
+}: React.ComponentProps<typeof AlertDialogClose> & ButtonVariantProps) {
   return (
     <AlertDialogClose
-      className={(state) => cn(closeVariants({ variant }), typeof className === 'function' ? className(state) : className)}
+      className={(state) => cn(buttonVariants({ variant, mode, size }), typeof className === 'function' ? className(state) : className)}
       {...props}
     />
   );

@@ -40,6 +40,16 @@ Set `toggleable` for an info button whose only job is the tip, so a press opens 
 <Tooltip.Content side="right">Keyboard shortcuts</Tooltip.Content>
 ```
 
+## Sizes and variants
+
+`Content` takes v1's `size` (`xsmall`, `small` by default, or `medium`) and `variant` (`dark` by default, or `light`). The arrow follows both.
+
+```tsx
+<Tooltip.Content size="medium" variant="light">
+  Saved automatically
+</Tooltip.Content>
+```
+
 ## Data attributes
 
 Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.

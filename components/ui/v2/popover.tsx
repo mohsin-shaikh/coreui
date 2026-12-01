@@ -11,27 +11,24 @@ import {
   PopoverShortcut,
 } from '@ui-sdk/react/popover';
 
+import { buttonVariants, type ButtonVariantProps } from '@/components/ui/v2/button';
 import { cn } from '@/utils/cn';
 
 function Root(props: React.ComponentProps<typeof Popover>) {
   return <Popover {...props} />;
 }
 
+/** Opens the popover. Takes Button's `variant`, `mode`, and `size`. */
 function Trigger({
   className,
+  variant = 'neutral',
+  mode = 'stroke',
+  size = 'medium',
   ...props
-}: React.ComponentProps<typeof PopoverTrigger>) {
+}: React.ComponentProps<typeof PopoverTrigger> & ButtonVariantProps) {
   return (
     <PopoverTrigger
-      className={(state) => cn(
-        'inline-flex h-10 items-center justify-center rounded-10 bg-bg-white-0 px-3.5 text-label-sm text-text-strong-950 shadow-regular-xs outline-none',
-        'ring-1 ring-inset ring-stroke-soft-200',
-        'transition duration-200 ease-out',
-        'hover:bg-bg-weak-50 hover:shadow-none',
-        'focus-visible:ring-2 focus-visible:ring-primary-base focus-visible:ring-offset-2 focus-visible:ring-offset-bg-white-0',
-        'data-open:bg-bg-weak-50 data-open:shadow-none',
-        typeof className === 'function' ? className(state) : className,
-      )}
+      className={(state) => cn(buttonVariants({ variant, mode, size }), 'data-open:bg-bg-weak-50 data-open:shadow-none', typeof className === 'function' ? className(state) : className)}
       {...props}
     />
   );
@@ -65,8 +62,8 @@ function Content({
               'rounded-bl-[3px] [clip-path:polygon(0_100%,0_0,100%_100%)]',
               'data-[side=top]:-bottom-[4.5px] data-[side=top]:-rotate-45',
               'data-[side=bottom]:-top-[4.5px] data-[side=bottom]:rotate-135',
-              'data-[side=left]:-right-[4.5px] data-[side=left]:rotate-45',
-              'data-[side=right]:-left-[4.5px] data-[side=right]:-rotate-135',
+              'data-[side=left]:-right-[4.5px] data-[side=left]:-rotate-135',
+              'data-[side=right]:-left-[4.5px] data-[side=right]:rotate-45',
             )}
           />
         </>

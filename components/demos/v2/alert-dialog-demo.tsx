@@ -40,7 +40,7 @@ export default function AlertDialogDemo() {
             </div>
             <div className="flex flex-wrap justify-end gap-3 border-t border-stroke-soft-200 px-5 py-4">
               <AlertDialog.Close value="cancel">Cancel</AlertDialog.Close>
-              <AlertDialog.Close value="confirm" variant="danger" data-agent-confirm="Clears the draft text.">Discard changes</AlertDialog.Close>
+              <AlertDialog.Close value="confirm" variant="error" mode="filled" data-agent-confirm="Clears the draft text.">Discard changes</AlertDialog.Close>
             </div>
           </AlertDialog.Content>
         </AlertDialog.Root>
@@ -93,7 +93,7 @@ export function AlertDialogDemo() {
             </div>
             <div className="flex flex-wrap justify-end gap-3 border-t border-stroke-soft-200 px-5 py-4">
               <AlertDialog.Close value="cancel">Cancel</AlertDialog.Close>
-              <AlertDialog.Close value="confirm" variant="danger" data-agent-confirm="Clears the draft text.">Discard changes</AlertDialog.Close>
+              <AlertDialog.Close value="confirm" variant="error" mode="filled" data-agent-confirm="Clears the draft text.">Discard changes</AlertDialog.Close>
             </div>
           </AlertDialog.Content>
         </AlertDialog.Root>

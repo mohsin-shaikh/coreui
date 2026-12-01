@@ -28,7 +28,7 @@ import * as AlertDialog from '@/components/ui/alert-dialog';
     </div>
     <div className="flex justify-end gap-3 border-t border-stroke-soft-200 px-5 py-4">
       <AlertDialog.Close value="cancel">Cancel</AlertDialog.Close>
-      <AlertDialog.Close value="confirm" variant="danger">Discard changes</AlertDialog.Close>
+      <AlertDialog.Close value="confirm" variant="error" mode="filled">Discard changes</AlertDialog.Close>
     </div>
   </AlertDialog.Content>
 </AlertDialog.Root>
@@ -60,7 +60,7 @@ The demo marks only its agreeing Close part with `data-agent-confirm="Clears the
 
 Use `defaultOpen`, or `open` with `onOpenChange` for controlled state. Call `details.cancel()` to refuse a change. All styled parts support refs, `render`, and state-based classes; Content also supports typed payloads through `Content<Payload>`.
 
-Close defaults to `variant="neutral"`; use `variant="danger"` for a destructive choice. Both variants share disabled and pending styling, and accept custom children.
+`Trigger` and `Close` take [Button](/docs/v2/ui/button)'s `variant`, `mode`, and `size`. Close defaults to a small neutral stroke button; use `variant="error" mode="filled"` for a destructive choice. Every look shares the disabled and pending styling, and accepts custom children.
 
 `createAlertDialogController` is re-exported for opening, closing, payloads, and focus. `createConfirm` supplies a confirmation function with its own controller for questions started elsewhere in the app. These helpers use UI SDK's lifecycle and return-value rules.
 

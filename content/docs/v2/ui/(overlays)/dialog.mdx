@@ -49,6 +49,16 @@ Pass an `action` to `Close` that returns a promise. The dialog stays open while 
 
 Use `open` with `onOpenChange(open, details)` to open the dialog from your own state, like after a request finishes. `details.reason` says what closed it.
 
+## Trigger and close buttons
+
+`Trigger` takes [Button](/docs/v2/ui/button)'s `variant`, `mode`, and `size`, and defaults to a medium neutral stroke button. `Close` defaults to a small neutral stroke button.
+
+```tsx
+<Dialog.Trigger variant="primary" mode="filled">
+  New contact
+</Dialog.Trigger>
+```
+
 ## Data attributes
 
 Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.

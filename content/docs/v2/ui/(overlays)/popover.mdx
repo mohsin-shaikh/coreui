@@ -49,6 +49,16 @@ The trigger toggles the popover. Escape, a press outside, or focus leaving it cl
 
 Set `openOnHover` to also open it when the pointer rests on the trigger. Pressing still opens it, so keyboard and touch users can too. For a hover preview of a link, use [Hover Card](/docs/v2/ui/hover-card).
 
+## Trigger and close buttons
+
+`Trigger` takes [Button](/docs/v2/ui/button)'s `variant`, `mode`, and `size`, and defaults to a medium neutral stroke button. `Close` is the small icon button in the corner and keeps its own look.
+
+```tsx
+<Popover.Trigger variant="primary" mode="filled">
+  New contact
+</Popover.Trigger>
+```
+
 ## Data attributes
 
 Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.

@@ -123,7 +123,7 @@ test('async Close actions keep focus and block dismissal, show errors, and close
         <AlertDialog.Title>Apply changes?</AlertDialog.Title>
         <AlertDialog.Description>Review before applying.</AlertDialog.Description>
         <AlertDialog.Close>Cancel</AlertDialog.Close>
-        <AlertDialog.Close value="confirm" action={action} variant="danger" render={(props, state) => (
+        <AlertDialog.Close value="confirm" action={action} variant="error" mode="filled" render={(props, state) => (
           <div>
             <p role="alert">{state.error instanceof Error ? state.error.message : ''}</p>
             <button {...props} aria-label="Confirm action">{state.pending ? 'Applying…' : state.error ? 'Try again' : 'Apply'}</button>

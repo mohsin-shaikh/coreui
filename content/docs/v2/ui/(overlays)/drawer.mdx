@@ -43,6 +43,16 @@ Set `dismissible={false}` while a form inside has unsaved changes, and use `onDi
 
 Use `open` with `onOpenChange(open, details)`, or create a controller with `createDrawerController()` and pass it to `Root` to open and close the drawer from elsewhere in the page.
 
+## Trigger and close buttons
+
+`Trigger` takes [Button](/docs/v2/ui/button)'s `variant`, `mode`, and `size`, and defaults to a medium neutral stroke button. `Close` defaults to a medium neutral stroke button.
+
+```tsx
+<Drawer.Trigger variant="primary" mode="filled">
+  New contact
+</Drawer.Trigger>
+```
+
 ## Data attributes
 
 Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.

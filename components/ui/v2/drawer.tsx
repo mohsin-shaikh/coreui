@@ -12,26 +12,24 @@ import {
   DrawerHandle,
 } from '@ui-sdk/react/drawer';
 
+import { buttonVariants, type ButtonVariantProps } from '@/components/ui/v2/button';
 import { cn } from '@/utils/cn';
 
 function Root(props: React.ComponentProps<typeof Drawer>) {
   return <Drawer {...props} />;
 }
 
+/** Opens the drawer. Takes Button's `variant`, `mode`, and `size`. */
 function Trigger({
   className,
+  variant = 'neutral',
+  mode = 'stroke',
+  size = 'medium',
   ...props
-}: React.ComponentProps<typeof DrawerTrigger>) {
+}: React.ComponentProps<typeof DrawerTrigger> & ButtonVariantProps) {
   return (
     <DrawerTrigger
-      className={(state) => cn(
-        'inline-flex h-10 items-center justify-center rounded-10 bg-bg-white-0 px-3.5 text-label-sm text-text-strong-950 shadow-regular-xs outline-none',
-        'ring-1 ring-inset ring-stroke-soft-200',
-        'transition duration-200 ease-out',
-        'hover:bg-bg-weak-50 hover:shadow-none',
-        'focus-visible:ring-2 focus-visible:ring-primary-base focus-visible:ring-offset-2 focus-visible:ring-offset-bg-white-0',
-        typeof className === 'function' ? className(state) : className,
-      )}
+      className={(state) => cn(buttonVariants({ variant, mode, size }), typeof className === 'function' ? className(state) : className)}
       {...props}
     />
   );
@@ -99,20 +97,17 @@ function Description({
   );
 }
 
+/** Closes the drawer. With a `value`, reports it as the answer. Takes Button's `variant`, `mode`, and `size`. */
 function Close({
   className,
+  variant = 'neutral',
+  mode = 'stroke',
+  size = 'medium',
   ...props
-}: React.ComponentProps<typeof DrawerClose>) {
+}: React.ComponentProps<typeof DrawerClose> & ButtonVariantProps) {
   return (
     <DrawerClose
-      className={(state) => cn(
-        'inline-flex h-10 items-center justify-center rounded-10 bg-bg-white-0 px-3.5 text-label-sm text-text-strong-950 shadow-regular-xs outline-none',
-        'ring-1 ring-inset ring-stroke-soft-200',
-        'transition duration-200 ease-out',
-        'hover:bg-bg-weak-50 hover:shadow-none',
-        'focus-visible:ring-2 focus-visible:ring-primary-base',
-        typeof className === 'function' ? className(state) : className,
-      )}
+      className={(state) => cn(buttonVariants({ variant, mode, size }), typeof className === 'function' ? className(state) : className)}
       {...props}
     />
   );
