@@ -1,0 +1,138 @@
+---
+title: Token Input
+description: Edit text and atomic tokens in a multiline message field.
+---
+
+<ComponentPreview name="v2-token-input-demo" />
+
+Mix ordinary text with file and mention chips. The demo starts with a file and a person: type `@` to add another person, remove chips with the small cross or Backspace, and preview the readable message. Preview stays on this page.
+
+CoreUI styles the installed [UI SDK Token Input](https://ui-sdk.dev/docs/react/components/token-input) editor and token parts. The SDK owns the contenteditable DOM, selection, serialization, undo history, and keyboard handling.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core @remixicon/react
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core @remixicon/react
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core @remixicon/react
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `token-input.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/token-input.tsx" title="components/ui/v2/token-input.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as TokenInput from '@/components/ui/v2/token-input';
+
+<TokenInput.Root defaultValue={[
+  'Review ',
+  { type: 'file', value: 'readme.md', label: 'readme.md' },
+]} name="message">
+  <TokenInput.Editor aria-label="Message" placeholder="Write a message…" />
+</TokenInput.Root>
+```
+
+Root is a logical scope with no DOM element. Without children it renders a styled Editor; without `renderToken` it renders styled Token and TokenRemove parts. Give Editor a visible Field label or `aria-label`. It is a multiline textbox. The demo includes a Field description with keyboard instructions.
+
+Editor owns its content: do not pass children, set its innerHTML, or add a second contenteditable state manager. Its placeholder uses `aria-placeholder` and a `data-empty` pseudo-element.
+
+## Values and custom tokens
+
+`TokenInputValue` is an array of strings and token objects. Tokens require `type`, `value`, and `label`; an optional stable `id` identifies a token for updates. `status` can be `pending` or `unresolved`.
+
+Use `defaultValue` for an uncontrolled input, or `value` and `onValueChange` to control it. Change details include `reason`, removed tokens, and `cancel()`.
+
+```tsx
+<TokenInput.Root renderToken={(token) => (
+  <TokenInput.Token>
+    {token.label}
+    <TokenInput.TokenRemove />
+  </TokenInput.Token>
+)}>
+  <TokenInput.Editor aria-label="Prompt" />
+</TokenInput.Root>
+```
+
+TokenRemove is a pointer affordance hidden from assistive technology. It keeps focus in Editor. Keyboard users remove tokens with Backspace or Delete. Do not turn TokenRemove into a separate tab stop. Read-only tokens hide the remove affordance; disabled tokens cannot be removed.
+
+## Suggestions
+
+Nest [Trigger Menu](/docs/v2/ui/trigger-menu) inside Root. It automatically uses the token editor, so omit TriggerMenu.Input:
+
+```tsx
+<TokenInput.Root>
+  <TokenInput.Editor aria-label="Message" />
+  <TriggerMenu.Root triggers={[{
+    char: '@', type: 'mention',
+    items: [{ value: 'ada', label: 'Ada Lovelace' }],
+  }]}>
+    <TriggerMenu.Status />
+    <TriggerMenu.Content>
+      <TriggerMenu.Empty />
+      <TriggerMenu.List />
+    </TriggerMenu.Content>
+  </TriggerMenu.Root>
+</TokenInput.Root>
+```
+
+Import TriggerMenu from `@/components/ui/v2/trigger-menu`. Choosing a suggestion inserts an atomic token, rather than the plain text inserted by a normal TriggerMenu.Input. Enter chooses a suggestion while the menu is open, before the editor's submit shortcut runs. The demo keeps its named suggestions Content mounted with `aria-label="Message suggestions"` so agents can identify the nested menu even while it is closed.
+
+## Keyboard and forms
+
+| Key | Behavior |
+| --- | --- |
+| Backspace / Delete | Removes the adjacent token according to `tokenDeletion` |
+| Left / Right | Moves past a token as one unit |
+| Enter | Calls `onSubmit`, or submits the associated form |
+| Shift+Enter | Adds a line with the default submit shortcut |
+| Mod+Enter | Submits when `submitShortcut="mod+enter"`; Enter then adds a line |
+| Mod+Z / redo shortcut | Undoes / redoes text and token changes |
+
+`tokenDeletion="whole"` removes in one press, `"select"` selects then removes in two presses, and `"revert"` restores the token's text. The demo uses `"select"`.
+
+`name` submits codec text through a hidden native form field; `form` can associate an external form. `required`, `disabled`, and `readOnly` preserve SDK form behavior. A form reset restores `defaultValue`; controlled inputs should restore their own value, as the demo does. `onSubmit` handles the submit shortcut; without it the SDK submits the form, or leaves Enter to add a line when no form exists. The demo handles both keyboard and button submission locally.
+
+The default codec preserves tokens in text. Use `toText`, `fromText`, `defaultCodec`, or a custom `TokenCodec` for serialization. `toLabel` returns readable text, which the demo uses for its preview. `copy="label"` copies readable labels instead of codec text.
+
+## Controller and composition
+
+Create a stable `createTokenInputController()` and pass it to Root. It exposes `getValue`, `getText`, `getLabel`, `setValue`, `insert`, `updateToken`, `removeToken`, `clear`, `undo`, `redo`, and `focus`. `editor` is an adapter for an external Trigger Menu. Writes still pass through change callbacks and cancellation.
+
+Editor, Token, and TokenRemove forward refs, SDK `render`, functional `className`/`style`, and native attributes. Token supports functional children with its token and selection state. Root forwards SDK options, children, and `renderToken`. State styles include empty, disabled, read-only, selected, pending, and unresolved tokens; pending animation respects reduced motion. Native caret movement, clipboard behavior, IME input, and popup placement should also be tested in your browser.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/token-input.tsx" />

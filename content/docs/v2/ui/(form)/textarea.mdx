@@ -1,0 +1,84 @@
+---
+title: Textarea
+description: Enter more than one line of text.
+---
+
+<ComponentPreview name="v2-textarea-demo" />
+
+Textarea in v2 uses [UI SDK](https://ui-sdk.dev) for the value and for growing with the text. CoreUI supplies the box and the text.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `textarea.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/textarea.tsx" title="components/ui/v2/textarea.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+Give the field a visible label and point that label at the textarea with `htmlFor`. Enter starts a new line. With `autoResize`, the box grows as the text does.
+
+## Usage
+
+```tsx
+import * as Textarea from '@/components/ui/v2/textarea';
+
+<label htmlFor="notes">Delivery notes</label>
+<Textarea.Root id="notes" autoResize placeholder="Gate code, floor, or where to leave it" />
+```
+
+`Root` renders a native `textarea`. Name it with a label, or use it inside a [Field](/docs/v2/ui/field).
+
+## Growing with the text
+
+`autoResize` grows and shrinks the textarea with its text. It starts at 7rem; set `max-h-*` in `className` to cap it, and the text scrolls past that height.
+
+## Submitting from the keyboard
+
+Set `submitShortcut="mod+enter"` to submit the form with Command or Control and Enter, while Enter still starts a new line. With `"enter"`, Enter submits and Shift+Enter starts a new line. The shortcut submits like a submit button, so `required` and the form's own handler still apply. Pass `onSubmit(value, details)` to handle it yourself instead.
+
+```tsx
+<Textarea.Root aria-label="Message" submitShortcut="mod+enter" />
+```
+
+## State
+
+Use `defaultValue`, or `value` with `onValueChange(value, details)` to control it. `disabled`, `readOnly` and `required` work like the native attributes.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/textarea.tsx" />

@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "autocomplete",
+    "checkbox",
+    "color-picker",
+    "combobox",
+    "digit-input",
+    "field",
+    "file-input",
+    "image-cropper",
+    "input",
+    "label",
+    "listbox",
+    "number-input",
+    "password-input",
+    "preferences",
+    "radio",
+    "select",
+    "slider",
+    "switch",
+    "textarea",
+    "token-input",
+    "trigger-menu"
+  ]
+}

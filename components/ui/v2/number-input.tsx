@@ -55,7 +55,7 @@ function Control({ className, ...props }: React.ComponentProps<typeof NumberInpu
 
   return (
     <NumberInputControl
-      // beta.19 omits the spinbutton semantics documented by the SDK.
+      // ui-sdk keeps a plain text input with only the spinbutton keyboard; we also expose the role and value range.
       role="spinbutton"
       aria-valuenow={numeric?.value ?? undefined}
       aria-valuemin={numeric?.min}

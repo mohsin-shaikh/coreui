@@ -1,0 +1,78 @@
+---
+title: Switch
+description: Turn a setting on or off.
+---
+
+<ComponentPreview name="v2-switch-demo" />
+
+Switch in v2 uses [UI SDK](https://ui-sdk.dev) for the pressed state, keyboard, and form value. CoreUI supplies the track and thumb.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `switch.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/switch.tsx" title="components/ui/v2/switch.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+Wrap the switch and its text in a label. The label names the setting and stays the same in both states. Space turns it on or off. Enter does not.
+
+## Usage
+
+```tsx
+import * as Switch from '@/components/ui/v2/switch';
+
+<label className="flex items-center gap-2">
+  <Switch.Root defaultChecked />
+  Weekly digest
+</label>
+```
+
+Wrap the switch and its text in a label, so the text names it and pressing the text toggles it. Use a switch for a setting that takes effect at once; for a choice that's submitted later, use a [Checkbox](/docs/v2/ui/checkbox).
+
+## Keyboard
+
+Space turns it on or off. Enter submits its form and never toggles it.
+
+## State and forms
+
+Use `defaultChecked`, or `checked` with `onCheckedChange(checked, details)` to control it. `details.cancel()` keeps it as it was, like when a save fails. Give it a `name` to submit with a form; it sends `value`, `"on"` by default, while checked. `disabled` stops changes and leaves it out of the form, and `readOnly` keeps it focusable and submitted.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/switch.tsx" />

@@ -48,3 +48,14 @@ test('an agent can find the trigger and open the drawer', async () => {
   expect(result).toMatchObject({ ok: true });
   expect(screen.getByRole('dialog', { name: 'Drawer Title' })).toBeTruthy();
 });
+
+test('the description describes the drawer', async () => {
+  const user = userEvent.setup();
+  render(<DrawerDemo />);
+
+  await user.click(screen.getByRole('button', { name: 'Open Drawer' }));
+
+  const dialog = screen.getByRole('dialog', { name: 'Drawer Title' });
+  const description = screen.getByText('Review the details before you continue.');
+  expect(dialog.getAttribute('aria-describedby')).toContain(description.id);
+});

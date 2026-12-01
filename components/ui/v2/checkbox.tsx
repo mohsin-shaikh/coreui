@@ -2,6 +2,7 @@
 
 import {
   Checkbox as CheckboxRoot,
+  CheckboxGroup,
   CheckboxIndicator,
 } from '@ui-sdk/react/checkbox';
 
@@ -54,4 +55,20 @@ function Root({
   );
 }
 
-export { Root };
+function Group<T extends string = string>({
+  className,
+  ...props
+}: React.ComponentProps<typeof CheckboxGroup<T>>) {
+  return (
+    <CheckboxGroup<T>
+      className={(state) => cn(
+        'flex flex-col gap-3',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export { Root, Group };
+export { createCheckboxController, createCheckboxGroupController } from '@ui-sdk/react/checkbox';

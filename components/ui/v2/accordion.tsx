@@ -49,7 +49,7 @@ function Trigger({
   return (
     <AccordionTrigger
       className={cn(
-        'grid w-[calc(100%+1.75rem)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 text-left text-label-sm text-text-strong-950 outline-none',
+        'grid w-[calc(100%+1.75rem)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 text-start text-label-sm text-text-strong-950 outline-none',
         '-m-3.5 p-3.5',
         className,
       )}

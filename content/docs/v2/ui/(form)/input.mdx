@@ -1,0 +1,63 @@
+---
+title: Input
+description: Enter a short piece of text.
+---
+
+<ComponentPreview name="v2-input-demo" />
+
+Input in v2 uses [UI SDK](https://ui-sdk.dev) for the value and the form field. CoreUI supplies the box and the text.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create an `input.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/input.tsx" title="components/ui/v2/input.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+Give the field a visible label and point that label at the input with `htmlFor`. The label names the field and focuses it.
+
+## Clear button
+
+<ComponentPreview name="v2-input-clear-demo" />
+
+Put `Clear` after the control. It shows only while the input has text, empties it, and returns focus to the input. Escape in a filled input clears it the same way. Give it an `aria-label` that names what it clears.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/input.tsx" />

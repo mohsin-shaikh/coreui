@@ -536,6 +536,12 @@ import V2TooltipDemo, { code as v2TooltipDemoCode } from './v2/tooltip-demo';
 import V2PopoverDemo, { code as v2PopoverDemoCode } from './v2/popover-demo';
 import V2DialogDemo, { code as v2DialogDemoCode } from './v2/dialog-demo';
 import V2DropdownDemo, { code as v2DropdownDemoCode } from './v2/dropdown-demo';
+import V2InputClearDemo, { code as v2InputClearDemoCode } from './v2/input-clear-demo';
+import V2ComboboxGroupsDemo, { code as v2ComboboxGroupsDemoCode } from './v2/combobox-groups-demo';
+import V2AutocompleteGroupsDemo, { code as v2AutocompleteGroupsDemoCode } from './v2/autocomplete-groups-demo';
+import V2DropdownOptionsDemo, { code as v2DropdownOptionsDemoCode } from './v2/dropdown-options-demo';
+import V2SelectSearchDemo, { code as v2SelectSearchDemoCode } from './v2/select-search-demo';
+import V2CheckboxGroupDemo, { code as v2CheckboxGroupDemoCode } from './v2/checkbox-group-demo';
 import V2DrawerDemo, { code as v2DrawerDemoCode } from './v2/drawer-demo';
 import V2AccordionDemo, { code as v2AccordionDemoCode } from './v2/accordion-demo';
 import V2ButtonDemo, { code as v2ButtonDemoCode } from './v2/button-demo';
@@ -1572,6 +1578,30 @@ export const Index: Record<
   'v2-dropdown-demo': {
     component: V2DropdownDemo,
     code: v2DropdownDemoCode,
+  },
+  'v2-input-clear-demo': {
+    component: V2InputClearDemo,
+    code: v2InputClearDemoCode,
+  },
+  'v2-combobox-groups-demo': {
+    component: V2ComboboxGroupsDemo,
+    code: v2ComboboxGroupsDemoCode,
+  },
+  'v2-autocomplete-groups-demo': {
+    component: V2AutocompleteGroupsDemo,
+    code: v2AutocompleteGroupsDemoCode,
+  },
+  'v2-dropdown-options-demo': {
+    component: V2DropdownOptionsDemo,
+    code: v2DropdownOptionsDemoCode,
+  },
+  'v2-select-search-demo': {
+    component: V2SelectSearchDemo,
+    code: v2SelectSearchDemoCode,
+  },
+  'v2-checkbox-group-demo': {
+    component: V2CheckboxGroupDemo,
+    code: v2CheckboxGroupDemoCode,
   },
   'v2-drawer-demo': {
     component: V2DrawerDemo,

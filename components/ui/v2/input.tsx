@@ -1,6 +1,6 @@
 'use client';
 
-import { Input, InputGroup } from '@ui-sdk/react/input';
+import { Input, InputClear, InputGroup } from '@ui-sdk/react/input';
 
 import { cn } from '@/utils/cn';
 
@@ -41,4 +41,31 @@ function Control({
   );
 }
 
-export { Root, Control };
+function Clear({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof InputClear>) {
+  return (
+    <InputClear
+      aria-label="Clear"
+      className={(state) => cn(
+        'relative me-1 inline-flex size-8 shrink-0 items-center justify-center self-center rounded-md text-text-sub-600 outline-none',
+        'transition duration-200 ease-out hover:bg-bg-soft-200 hover:text-text-strong-950',
+        'focus-visible:ring-2 focus-visible:ring-primary-base',
+        'data-disabled:hidden data-readonly:hidden',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    >
+      {children ?? (
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      )}
+    </InputClear>
+  );
+}
+
+export { Root, Control, Clear };
+export { createInputController } from '@ui-sdk/react/input';

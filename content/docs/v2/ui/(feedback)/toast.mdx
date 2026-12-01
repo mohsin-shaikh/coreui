@@ -1,0 +1,141 @@
+---
+title: Toast
+description: Notifications with actions, timed dismissal, and keyboard access.
+---
+
+<ComponentPreview name="v2-toast-demo" />
+
+Show a status notification, or archive the demo project and choose Undo. Status notifications dismiss after five seconds; the archive notification stays until you dismiss it or undo the change. These buttons only update this demo.
+
+Toast in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/toast) for queueing, timers, announcements, focus, actions, and swipe dismissal. CoreUI supplies the cards, status icons, action buttons, close icons, and stack transitions.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `toast.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/toast.tsx" title="components/ui/v2/toast.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+Place one region near your app root, then call the shared toaster from client-side application code:
+
+```tsx
+import * as Toast from '@/components/ui/v2/toast';
+
+// App shell
+<Toast.Region aria-label="Notifications" />
+
+// After a successful operation
+Toast.toast.success('Changes saved', {
+  description: 'Your workspace preferences are up to date.',
+});
+```
+
+Region includes a default renderer with a status icon, Title, Description, Action, an optional cancel button, and a named Close icon. To customize it, pass a function receiving the toast data:
+
+```tsx
+<Toast.Region side="top" align="end">
+  {() => (
+    <Toast.Root>
+      <div className="min-w-0 flex-1">
+        <Toast.Title />
+        <Toast.Description />
+      </div>
+      <Toast.Action />
+      <Toast.Close />
+    </Toast.Root>
+  )}
+</Toast.Region>
+```
+
+## Types, updates, and promises
+
+Use `toast.success`, `.info`, `.warning`, `.error`, or `.loading`. Root exposes `data-type` for styling. Errors are announced assertively; other notifications are polite. Loading notifications stay until updated or dismissed.
+
+```tsx
+const id = Toast.toast.loading('Saving changes…');
+Toast.toast.update(id, { title: 'Changes saved', type: 'success' });
+Toast.toast.dismiss(id);
+
+Toast.toast.promise(saveChanges(), {
+  loading: 'Saving changes…',
+  success: 'Changes saved',
+  error: 'Could not save changes',
+});
+```
+
+A repeated `id` updates its existing toast. `dismiss()` without an id clears that toaster. `createToaster()` creates an isolated queue; pass it as Region's `toaster`. The demo uses an isolated queue and dismisses it on unmount.
+
+## Actions and dismissal
+
+```tsx
+Toast.toast('Project archived', {
+  duration: Infinity,
+  action: { label: 'Undo', onAction: restoreProject },
+});
+```
+
+Actions dismiss after completing unless `dismiss: false` is set. An action with `href` renders a native link. A returned promise marks the action `data-pending`, ignores repeated presses while pending, closes on resolution, and stays open on rejection. Custom Action children receive `pending` and `error` for progress or retry labels.
+
+Use `cancel: { label: 'Dismiss', onCancel }` for a text dismissal action. `onDismiss(details)` reports the reason and can call `details.cancel()` to keep a toast. Set `dismissible: false` to hide the default close icon and prevent swipe or Escape dismissal; timers and imperative dismissal still apply.
+
+## Position and stacking
+
+Region defaults to `side="bottom"`, `align="end"`, and `maxVisible={3}`. Start and end follow writing direction. Set `side="top"` or `align="start" | "center"` to move it. Extra notifications wait in the queue with their timers stopped. The stack expands on hover or focus; set `expanded` to keep it expanded.
+
+Styles use the SDK's height, index, offset, and swipe CSS variables. Both top and bottom stacks animate in their edge's direction. Motion is reduced when requested by the operating system.
+
+## Timing and keyboard access
+
+The default duration is 5,000 ms. Override `duration` per toast or in `createToaster({ duration })`; use `Infinity` for a persistent message. Timers pause on hover, focus, a hidden page, or an inactive window.
+
+F6 focuses the newest notification and returns to the previous control when pressed again. Tab navigates notification actions; Escape dismisses the focused notification and returns focus when the last one closes. Set Region's `shortcut` to another shortcut, or `null` to disable it.
+
+Notifications announce without taking focus. Give the region a meaningful `aria-label`, keep messages brief, and use a persistent notification or another interface when someone must have time to act.
+
+## Customization
+
+Region, Root, Title, Description, Action, and Close forward refs, `render`, and state-based classes and styles. Empty title, description, and action parts take their content from toast data. Close supplies a decorative X and accessible name by default; custom children can supply a text label.
+
+`toast`, `createToaster`, `Toaster`, `ToastData`, `ToastOptions`, `ToastType`, `ToastDismissDetails`, and `ToastActionDetails` are re-exported from this module.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/toast.tsx" />

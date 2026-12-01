@@ -1,0 +1,131 @@
+---
+title: Combobox
+description: Search options and choose one or several values.
+---
+
+<ComponentPreview name="v2-combobox-demo" />
+
+Combobox in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/combobox) for filtering, selection, keyboard navigation, popup behavior, chips, and form integration. CoreUI supplies the input frame, suggestion surface, selected indicators, and chip styles.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `combobox.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/combobox.tsx" title="components/ui/v2/combobox.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as Combobox from '@/components/ui/v2/combobox';
+
+<Combobox.Root name="framework" presentation="popover" modal={false}>
+  <div className="flex flex-col gap-1.5">
+    <Combobox.Label>Framework</Combobox.Label>
+    <Combobox.InputGroup>
+      <Combobox.Input placeholder="Search frameworks" />
+      <Combobox.Clear aria-label="Clear framework" />
+      <Combobox.Trigger aria-label="Show frameworks" />
+    </Combobox.InputGroup>
+  </div>
+  <Combobox.Content>
+    <Combobox.Empty>No frameworks found.</Combobox.Empty>
+    <Combobox.List>
+      <Combobox.Item value="next" label="Next.js">
+        <Combobox.ItemText>Next.js</Combobox.ItemText>
+        <Combobox.ItemIndicator />
+      </Combobox.Item>
+      <Combobox.Item value="astro" label="Astro">
+        <Combobox.ItemText>Astro</Combobox.ItemText>
+        <Combobox.ItemIndicator />
+      </Combobox.Item>
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox.Root>
+```
+
+Root shares state without rendering an element. InputGroup is a styled native div; the other parts use the SDK's behavior. Name the input with Label or a Field label, and give each Item a unique value. Render options using these styled parts for the CoreUI appearance.
+
+## Values and search
+
+The selected option's value is separate from the input's query. Selecting Next.js displays its label and submits `next`. Typing filters options; closing without choosing restores the selected label. Use [Autocomplete](/docs/v2/ui/autocomplete) for free-form text.
+
+Use `defaultValue`, or `value` with `onValueChange(value, details)`. `query` and `onQueryChange` control search text separately; `open` and `onOpenChange` control visibility. Call `details.cancel()` to refuse a change. Supply `itemToLabel` when a default or controlled value needs a label before its item mounts. Generic Root, Item, and Chip also preserve object values with the SDK's `itemToValue` and `isItemEqualToValue` options.
+
+ItemText marks matching text. Use `keywords` on Item for alternative search terms, or Root's `filter` to change filtering. Up and Down move the highlight, Enter selects, and Escape closes and restores the label. The highlighted option has a visible keyboard focus ring while DOM focus stays in the input. Disabled options cannot be chosen.
+
+## Multiple selection
+
+Set `multiple`; values and the change callback then use arrays. Put Value and Input inside Chips, and render each selected value as a Chip with a named ChipRemove:
+
+```tsx
+<Combobox.Chips>
+  <Combobox.Value>
+    {(state) => (state.value as string[]).map((value, index) => (
+      <Combobox.Chip key={value} value={value}>
+        <span className="truncate">{state.labels[index]}</span>
+        <Combobox.ChipRemove aria-label={'Remove ' + state.labels[index]} />
+      </Combobox.Chip>
+    ))}
+  </Combobox.Value>
+  <Combobox.Input className="h-7 min-w-24 flex-1 px-1" placeholder="Add frameworks" />
+</Combobox.Chips>
+```
+
+Choosing an option toggles it and keeps the list open. Backspace in an empty input removes the last chip, and Left and Right move between chips in the page's reading direction. Clear removes all selected values. Set `maxSelected` to limit the count or `keepQuery` to keep search text after selection.
+
+## Forms and customization
+
+Set `name`, `required`, `disabled`, and `readOnly` on Root. Forms submit selected values, with a separate entry for each multiple selection. Reset restores defaults. Disabled fields are omitted; read-only fields remain focusable and submitted. Field.Error displays inline required validation in the demo.
+
+The supplied Content styles target `presentation="popover"`. Content follows the input or chips width, limits its height to available space, and supports positioning, a custom container, and `keepMounted`. If opting into SDK sheet presentation, provide matching sheet styles through Content's state classes.
+
+Styled SDK parts forward refs, `render`, and state-based classes and styles. InputGroup takes native div props and refs. Trigger, Clear, ItemIndicator, Empty, and ChipRemove accept custom children; decorative default icons are hidden from assistive technology. Give ChipRemove a name identifying its value. Value is the SDK's render helper and renders no styled element.
+
+`createComboboxController` is re-exported for selecting, clearing, querying, opening, highlighting, and focusing. Controller and agent actions use the same change callbacks as user input.
+
+## Groups, select all and creating options
+
+<ComponentPreview name="v2-combobox-groups-demo" />
+
+`Group` and `GroupLabel` name a set of options, and `Separator` divides them. Filtering hides groups and separators with no match. In a `multiple` combobox, `SelectAll` selects or clears every matching option, or only its group's options when it sits inside a `Group`. `Create` offers the typed text when nothing matches it exactly. It doesn't select anything by itself: add the new option in `onCreate` and select it, as the demo does. Return a promise to show it as pending. `Status` shows the result count, or pass your own text. `ItemIcon` keeps an icon out of the option's name.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/combobox.tsx" />

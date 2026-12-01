@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "avatar",
+    "carousel",
+    "divider",
+    "meter",
+    "progress-bar",
+    "progress-circle",
+    "rating",
+    "timeline",
+    "tree",
+    "waterfall"
+  ]
+}

@@ -1,0 +1,126 @@
+---
+title: Tree
+description: Browse a hierarchy with expandable branches, selection, and optional checkboxes.
+---
+
+<ComponentPreview name="v2-tree-demo" />
+
+Browse project files and choose a row, then select topics with cascading checkboxes. The examples demonstrate a single selected file and a separate checkable tree with mixed branch states. They only update the demo.
+
+Tree uses [UI SDK](https://ui-sdk.dev/docs/react/components/tree) for hierarchy, keyboard focus, selection, expansion, checking, and actions. CoreUI supplies row styles, indicators, checkbox icons, indentation, and a styled data renderer.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core @remixicon/react
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core @remixicon/react
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core @remixicon/react
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `tree.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/tree.tsx" title="components/ui/v2/tree.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as Tree from '@/components/ui/v2/tree';
+
+const items: Tree.TreeItemData[] = [
+  { value: 'src', label: 'src', children: [
+    { value: 'src/index.ts', label: 'index.ts' },
+  ] },
+  { value: 'README.md', label: 'README.md' },
+];
+
+<Tree.Root aria-label="Project files" items={items} defaultExpanded={['src']} />
+```
+
+Root's default renderer uses the styled Item, ItemLabel, ItemIndicator, Group, and optional ItemCheckbox parts. Each value must be unique across the whole tree. Items with `children`, including an empty array, are branches. Each row is indented by the SDK's `--tree-level`; styling belongs on the label so it does not color descendants.
+
+Pass `paths` instead of `items` to build a hierarchy from file paths. `treeFromPaths` is also exported. Keep full `items` or `paths` on the Root when supplying a custom row layout so navigation and controllers know collapsed descendants too.
+
+## Selection and checking
+
+Single mode is the default and uses a string or `null`. `mode="multiple"` uses a string array; `mode="none"` removes selection. Use `defaultValue`, or `value` with `onValueChange` to control the selection. `activation="manual"` waits for a press, Enter, or Space rather than selecting while focus moves.
+
+```tsx
+<Tree.Root mode="none" aria-label="Topics" items={topics} checkable
+  checked={checked} onCheckedChange={setChecked} />
+```
+
+Checking is independent of selection. Use `mode="none"` for a checkbox-only tree, as in the demo. The SDK warns when selection and checking are both enabled without distinct purposes. Checkboxes are decorative parts; `aria-checked` is on the tree item, including `"mixed"` for partially checked branches.
+
+`checkStrategy="leaf"` reports checked leaves and cascades branches. `"trunk"` reports outermost checked branches, `"branch"` every fully checked item, and `"independent"` keeps each check separate. Use `defaultChecked`, or `checked` with `onCheckedChange`.
+
+## Expansion, current pages, and actions
+
+Use `defaultExpanded`, or `expanded` with `onExpandedChange`. Indicators always toggle branches; `expandOnPress` also toggles when a branch's row is pressed. `details.cancel()` refuses selection, expansion, or checked changes.
+
+`onAction(value, details)` runs when a row is activated, separately from selection. A returned promise marks it pending. `disabled` items remain focusable for discovery but cannot be selected or activated; `focusableWhenDisabled={false}` skips them.
+
+Set `mode="none"` and `current` for a navigation tree. Current items get `aria-current="page"`, take the initial tab stop, and reveal their ancestors. Data items with `href` render their label as a native link; custom router links can be passed to ItemLabel's `render` prop.
+
+## Custom parts and loading
+
+```tsx
+<Tree.Root aria-label="Custom files" defaultExpanded={['src']}>
+  <Tree.Item value="src">
+    <Tree.ItemLabel><Tree.ItemIndicator />src</Tree.ItemLabel>
+    <Tree.Group>
+      <Tree.Item value="src/index.ts"><Tree.ItemLabel>index.ts</Tree.ItemLabel></Tree.Item>
+    </Tree.Group>
+  </Tree.Item>
+</Tree.Root>
+```
+
+Root supports `loadChildren(value, { signal })`. Mark an empty data item with `children: []`, update its children when loading finishes, then resolve. In a custom composition, use Item's `branch` prop when it has no group yet. Loading and failures are exposed as data attributes; repeated expansion can cancel a request, and a failed branch can be retried.
+
+`keepMounted` retains collapsed groups while hidden. `hiddenUntilFound` supports browser find in page. `visibleTreeRows` supplies flat rows for a virtualized layout; the demo uses ordinary nested rows.
+
+## Keyboard and accessibility
+
+The tree has one tab stop and named tree items with levels and expansion state. Up/Down move through visible rows; Right expands or enters a branch, and Left collapses or reaches its parent. Direction reverses in RTL. Home/End reach the visible bounds. Typing finds labels. Enter selects and runs an action; Space checks an item when checkable or selects otherwise.
+
+Multiple mode supports Shift+Up/Down ranges and Control/Command+A for visible items. Alt+Right/Left expands or collapses descendants; `*` expands sibling branches. Focus stays on the item; CoreUI draws its focus ring around the label.
+
+## Controllers and customization
+
+`createTreeController()` exposes selected, checked, and expanded values, plus `expand`, `collapse`, `expandAll`, `collapseAll`, `reveal`, and `focus`. `reveal` opens ancestors and focuses the requested item. All writes run the normal callbacks.
+
+All six SDK parts preserve refs, `render`, state-based class/style callbacks, and custom children. Items is the styled recursive data renderer and takes `items` and `checkable`. `treeFromPaths`, `visibleTreeRows`, `treeCheckedStates`, `toggleTreeChecked`, `TreeItemData`, `TreeMode`, `TreeController`, and `TreeCheckStrategy` are exported.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/tree.tsx" />

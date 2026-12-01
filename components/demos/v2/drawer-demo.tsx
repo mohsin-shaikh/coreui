@@ -19,7 +19,10 @@ export default function DrawerDemo() {
       <Drawer.Backdrop />
       <Drawer.Content>
         <div className="flex items-center gap-3 border-b border-stroke-soft-200 p-5">
-          <Drawer.Title>Drawer Title</Drawer.Title>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <Drawer.Title>Drawer Title</Drawer.Title>
+            <Drawer.Description>Review the details before you continue.</Drawer.Description>
+          </div>
           <Drawer.Close
             aria-label="Close"
             className="size-8 shrink-0 px-0 shadow-none ring-0"
@@ -59,7 +62,10 @@ export function DrawerDemo() {
       <Drawer.Backdrop />
       <Drawer.Content>
         <div className="flex items-center gap-3 border-b border-stroke-soft-200 p-5">
-          <Drawer.Title>Drawer Title</Drawer.Title>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <Drawer.Title>Drawer Title</Drawer.Title>
+            <Drawer.Description>Review the details before you continue.</Drawer.Description>
+          </div>
           <Drawer.Close
             aria-label="Close"
             className="size-8 shrink-0 px-0 shadow-none ring-0"

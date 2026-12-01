@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "accordion",
+    "collapsible",
+    "resizable",
+    "scroll-area",
+    "segmented-control",
+    "tabs"
+  ]
+}

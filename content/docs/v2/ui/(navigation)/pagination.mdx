@@ -1,0 +1,79 @@
+---
+title: Pagination
+description: Move between result pages with numbered links and navigation controls.
+---
+
+<ComponentPreview name="v2-pagination-demo" />
+
+Pagination in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/pagination) for page state, ranges, focus, and navigation. CoreUI supplies the compact buttons, current-page outline, and focus rings.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `pagination.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/pagination.tsx" title="components/ui/v2/pagination.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+Put a `List` inside `Root` and wrap each control in an `Item`. The list's children function receives `items`: page numbers and ellipsis markers. Render a `Link` for each number and `Ellipsis` for each gap, using the item itself as its React key.
+
+Name the root with `aria-label` when your page contains more than one navigation landmark. It defaults to "Pagination". Numbered links announce their page and mark the selected one with `aria-current="page"`. Ellipses are decorative and hidden from screen readers.
+
+Use `pageCount`, or `total` with `pageSize`, to describe the results. `defaultPage` starts an uncontrolled pagination; `page` and `onPageChange` let your application own the selection. `siblings` controls the pages beside the current page, and `boundaries` controls those always shown at each end.
+
+`First`, `Previous`, `Next`, and `Last` have text labels by default. When replacing their text with icons, give each an `aria-label` as in the demo. Tab moves between controls, and Enter or Space activates buttons. Controls at the ends stay focusable and report `aria-disabled`. Set `disabled` on the root while results load. The demo updates its page number without loading results.
+
+## Links and routers
+
+Pass ``getHref={(page) => `/posts?page=${page}`}`` to render page controls as anchors. They then support normal navigation and modifier clicks, and work before JavaScript loads. Endpoint controls lose their `href` when unavailable.
+
+Use a part's `render` prop to supply your router's link component. It receives the generated `href`, event handlers, and ref. For example, with Next.js:
+
+```tsx
+import Link from 'next/link';
+
+<Pagination.Link page={2} render={<Link href="/posts?page=2" />} />
+```
+
+Set `getHref` on the root when using router links, and keep the controlled `page` synchronized with your route. Call `details.cancel()` in `onPageChange` to reject a page change and stop its navigation.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/pagination.tsx" />

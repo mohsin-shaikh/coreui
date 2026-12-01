@@ -1,0 +1,63 @@
+---
+title: Select
+description: Choose one value from a popup list.
+---
+
+<ComponentPreview name="v2-select-demo" className="w-full max-w-none" />
+
+Select in v2 uses [UI SDK](https://ui-sdk.dev) to open the list, move through it, and report the chosen value. CoreUI supplies the styles.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `select.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/select.tsx" title="components/ui/v2/select.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+The trigger opens the list. Arrow keys move through the options, and Enter chooses one. Type the first letters of an option to jump to it. Escape closes the list and returns focus to the trigger.
+
+## Search, groups and clearing
+
+<ComponentPreview name="v2-select-search-demo" className="w-full max-w-none" />
+
+Put `Input` in the content and the items in `List` to search the options. Groups with no match hide, and `Empty` shows when nothing matches. `Group` and `GroupLabel` name a set of options, and `Separator` divides them. `Clear` goes beside the trigger, never inside it; it empties the select and returns focus to the trigger. For a `multiple` select, `SelectAll` checks or clears every option.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/select.tsx" />

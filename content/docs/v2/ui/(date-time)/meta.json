@@ -1,0 +1,8 @@
+{
+  "pages": [
+    "calendar",
+    "date-input",
+    "date-picker",
+    "time-input"
+  ]
+}

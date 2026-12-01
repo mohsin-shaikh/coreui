@@ -6,6 +6,7 @@ import { createAgent } from '@ui-sdk/react/agent';
 import { expect, test, vi } from 'vitest';
 
 import AutocompleteDemo from '@/components/demos/v2/autocomplete-demo';
+import AutocompleteGroupsDemo from '@/components/demos/v2/autocomplete-groups-demo';
 import * as Autocomplete from '@/components/ui/v2/autocomplete';
 
 const agent = createAgent();
@@ -262,4 +263,31 @@ test('agents can discover, edit, save, clear, and reset the demo without changin
   expect(await agent.act({ steps: [{ ref: 'Reset destination', action: 'press' }] })).toMatchObject({ ok: true });
   expect(input().value).toBe('Berlin');
   expect(screen.getByRole('status', { name: 'Destination result' }).textContent).toBe('');
+});
+
+test('suggestions are grouped and a group with no match hides', async () => {
+  const user = userEvent.setup();
+  render(<AutocompleteGroupsDemo />);
+
+  await user.click(screen.getByRole('button', { name: 'Show cities' }));
+  expect(screen.getByRole('group', { name: 'Europe' })).toBeTruthy();
+  expect(screen.getByRole('group', { name: 'Asia' })).toBeTruthy();
+
+  await user.type(screen.getByRole('combobox', { name: 'City' }), 'tok');
+
+  expect(screen.getByRole('option', { name: 'Tokyo' })).toBeTruthy();
+  expect(screen.queryByRole('group', { name: 'Europe' })).toBeNull();
+});
+
+test('the status part reports how many cities match', async () => {
+  const user = userEvent.setup();
+  render(<AutocompleteGroupsDemo />);
+
+  await user.type(screen.getByRole('combobox', { name: 'City' }), 'se');
+
+  await waitFor(() => {
+    const status = document.querySelector('[data-slot="autocomplete-status"]');
+    expect(status?.getAttribute('role')).toBe('status');
+    expect(status?.textContent).toBe("1 result");
+  }, { timeout: 3000 });
 });

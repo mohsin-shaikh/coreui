@@ -78,7 +78,7 @@ function Title({
 }: React.ComponentProps<typeof PopoverTitle>) {
   return (
     <PopoverTitle
-      className={cn('pr-8 text-label-md text-text-strong-950', className)}
+      className={cn('pe-8 text-label-md text-text-strong-950', className)}
       {...props}
     />
   );
@@ -103,7 +103,7 @@ function Close({
   return (
     <PopoverClose
       className={cn(
-        'absolute top-4 right-4 inline-flex size-6 items-center justify-center rounded-md text-text-sub-600 outline-none',
+        'absolute top-4 end-4 inline-flex size-6 items-center justify-center rounded-md text-text-sub-600 outline-none',
         'transition duration-200 ease-out',
         'hover:bg-bg-weak-50 hover:text-text-strong-950',
         'focus-visible:ring-2 focus-visible:ring-primary-base',

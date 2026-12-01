@@ -1,0 +1,104 @@
+---
+title: Hover Card
+description: Preview a link on hover or keyboard focus while preserving navigation.
+---
+
+<ComponentPreview name="v2-hover-card-demo" />
+
+Hover or focus **CoreUI v2** to preview the documentation. Clicking the link opens its destination. The second link demonstrates disabling the preview while keeping navigation available.
+
+Hover Card in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/hover-card) for hover delays, keyboard focus, dismissal, and positioning. CoreUI supplies the link, preview surface, and optional arrow styles.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `hover-card.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/hover-card.tsx" title="components/ui/v2/hover-card.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as HoverCard from '@/components/ui/v2/hover-card';
+
+<HoverCard.Root delay={300} closeDelay={150}>
+  <HoverCard.Trigger href="/docs/v2/introduction">CoreUI v2</HoverCard.Trigger>
+  <HoverCard.Content align="start">
+    <HoverCard.Arrow />
+    <p className="text-label-md">CoreUI v2</p>
+    <p className="mt-1 text-paragraph-sm text-text-sub-600">
+      Components powered by UI SDK, styled with CoreUI.
+    </p>
+  </HoverCard.Content>
+</HoverCard.Root>
+```
+
+Root shares state without adding an element. Trigger is a native link: give it a real `href` and meaningful text. Content is a preview beside the link, and Arrow is optional and explicitly composed.
+
+## Interaction
+
+`delay` is the wait before pointer hover or keyboard focus opens a card; the SDK default is 600 ms. `closeDelay` waits after the pointer leaves the trigger and card; its default is 300 ms. The demo uses 300 ms and 150 ms. Moving from the link into its preview keeps it open without moving focus.
+
+Tab to a link and pause to open its preview. Escape closes it and leaves focus on the link. If the preview contains links, Tab can enter it; moving focus beyond the preview closes it. Enter and pointer presses follow the original link. On touch screens, tapping follows the link without opening a preview.
+
+Set `disabled` on Root to turn off the preview. The link remains focusable and navigable. For content opened by a button press, use [Popover](/docs/v2/ui/popover). For a short hint on a button, use [Tooltip](/docs/v2/ui/tooltip).
+
+## Content and positioning
+
+Keep preview information available on the page the link leads to, because touch and screen reader users may never open the card. Avoid putting essential actions only in a hover preview. Decorative initials or images should be hidden from assistive technology.
+
+Content defaults to the bottom of its trigger, with a 10 px gap and 8 px collision padding in this wrapper. Set `side`, `align`, offsets, `collisionPadding`, or `anchor` to change placement. The SDK flips or shifts the card to fit the available space. Arrow follows the side actually used, including after a flip.
+
+The card has a 20 rem width capped to the viewport, and keeps overflow visible for its arrow. Put long content in a scrollable inner element, with a height appropriate to the page. Content's `--available-height` does not inherit; copy it into a custom property on Content if an inner scroller needs it. Use `container` for a custom mount location and `keepMounted` to preserve hidden content between opens.
+
+## State and shared previews
+
+Use `defaultOpen` for an initial preview, or `open` with `onOpenChange(open, details)` for controlled visibility. Change callbacks expose the reason and source; `details.cancel()` refuses a change. `onOpenChangeComplete` runs after the enter or exit transition finishes.
+
+`createHoverCardController<Payload>()` is re-exported for `setOpen`, `open`, `close`, `toggle`, `isOpen`, `getPayload`, and `focus`. Keep a controller stable with `useState(() => createHoverCardController())`.
+
+For one card shared by several links, pass the controller and a `payload` to each Trigger, and the controller to Root. Use `<HoverCard.Content<YourPayload>>` with a children function to read `state.payload`. `onPayloadChange` reports a new payload even when the card stays open as another link takes it over. The SDK marks only the active link with `data-open`.
+
+## Customization
+
+Trigger, Content, and Arrow forward refs, `render`, and state-based classes and styles. They expose `data-open` and `data-closed`; Content and Arrow also expose placement attributes. Content uses the SDK's transform origin and enter/exit states, with reduced-motion support. The named trigger link identifies its preview to agents, which can open or close it through the SDK's actions.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/hover-card.tsx" />

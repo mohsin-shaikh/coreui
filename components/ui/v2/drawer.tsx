@@ -5,6 +5,7 @@ import {
   DrawerBackdrop,
   DrawerClose,
   DrawerContent,
+  DrawerDescription,
   DrawerTitle,
   DrawerTrigger,
 } from '@ui-sdk/react/drawer';
@@ -83,6 +84,21 @@ function Title({
   );
 }
 
+function Description({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerDescription>) {
+  return (
+    <DrawerDescription
+      className={(state) => cn(
+        'text-paragraph-sm text-text-sub-600',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    />
+  );
+}
+
 function Close({
   className,
   ...props
@@ -102,4 +118,5 @@ function Close({
   );
 }
 
-export { Root, Trigger, Backdrop, Content, Title, Close };
+export { Root, Trigger, Backdrop, Content, Title, Description, Close };
+export { createDrawerController } from '@ui-sdk/react/drawer';
