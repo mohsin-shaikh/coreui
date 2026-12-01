@@ -1,0 +1,97 @@
+---
+title: Toolbar
+description: Group actions, toggles, links, and fields in one keyboard focus order.
+---
+
+<ComponentPreview name="v2-toolbar-demo" />
+
+Toolbar in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/toolbar) for one Tab stop, arrow-key navigation, disabled state, and composition with other controls. CoreUI supplies the container, controls, groups, focus rings, and separators.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `toolbar.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/toolbar.tsx" title="components/ui/v2/toolbar.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as Toolbar from '@/components/ui/v2/toolbar';
+
+<Toolbar.Root aria-label="Document tools">
+  <Toolbar.Button>Undo</Toolbar.Button>
+  <Toolbar.Button>Redo</Toolbar.Button>
+  <Toolbar.Separator />
+  <Toolbar.Link href="#preview">Preview</Toolbar.Link>
+</Toolbar.Root>
+```
+
+Name each toolbar, and give icon-only controls an accessible name. `Button`, `Link`, and `Input` join its focus order. `Group` names related controls; `Separator` draws a line perpendicular to the toolbar's orientation. Toolbar buttons use `type="button"` and do not submit forms unless explicitly configured otherwise.
+
+## Keyboard and orientation
+
+Tab enters the toolbar once, starting on its first enabled item. Left and Right move between horizontal items, and `orientation="vertical"` uses Up and Down. Home and End move to the first and last item. Enter or Space activates a button or toggle. Tab leaves the toolbar; returning restores the last focused item.
+
+Horizontal arrow keys follow the surrounding text direction. `loop={false}` stops at the ends. In fields, arrow keys and Home/End keep their text-editing behavior; an arrow leaves the field only at its matching caret edge, with no text selected.
+
+## Toggles and fields
+
+V2 Toggles and Toggle Groups join the toolbar automatically. Arrow navigation moves focus without changing their pressed state. Keep app state in their change callbacks, as the demo does for Bold and Italic.
+
+Render an existing V2 input through `Toolbar.Input` to give it toolbar navigation and keep it available to UI SDK agents:
+
+```tsx
+import * as Input from '@/components/ui/v2/input';
+
+<Toolbar.Input
+  aria-label="Document title"
+  render={<Input.Control value={title} onValueChange={setTitle} />}
+/>
+```
+
+Use `Toolbar.Button` with `render` for menu and select triggers, following UI SDK's composition examples. Render functions must spread the toolbar's props onto the inner control.
+
+## Disabled controls
+
+Disabled items stay reachable with `aria-disabled` and ignore presses. On Button or Input, `focusableWhenDisabled={false}` skips an unavailable item instead. Disabling a Group disables its descendants, and disabling Root disables the whole toolbar while keeping it discoverable.
+
+## Custom rendering and controllers
+
+All six parts accept refs, `render`, and state-based classes and styles. Use `data-disabled` for unavailable controls and `data-orientation` for layout.
+
+Create one controller with `useState(Toolbar.createToolbarController)` and pass it to Root. Calling `focus()` returns to the item focused last, or the first item initially. The demo's Focus toolbar button uses it.

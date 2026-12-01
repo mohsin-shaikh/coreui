@@ -1,0 +1,80 @@
+---
+title: Avatar
+description: Display a person or team image with initials or an icon as a fallback.
+---
+
+<ComponentPreview name="v2-avatar-demo" />
+
+Avatar in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/avatar) for image loading and fallback visibility. CoreUI supplies the circular crop, sizes, colors, and initials styling.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create an `avatar.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/avatar.tsx" title="components/ui/v2/avatar.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as Avatar from '@/components/ui/v2/avatar';
+
+<Avatar.Root role="img" aria-label="Sophia Chen">
+  <Avatar.Image src="/images/avatar/photo/sophia.jpg" alt="" />
+  <Avatar.Fallback aria-hidden="true">SC</Avatar.Fallback>
+</Avatar.Root>
+```
+
+Put `Image` and `Fallback` inside `Root`. The fallback appears while the image loads and remains if loading fails. Leave out `Image` for initials or an icon without a photo. Add `delay={300}` to `Fallback` to avoid a brief flash during fast loads; the default shows it immediately.
+
+Use `role="img"` and an accessible name on the root to identify the person in every loading state. With that name in place, use an empty image `alt` and hide decorative fallback content as in the example. When an adjacent visible name already identifies the person, the whole avatar can use `aria-hidden="true"` instead.
+
+If you use the image and fallback to provide the accessible name themselves, give `Image` meaningful `alt` text and include the full name in `Fallback`, using visually hidden text alongside the initials. Leave `role="img"` off the root in that composition.
+
+## Size and color
+
+Set `size` to `"80"` (default), `"72"`, `"64"`, `"56"`, `"48"`, `"40"`, `"32"`, `"24"`, or `"20"`. The image and fallback fill the root, and the initials' typography follows its size.
+
+Set `color` to `gray` (default), `yellow`, `blue`, `sky`, `purple`, or `red`. The background remains behind a loaded image and is visible for initials or icon fallbacks.
+
+## Loading and custom rendering
+
+`onLoadingStatusChange` receives `idle`, `loading`, `loaded`, or `error`, plus change details. Parts expose the same status through `data-loading-status`, children functions, and state-based class names. A replacement keeps the previous photo visible while it loads, and a failed replacement shows the fallback.
+
+Image props such as `srcSet`, `sizes`, `loading`, `crossOrigin`, and `referrerPolicy` reach the real `img`. It is present in server markup so fetching can begin before hydration. Preserve the part's hidden styles when using `render` to customize it.
+
+All parts support `render` and refs. For a clickable avatar, render a named native button or link with normal button or link semantics, rather than adding a click handler to a span. The `Root` does not add an image role automatically, so it also supports these interactive compositions.

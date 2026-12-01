@@ -524,6 +524,53 @@ import SegmentedControlRounded, {
 import TabMenuHorizontalDemo, {
   code as tabMenuHorizontalDemoCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-demo';
+import TabsDemo, { code as tabsDemoCode } from './v2/tabs-demo';
+import V2SelectDemo, { code as v2SelectDemoCode } from './v2/select-demo';
+import V2SwitchDemo, { code as v2SwitchDemoCode } from './v2/switch-demo';
+import V2CheckboxDemo, { code as v2CheckboxDemoCode } from './v2/checkbox-demo';
+import V2RadioDemo, { code as v2RadioDemoCode } from './v2/radio-demo';
+import V2SliderDemo, { code as v2SliderDemoCode } from './v2/slider-demo';
+import V2InputDemo, { code as v2InputDemoCode } from './v2/input-demo';
+import V2TextareaDemo, { code as v2TextareaDemoCode } from './v2/textarea-demo';
+import V2TooltipDemo, { code as v2TooltipDemoCode } from './v2/tooltip-demo';
+import V2PopoverDemo, { code as v2PopoverDemoCode } from './v2/popover-demo';
+import V2DialogDemo, { code as v2DialogDemoCode } from './v2/dialog-demo';
+import V2DropdownDemo, { code as v2DropdownDemoCode } from './v2/dropdown-demo';
+import V2DrawerDemo, { code as v2DrawerDemoCode } from './v2/drawer-demo';
+import V2AccordionDemo, { code as v2AccordionDemoCode } from './v2/accordion-demo';
+import V2ButtonDemo, { code as v2ButtonDemoCode } from './v2/button-demo';
+import V2ButtonGroupDemo, { code as v2ButtonGroupDemoCode } from './v2/button-group-demo';
+import V2SegmentedControlDemo, { code as v2SegmentedControlDemoCode } from './v2/segmented-control-demo';
+import V2DigitInputDemo, { code as v2DigitInputDemoCode } from './v2/digit-input-demo';
+import V2ProgressBarDemo, { code as v2ProgressBarDemoCode } from './v2/progress-bar-demo';
+import V2PaginationDemo, { code as v2PaginationDemoCode } from './v2/pagination-demo';
+import V2ProgressCircleDemo, { code as v2ProgressCircleDemoCode } from './v2/progress-circle-demo';
+import V2AvatarDemo, { code as v2AvatarDemoCode } from './v2/avatar-demo';
+import V2RatingDemo, { code as v2RatingDemoCode } from './v2/rating-demo';
+import V2DividerDemo, { code as v2DividerDemoCode } from './v2/divider-demo';
+import V2CollapsibleDemo, { code as v2CollapsibleDemoCode } from './v2/collapsible-demo';
+import V2LabelDemo, { code as v2LabelDemoCode } from './v2/label-demo';
+import V2FieldDemo, { code as v2FieldDemoCode } from './v2/field-demo';
+import V2NumberInputDemo, { code as v2NumberInputDemoCode } from './v2/number-input-demo';
+import V2PasswordInputDemo, { code as v2PasswordInputDemoCode } from './v2/password-input-demo';
+import V2ToggleDemo, { code as v2ToggleDemoCode } from './v2/toggle-demo';
+import V2ScrollAreaDemo, { code as v2ScrollAreaDemoCode } from './v2/scroll-area-demo';
+import V2ToolbarDemo, { code as v2ToolbarDemoCode } from './v2/toolbar-demo';
+import V2AlertDialogDemo, { code as v2AlertDialogDemoCode } from './v2/alert-dialog-demo';
+import V2ListboxDemo, { code as v2ListboxDemoCode } from './v2/listbox-demo';
+import V2AutocompleteDemo, { code as v2AutocompleteDemoCode } from './v2/autocomplete-demo';
+import V2ComboboxDemo, { code as v2ComboboxDemoCode } from './v2/combobox-demo';
+import V2CommandDemo, { code as v2CommandDemoCode } from './v2/command-demo';
+import V2HoverCardDemo, { code as v2HoverCardDemoCode } from './v2/hover-card-demo';
+import V2MenubarDemo, { code as v2MenubarDemoCode } from './v2/menubar-demo';
+import V2MeterDemo, { code as v2MeterDemoCode } from './v2/meter-demo';
+import V2TimelineDemo, { code as v2TimelineDemoCode } from './v2/timeline-demo';
+import V2ResizableDemo, { code as v2ResizableDemoCode } from './v2/resizable-demo';
+import V2FileInputDemo, { code as v2FileInputDemoCode } from './v2/file-input-demo';
+import V2ToastDemo, { code as v2ToastDemoCode } from './v2/toast-demo';
+import V2CalendarDemo, { code as v2CalendarDemoCode } from './v2/calendar-demo';
+import V2DateInputDemo, { code as v2DateInputDemoCode } from './v2/date-input-demo';
+import V2TimeInputDemo, { code as v2TimeInputDemoCode } from './v2/time-input-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1467,6 +1514,194 @@ export const Index: Record<
   'tab-menu-horizontal-demo': {
     component: TabMenuHorizontalDemo,
     code: tabMenuHorizontalDemoCode,
+  },
+  'tabs-demo': {
+    component: TabsDemo,
+    code: tabsDemoCode,
+  },
+  'v2-select-demo': {
+    component: V2SelectDemo,
+    code: v2SelectDemoCode,
+  },
+  'v2-switch-demo': {
+    component: V2SwitchDemo,
+    code: v2SwitchDemoCode,
+  },
+  'v2-checkbox-demo': {
+    component: V2CheckboxDemo,
+    code: v2CheckboxDemoCode,
+  },
+  'v2-radio-demo': {
+    component: V2RadioDemo,
+    code: v2RadioDemoCode,
+  },
+  'v2-slider-demo': {
+    component: V2SliderDemo,
+    code: v2SliderDemoCode,
+  },
+  'v2-input-demo': {
+    component: V2InputDemo,
+    code: v2InputDemoCode,
+  },
+  'v2-textarea-demo': {
+    component: V2TextareaDemo,
+    code: v2TextareaDemoCode,
+  },
+  'v2-tooltip-demo': {
+    component: V2TooltipDemo,
+    code: v2TooltipDemoCode,
+  },
+  'v2-popover-demo': {
+    component: V2PopoverDemo,
+    code: v2PopoverDemoCode,
+  },
+  'v2-dialog-demo': {
+    component: V2DialogDemo,
+    code: v2DialogDemoCode,
+  },
+  'v2-dropdown-demo': {
+    component: V2DropdownDemo,
+    code: v2DropdownDemoCode,
+  },
+  'v2-drawer-demo': {
+    component: V2DrawerDemo,
+    code: v2DrawerDemoCode,
+  },
+  'v2-accordion-demo': {
+    component: V2AccordionDemo,
+    code: v2AccordionDemoCode,
+  },
+  'v2-button-demo': {
+    component: V2ButtonDemo,
+    code: v2ButtonDemoCode,
+  },
+  'v2-button-group-demo': {
+    component: V2ButtonGroupDemo,
+    code: v2ButtonGroupDemoCode,
+  },
+  'v2-segmented-control-demo': {
+    component: V2SegmentedControlDemo,
+    code: v2SegmentedControlDemoCode,
+  },
+  'v2-digit-input-demo': {
+    component: V2DigitInputDemo,
+    code: v2DigitInputDemoCode,
+  },
+  'v2-progress-bar-demo': {
+    component: V2ProgressBarDemo,
+    code: v2ProgressBarDemoCode,
+  },
+  'v2-pagination-demo': {
+    component: V2PaginationDemo,
+    code: v2PaginationDemoCode,
+  },
+  'v2-progress-circle-demo': {
+    component: V2ProgressCircleDemo,
+    code: v2ProgressCircleDemoCode,
+  },
+  'v2-avatar-demo': {
+    component: V2AvatarDemo,
+    code: v2AvatarDemoCode,
+  },
+  'v2-rating-demo': {
+    component: V2RatingDemo,
+    code: v2RatingDemoCode,
+  },
+  'v2-divider-demo': {
+    component: V2DividerDemo,
+    code: v2DividerDemoCode,
+  },
+  'v2-collapsible-demo': {
+    component: V2CollapsibleDemo,
+    code: v2CollapsibleDemoCode,
+  },
+  'v2-time-input-demo': {
+    component: V2TimeInputDemo,
+    code: v2TimeInputDemoCode,
+  },
+  'v2-date-input-demo': {
+    component: V2DateInputDemo,
+    code: v2DateInputDemoCode,
+  },
+  'v2-calendar-demo': {
+    component: V2CalendarDemo,
+    code: v2CalendarDemoCode,
+  },
+  'v2-toast-demo': {
+    component: V2ToastDemo,
+    code: v2ToastDemoCode,
+  },
+  'v2-file-input-demo': {
+    component: V2FileInputDemo,
+    code: v2FileInputDemoCode,
+  },
+  'v2-resizable-demo': {
+    component: V2ResizableDemo,
+    code: v2ResizableDemoCode,
+  },
+  'v2-timeline-demo': {
+    component: V2TimelineDemo,
+    code: v2TimelineDemoCode,
+  },
+  'v2-meter-demo': {
+    component: V2MeterDemo,
+    code: v2MeterDemoCode,
+  },
+  'v2-menubar-demo': {
+    component: V2MenubarDemo,
+    code: v2MenubarDemoCode,
+  },
+  'v2-hover-card-demo': {
+    component: V2HoverCardDemo,
+    code: v2HoverCardDemoCode,
+  },
+  'v2-command-demo': {
+    component: V2CommandDemo,
+    code: v2CommandDemoCode,
+  },
+  'v2-combobox-demo': {
+    component: V2ComboboxDemo,
+    code: v2ComboboxDemoCode,
+  },
+  'v2-autocomplete-demo': {
+    component: V2AutocompleteDemo,
+    code: v2AutocompleteDemoCode,
+  },
+  'v2-listbox-demo': {
+    component: V2ListboxDemo,
+    code: v2ListboxDemoCode,
+  },
+  'v2-alert-dialog-demo': {
+    component: V2AlertDialogDemo,
+    code: v2AlertDialogDemoCode,
+  },
+  'v2-toolbar-demo': {
+    component: V2ToolbarDemo,
+    code: v2ToolbarDemoCode,
+  },
+  'v2-scroll-area-demo': {
+    component: V2ScrollAreaDemo,
+    code: v2ScrollAreaDemoCode,
+  },
+  'v2-toggle-demo': {
+    component: V2ToggleDemo,
+    code: v2ToggleDemoCode,
+  },
+  'v2-password-input-demo': {
+    component: V2PasswordInputDemo,
+    code: v2PasswordInputDemoCode,
+  },
+  'v2-number-input-demo': {
+    component: V2NumberInputDemo,
+    code: v2NumberInputDemoCode,
+  },
+  'v2-field-demo': {
+    component: V2FieldDemo,
+    code: v2FieldDemoCode,
+  },
+  'v2-label-demo': {
+    component: V2LabelDemo,
+    code: v2LabelDemoCode,
   },
   'tab-menu-horizontal-overflowing': {
     component: TabMenuHorizontalOverflowing,

@@ -1,0 +1,105 @@
+'use client';
+
+import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@ui-sdk/react/drawer';
+
+import { cn } from '@/utils/cn';
+
+function Root(props: React.ComponentProps<typeof Drawer>) {
+  return <Drawer {...props} />;
+}
+
+function Trigger({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerTrigger>) {
+  return (
+    <DrawerTrigger
+      className={cn(
+        'inline-flex h-10 items-center justify-center rounded-10 bg-bg-white-0 px-3.5 text-label-sm text-text-strong-950 shadow-regular-xs outline-none',
+        'ring-1 ring-inset ring-stroke-soft-200',
+        'transition duration-200 ease-out',
+        'hover:bg-bg-weak-50 hover:shadow-none',
+        'focus-visible:ring-2 focus-visible:ring-primary-base focus-visible:ring-offset-2 focus-visible:ring-offset-bg-white-0',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function Backdrop({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerBackdrop>) {
+  return (
+    <DrawerBackdrop
+      className={cn(
+        'fixed inset-0 z-50 bg-overlay backdrop-blur-[10px]',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function Content({
+  className,
+  children,
+  ...props
+}: Omit<React.ComponentProps<typeof DrawerContent>, 'children'> & {
+  children?: React.ReactNode;
+}) {
+  return (
+    <DrawerContent
+      className={cn(
+        'flex h-full w-full max-w-100 flex-col bg-bg-white-0 outline-none',
+        'border-stroke-soft-200',
+        'data-[side=left]:border-r data-[side=right]:border-l',
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </DrawerContent>
+  );
+}
+
+function Title({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerTitle>) {
+  return (
+    <DrawerTitle
+      className={cn('flex-1 text-label-lg text-text-strong-950', className)}
+      {...props}
+    />
+  );
+}
+
+function Close({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerClose>) {
+  return (
+    <DrawerClose
+      className={cn(
+        'inline-flex h-10 items-center justify-center rounded-10 bg-bg-white-0 px-3.5 text-label-sm text-text-strong-950 shadow-regular-xs outline-none',
+        'ring-1 ring-inset ring-stroke-soft-200',
+        'transition duration-200 ease-out',
+        'hover:bg-bg-weak-50 hover:shadow-none',
+        'focus-visible:ring-2 focus-visible:ring-primary-base',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export { Root, Trigger, Backdrop, Content, Title, Close };

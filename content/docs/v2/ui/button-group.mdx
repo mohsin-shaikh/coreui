@@ -1,0 +1,51 @@
+---
+title: Button Group
+description: Choose one view from a joined row of buttons.
+---
+
+<ComponentPreview name="v2-button-group-demo" />
+
+Button Group in v2 uses [UI SDK](https://ui-sdk.dev) so one item stays pressed and the arrow keys move between them. CoreUI supplies the joined row, the icons, and the pressed fill.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `button-group.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/button-group.tsx" title="components/ui/v2/button-group.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+Give the group a name and every item a `value`. The pressed item is the current view. Left and Right move between the items.

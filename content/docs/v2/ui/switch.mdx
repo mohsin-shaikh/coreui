@@ -1,0 +1,51 @@
+---
+title: Switch
+description: Turn a setting on or off.
+---
+
+<ComponentPreview name="v2-switch-demo" />
+
+Switch in v2 uses [UI SDK](https://ui-sdk.dev) for the pressed state, keyboard, and form value. CoreUI supplies the track and thumb.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `switch.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/switch.tsx" title="components/ui/v2/switch.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+Wrap the switch and its text in a label. The label names the setting and stays the same in both states. Space turns it on or off. Enter does not.

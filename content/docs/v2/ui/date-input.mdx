@@ -1,0 +1,118 @@
+---
+title: Date Input
+description: Enter dates in locale-ordered segments, with keyboard stepping and native forms.
+---
+
+<ComponentPreview name="v2-date-input-demo" />
+
+Edit the appointment date, then save or reset the form. It accepts weekdays from December 2026 through February 2027. The second example adds a 24-hour local time and uses British date order. Saving only updates this demo.
+
+Date Input in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/date-input) for segmented editing, locale ordering, keyboard navigation, validation, and form integration. CoreUI supplies the field box and segment styles.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `date-input.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/date-input.tsx" title="components/ui/v2/date-input.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as DateInput from '@/components/ui/v2/date-input';
+import * as Field from '@/components/ui/v2/field';
+
+<Field.Root>
+  <Field.Label>Appointment date</Field.Label>
+  <DateInput.Root name="appointment" locale="en-US" defaultValue="2026-12-16" required />
+  <Field.Description>Enter the month, day, and year.</Field.Description>
+  <Field.Error />
+</Field.Root>
+```
+
+Root supplies its styled segments automatically. Each editable segment is an input, while separators are text spans. Field labels the group, associates the description, and focuses the first segment when its label is pressed.
+
+## Values and locale
+
+Use ISO strings such as `"2026-12-16"`. A partial or empty date has value `null`; application callbacks receive a complete date once all segments are filled. Use `defaultValue` for an uncontrolled input, or `value` with `onValueChange(value, details)` to control it. `details.cancel()` refuses a change.
+
+`locale` sets segment order, separators, and clock format. Set it explicitly for predictable server markup. The calendar is Gregorian and typed digits are 0–9. A date has no time zone attached.
+
+## Date and time
+
+```tsx
+<DateInput.Root aria-label="Departure" locale="en-GB"
+  granularity="minute" hourCycle={24} defaultValue="2026-12-18T14:30" />
+```
+
+`granularity="day"` is the default; `"hour"`, `"minute"`, and `"second"` add time segments. Values then become local date/time strings. `hourCycle={12}` adds a day-period segment; `hourCycle={24}` omits it. Convert local values to a time zone in your application when that distinction matters.
+
+## Restrictions and forms
+
+`min` and `max` accept ISO dates or local date/time strings. A date-only maximum accepts any time that day. `unavailable` accepts the same date matchers as Calendar, including individual dates, ranges, weekdays, and predicates. An out-of-bounds or unavailable value is invalid and prevents form submission.
+
+Set `name` to submit the ISO value. Empty or partial input submits an empty string; partial dates and `required` empty inputs block submission. Enter in a segment submits its form. Reset restores `defaultValue` and reports the `reset` reason. Use `form` to associate an external form.
+
+`disabled` prevents interaction and submission, including through a disabled fieldset. `readOnly` keeps the value available without allowing edits. Field.Error displays validation messages, and invalid, disabled, read-only, and empty states are exposed through SDK data attributes.
+
+## Keyboard and paste
+
+- Digits fill a segment, then advance when complete; typing a separator advances too.
+- Arrow Left and Arrow Right move between segments; Tab moves through them and out.
+- Arrow Up and Arrow Down step the focused segment. Home and End choose its bounds.
+- Backspace or Delete empties a segment; Backspace on an empty one moves back.
+- A or P changes the day period in a 12-hour clock.
+
+Days stay within their month, including leap years. Paste an ISO date or a date written in the input's locale into any segment to fill the whole value. Each segment has its own accessible name and numeric range information.
+
+## Controllers and customization
+
+`createDateInputController()` exposes `getValue`, `setValue`, `clear`, and `focus(segment?)`. Pass it to Root as `controller`. Controller and agent changes run `onValueChange`, so keep application state there.
+
+```tsx
+<DateInput.Root aria-label="Start date" locale="en-US">
+  {({ segments }) => segments.map((segment) => (
+    <DateInput.Segment key={segment.key} segment={segment}>
+      {segment.editable ? undefined : '–'}
+    </DateInput.Segment>
+  ))}
+</DateInput.Root>
+```
+
+Root and Segment preserve refs, `render`, and state-based class and style callbacks. Give an editable Segment an input when customizing its rendered element. Literal segments render spans and accept replacement separator text. Use `segment.key` for stable keys.
+
+`DateInputController`, `DateInputGranularity`, `DateInputSegmentData`, `DateInputSegmentType`, `DateMatchers`, and `HourCycle` are re-exported.

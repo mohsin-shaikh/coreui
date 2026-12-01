@@ -1,0 +1,82 @@
+---
+title: Progress Circle
+description: Display task progress as a circular ring with a centered value.
+---
+
+<ComponentPreview name="v2-progress-circle-demo" />
+
+Progress Circle in v2 uses [UI SDK's Progress](https://ui-sdk.dev/docs/react/components/progress) for the range, percentage, formatting, and accessible value. CoreUI draws the SVG ring from that percentage and supplies the sizes and colors.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `progress-circle.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/progress-circle.tsx" title="components/ui/v2/progress-circle.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+```tsx
+import * as ProgressCircle from '@/components/ui/v2/progress-circle';
+
+<ProgressCircle.Root value={50} aria-label="Uploading files" />
+```
+
+The root includes its decorative ring and centered `Value`. Name it with `aria-label`, or supply a `Label` inside it. The SVG and visible value are hidden from screen readers because the root already announces the progress.
+
+Pass the latest `value` as the task advances. The range defaults to 0–100; `min` and `max` support other ranges. The arc, percentage, and accessible numeric value use the same clamped progress. For example, `value={3} min={1} max={5}` fills half the ring.
+
+Omit `value` or set it to `null` when progress is unknown. A quarter-ring spins without displaying or announcing a percentage. Reduced motion leaves the arc still and disables progress transitions.
+
+## Size and color
+
+Use `size="80"` (default), `"72"`, `"64"`, `"56"`, `"48"`, or `"44"`. Each size keeps its stroke inside the SVG bounds and adjusts the centered text. Use `children={null}` for a ring without a visible value.
+
+Set `color` to `primary` (default), `blue`, `red`, `orange`, or `green`. Pair status colors with a meaningful accessible name or visible explanation.
+
+## Custom values
+
+Use `format` and `locale` to format both the default center text and accessible reading. `getValueLabel` adds screen reader context when a number alone is insufficient. Custom children can include `Value` and `Label` parts:
+
+```tsx
+<ProgressCircle.Root value={3} max={12} getValueLabel={(value) => `${value} of 12 files copied`}>
+  <ProgressCircle.Label className="sr-only">Copying files</ProgressCircle.Label>
+  <ProgressCircle.Value>3 / 12</ProgressCircle.Value>
+</ProgressCircle.Root>
+```
+
+The root also accepts a children function with UI SDK's `value`, `percent`, and `status`. Progress Circle displays application state and has no change callback. The demo buttons simulate progress without uploading files.
