@@ -86,3 +86,9 @@ Use `Set` to group related fields, with `Legend` as its first child and an optio
 Prefer the V2 controls, which remain visible to UI SDK agents. `Control` is a styled native input for controls the SDK does not provide; use `render={<select />}` for a native select, for example. An agent cannot fill `Control`.
 
 All parts accept refs, `render`, and state-based `className` and `style` callbacks. Field labels also accept state-based children. Existing V2 Input groups and Textareas receive an error ring inside an invalid field.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/field.tsx" />

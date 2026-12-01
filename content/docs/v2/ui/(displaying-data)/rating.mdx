@@ -77,3 +77,9 @@ Set `disabled` to prevent selection and focus. Disabled ratings submit nothing. 
 Add `name` to submit the selected score as a single form value. `required` blocks submission until a score is chosen, and a form reset restores `defaultValue`. Use `form` to associate a rating with a form elsewhere on the page.
 
 `getValueLabel` also names the individual scores, and `max` changes the number of stars. Both parts support `render`, refs, and state-based classes. An item's children function receives its `fill`, `checked`, and `highlighted` state for custom content. Call `details.cancel()` inside `onValueChange` to reject a change.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/rating.tsx" />

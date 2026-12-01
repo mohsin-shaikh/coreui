@@ -133,3 +133,9 @@ Loading sets `aria-busy` and hides the crop until it is ready. `disabled` stops 
 Create a stable `createImageCropperController()` and pass it to Root. It exposes `getCrop`, `setCrop`, `rotate`, `flip`, `getZoom`, `setZoom`, and `focus`. Writes use the same change callbacks and cancellation as user interaction.
 
 Root, Viewport, Image, Selection, Grid, Handle, Zoom, Rotate, and Flip preserve refs, SDK `render`, functional `className`/`style`, native attributes, and supported children. Grid draws thirds with decorative spans by default. The public API is experimental. Native image decoding, canvas output, dragging, touch gestures, viewport fit, and focus appearance still require a browser check.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/image-cropper.tsx" />

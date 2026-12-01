@@ -100,3 +100,9 @@ Set `feed` on Root for a feed of articles. The SDK supplies each article's posit
 `createTimelineController()` is re-exported. Keep it stable with `useState(() => createTimelineController())`, pass it to Root, and use `controller.focus(value)` to focus a specific event. Calling `focus()` with no value focuses the event holding the tab stop. Timeline displays application status; it does not change an event's status when focus moves.
 
 All seven parts forward refs, `render`, and state-based classes and styles. Root state includes orientation, feed, and busy. Item and its parts expose orientation and status. The SDK provides `--timeline-count` on Root and `--timeline-index` on each item when mounted, together with first and last attributes for dynamic collections.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/timeline.tsx" />

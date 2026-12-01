@@ -101,3 +101,9 @@ Panels render their own `defaultSize` on the server. Prefer those defaults for i
 All three parts forward refs, `render`, and state-based classes and styles. Root exposes layout, orientation, disabled, and dragging state. Panel adds size and collapsed state; Handle exposes hovering and dragging. Reading layout or size in a render callback subscribes to each drag frame, so prefer the SDK's `--resizable-panel-size` for sizing styles.
 
 Handle includes a decorative grip that rotates with the layout. Custom children or a render function replace it; `children={false}` hides it. The SDK expands the hit area around thin handles and manages resizing cursors. The wrapper styles hover, dragging, disabled, and visible keyboard focus without animating live panel sizes.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/resizable.tsx" />

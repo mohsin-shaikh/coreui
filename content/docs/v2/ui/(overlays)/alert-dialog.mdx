@@ -100,3 +100,9 @@ Use `defaultOpen`, or `open` with `onOpenChange` for controlled state. Call `det
 Close defaults to `variant="neutral"`; use `variant="danger"` for a destructive choice. Both variants share disabled and pending styling, and accept custom children.
 
 `createAlertDialogController` is re-exported for opening, closing, payloads, and focus. `createConfirm` supplies a confirmation function with its own controller for questions started elsewhere in the app. These helpers use UI SDK's lifecycle and return-value rules.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/alert-dialog.tsx" />

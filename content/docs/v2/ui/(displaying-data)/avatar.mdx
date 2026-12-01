@@ -78,3 +78,9 @@ Set `color` to `gray` (default), `yellow`, `blue`, `sky`, `purple`, or `red`. Th
 Image props such as `srcSet`, `sizes`, `loading`, `crossOrigin`, and `referrerPolicy` reach the real `img`. It is present in server markup so fetching can begin before hydration. Preserve the part's hidden styles when using `render` to customize it.
 
 All parts support `render` and refs. For a clickable avatar, render a named native button or link with normal button or link semantics, rather than adding a click handler to a span. The `Root` does not add an image role automatically, so it also supports these interactive compositions.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/avatar.tsx" />

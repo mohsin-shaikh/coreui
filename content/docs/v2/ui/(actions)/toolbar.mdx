@@ -95,3 +95,9 @@ Disabled items stay reachable with `aria-disabled` and ignore presses. On Button
 All six parts accept refs, `render`, and state-based classes and styles. Use `data-disabled` for unavailable controls and `data-orientation` for layout.
 
 Create one controller with `useState(Toolbar.createToolbarController)` and pass it to Root. Calling `focus()` returns to the item focused last, or the first item initially. The demo's Focus toolbar button uses it.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/toolbar.tsx" />

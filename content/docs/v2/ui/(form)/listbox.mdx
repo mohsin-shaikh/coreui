@@ -88,3 +88,9 @@ Disabled options cannot be selected and are skipped by navigation and ranges. Di
 All seven parts accept refs, `render`, and state-based classes and styles. Root and Item preserve generic value types. For object values, supply `itemToValue` and, when needed, `isItemEqualToValue`.
 
 `createListboxController` is re-exported for `setValue`, `clear`, `selectAll`, `highlight`, and `focus`. Changes use the same callbacks and cancellation rules as user selection. `Indicator` accepts custom children and `keepMounted` when you want to style its unselected state.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/listbox.tsx" />

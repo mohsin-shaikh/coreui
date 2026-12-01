@@ -130,3 +130,9 @@ The default codec preserves tokens in text. Use `toText`, `fromText`, `defaultCo
 Create a stable `createTokenInputController()` and pass it to Root. It exposes `getValue`, `getText`, `getLabel`, `setValue`, `insert`, `updateToken`, `removeToken`, `clear`, `undo`, `redo`, and `focus`. `editor` is an adapter for an external Trigger Menu. Writes still pass through change callbacks and cancellation.
 
 Editor, Token, and TokenRemove forward refs, SDK `render`, functional `className`/`style`, and native attributes. Token supports functional children with its token and selection state. Root forwards SDK options, children, and `renderToken`. State styles include empty, disabled, read-only, selected, pending, and unresolved tokens; pending animation respects reduced motion. Native caret movement, clipboard behavior, IME input, and popup placement should also be tested in your browser.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/token-input.tsx" />

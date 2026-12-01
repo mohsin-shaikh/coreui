@@ -85,3 +85,9 @@ Use `hiddenUntilFound` on a panel to keep closed text available to browser Find 
 Create a `createCollapsibleController()` once and pass it to the root's `controller`. Its `open`, `close`, `toggle`, and `setOpen` methods use the same change callbacks as the trigger. Closing while focus is inside the panel returns focus to the trigger.
 
 `Root`, `Trigger`, and `Panel` support `render`, refs, and state-based classes. Their state includes `open` and `disabled`. Use [Accordion](/docs/v2/ui/accordion) when several related panels should share navigation or selection behavior.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/collapsible.tsx" />

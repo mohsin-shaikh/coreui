@@ -118,3 +118,9 @@ Multiple mode supports Shift+Up/Down ranges and Control/Command+A for visible it
 `createTreeController()` exposes selected, checked, and expanded values, plus `expand`, `collapse`, `expandAll`, `collapseAll`, `reveal`, and `focus`. `reveal` opens ancestors and focuses the requested item. All writes run the normal callbacks.
 
 All six SDK parts preserve refs, `render`, state-based class/style callbacks, and custom children. Items is the styled recursive data renderer and takes `items` and `checkable`. `treeFromPaths`, `visibleTreeRows`, `treeCheckedStates`, `toggleTreeChecked`, `TreeItemData`, `TreeMode`, `TreeController`, and `TreeCheckStrategy` are exported.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/tree.tsx" />

@@ -115,3 +115,9 @@ The canvas paints the area pixel by pixel. `gamut` defaults to sRGB, accepts `"p
 `createColorPickerController()` exposes `getValue`, `setValue`, and `focus`. `setValue` accepts any supported CSS color and can be canceled. `focus` reaches the area thumb or first slider.
 
 All eleven parts forward refs, `render`, and state-based class and style callbacks. Optional children and custom thumbs are preserved. `Color`, `ColorChannel`, `ColorFormat`, `ColorGamut`, `ColorPickerSpace`, and `ColorPickerController` are re-exported. The underlying API remains experimental in this SDK release.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/color-picker.tsx" />

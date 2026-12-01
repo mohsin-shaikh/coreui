@@ -105,3 +105,9 @@ Setting `disabled` removes carousel semantics and listeners and hides controls; 
 All nine parts preserve refs, `render`, state-based class and style callbacks, and custom children. The SDK controls native overflow and snap behavior; avoid replacing those styles with hidden overflow. `--carousel-progress`, `--carousel-item-progress`, and `--carousel-interval` are available for custom indicators and effects.
 
 The integration tests supply fixed geometry because jsdom does not lay out slides. Actual responsive sizing, scrolling, swipes, dragging, motion, and visibility-based rotation remain browser checks.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/carousel.tsx" />

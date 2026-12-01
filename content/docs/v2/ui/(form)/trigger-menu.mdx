@@ -119,3 +119,9 @@ A stable `createTriggerMenuController()` exposes `open`, `close`, `setOpen`, `is
 Content supports `side`, `align`, offsets, collision padding, `anchor`, `container`, and `keepMounted`. Its width is bounded by available viewport space, and its height by `--available-height`. Transitions use `--transform-origin` and starting/ending state attributes, respecting reduced motion. Native caret anchoring, popup placement, and scroll behavior require a browser check.
 
 All styled parts forward refs, `render`, functional `className`/`style`, and SDK/native attributes. Content, List, Empty, Status, and Hint preserve functional children. Root forwards generic SDK options and children. ItemIcon is decorative and supports the SDK `mirror` option. Status defaults to visually hidden, and Hint is noninteractive ghost text.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/trigger-menu.tsx" />

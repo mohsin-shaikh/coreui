@@ -134,3 +134,9 @@ A stable `createWaterfallController()` passed to Root exposes `getValue`, `setVa
 For large traces, combine `visibleWaterfallRows` with a virtualizer. `onHighlight(value, details)` lets it scroll an unrendered target into view. The wrapper does not impose virtualization.
 
 All styled parts preserve refs, SDK `render`, functional `className`/`style`, native attributes, and children. The API is experimental. Actual bar/ruler alignment, clipping, narrow-screen scrolling, and focus appearance remain browser checks.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/waterfall.tsx" />

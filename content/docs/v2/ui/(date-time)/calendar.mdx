@@ -123,3 +123,9 @@ Month navigation announces the displayed heading. Calendar is an inline selector
 `createCalendarController()` exposes `getValue`, `setValue`, `getMonth`, `setMonth`, `previous`, `next`, and `focus`. Pass it as Root's `controller`. Controller changes run the same selection and month callbacks, including cancellation and date restrictions.
 
 All SDK parts preserve refs, `render`, and state-based class and style callbacks. Header, Weekdays, and Weeks forward their native element props and refs. Custom Day children receive date state. `CalendarValue`, `CalendarMode`, `CalendarController`, `DateMatcher`, and `DateMatchers` are re-exported.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/calendar.tsx" />

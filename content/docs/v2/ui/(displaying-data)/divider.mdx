@@ -69,3 +69,9 @@ For a text divider, place a label between two decorative `Root` parts in a flex 
 ## Custom rendering
 
 Use `render={<hr />}` for another element. The part supplies its role, orientation, handlers, and ref. Both string and state-based `className` props work; a state callback receives `orientation`. Style the two layouts with `data-orientation` rather than a generated ID.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="components/ui/v2/divider.tsx" />
