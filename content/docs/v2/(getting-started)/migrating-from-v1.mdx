@@ -45,10 +45,25 @@ The design tokens didn't change. Colors, typography, shadows, and dark mode come
 
     v2 components ship one default look. Where v1 took a prop, pass classes or target the component's data attributes. Each page has a **Data attributes** section listing them.
 
+    The example below rebuilds v1's `variant="neutral" mode="stroke"` button from the same classes v1 uses. `cn` drops the v2 defaults they replace, such as the primary background and focus ring, and keeps the size and typography.
+
     ```tsx
-    <Button.Root variant="neutral" mode="stroke">Cancel</Button.Root> // [!code --]
-    <Button.Root className="bg-bg-white-0 text-text-sub-600 ring-1 ring-inset ring-stroke-soft-200 hover:bg-bg-weak-50">Cancel</Button.Root> // [!code ++]
+    // v1
+    <Button.Root variant="neutral" mode="stroke">Cancel</Button.Root>
+
+    // v2
+    <Button.Root
+      className={cn(
+        'bg-bg-white-0 text-text-sub-600 shadow-regular-xs ring-1 ring-inset ring-stroke-soft-200',
+        'hover:bg-bg-weak-50 hover:text-text-strong-950 hover:shadow-none hover:ring-transparent',
+        'focus-visible:text-text-strong-950 focus-visible:shadow-button-important-focus focus-visible:ring-stroke-strong-950',
+      )}
+    >
+      Cancel
+    </Button.Root>
     ```
+
+    If you use a variant in many places, wrap it once in your own component rather than repeating the classes.
   </Step>
   <Step>
     ### Remove what you no longer use
