@@ -82,9 +82,31 @@ v2 components are files you copy into your project. [UI SDK](https://ui-sdk.dev)
     The [cn](/docs/v1/utils/cn) page explains the merge config and editor setup.
   </Step>
   <Step>
-    ### Variants
+    ### Add the `tv` utility
 
-    Components with variant props, such as Button's `variant`, `mode`, and `size`, define them with [tailwind-variants](https://www.tailwind-variants.org). They import its `lite` build, which assembles classes without merging them, and pass the result through `cn`. That keeps `cn` the only place class conflicts are resolved, and you don't need `tailwind-merge`. Each component page lists `tailwind-variants` when it needs it.
+    Components with variant props, such as Button's `variant`, `mode`, and `size`, define them with [tailwind-variants](https://www.tailwind-variants.org) through this file. It uses the library's `lite` build, which never merges classes, so `cn` stays the one place conflicts are resolved and you don't need `tailwind-merge`.
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install tailwind-variants
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add tailwind-variants
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add tailwind-variants
+        ```
+      </Tab>
+    </Tabs>
+
+    <ComponentSource src="utils/v2/tv.ts" title="utils/v2/tv.ts" />
+
+    It sits in `utils/v2` so it doesn't replace v1's `utils/tv.ts` if you use both.
   </Step>
   <Step>
     ### Set up the Inter font
@@ -126,4 +148,4 @@ v2 components are files you copy into your project. [UI SDK](https://ui-sdk.dev)
 
 ## Path aliases
 
-The components import from `@/utils/cn` and `@/components/ui/v2/*`. If your project uses a different alias or folder, change those imports after you paste a file.
+The components import from `@/utils/cn`, `@/utils/v2/tv`, and `@/components/ui/v2/*`. If your project uses a different alias or folder, change those imports after you paste a file.

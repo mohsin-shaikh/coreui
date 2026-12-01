@@ -49,3 +49,14 @@ test('every v2 component page uses the shared installation steps', () => {
     expect(body, page).not.toContain('npm install');
   }
 });
+
+test('v2 components get tailwind-variants through utils/v2/tv, never directly', () => {
+  const dir = join(process.cwd(), 'components/ui/v2');
+  const files = readdirSync(dir).filter((file) => file.endsWith('.tsx') && !file.endsWith('.test.tsx'));
+
+  for (const file of files) {
+    const source = readFileSync(join(dir, file), 'utf8');
+    expect(source, file).not.toMatch(/from ['"]tailwind-variants/);
+  }
+  expect(readFileSync(join(dir, 'button.tsx'), 'utf8')).toContain("from '@/utils/v2/tv'");
+});

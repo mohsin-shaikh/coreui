@@ -1,16 +1,11 @@
 'use client';
 
 import { Button } from '@ui-sdk/react/button';
-import { tv, type VariantProps } from 'tailwind-variants/lite';
 
 import { cn } from '@/utils/cn';
+import { tv, type VariantProps } from '@/utils/v2/tv';
 
-/**
- * v2 builds variants with `tailwind-variants/lite`, which assembles classes
- * without merging them. Always pass the result through `cn`, the one place
- * conflicts are resolved, with CoreUI's typography scale. Never use tv's own
- * `class` option for overrides: lite would keep both conflicting classes.
- */
+// Pass the result through `cn`; see utils/v2/tv.ts.
 const buttonVariants = tv({
   base: [
     'group/button relative inline-flex items-center justify-center whitespace-nowrap text-label-sm outline-none',

@@ -12,7 +12,7 @@ v1 and v2 can live in the same project. v2 files go in `components/ui/v2`, so yo
 | --- | --- | --- |
 | Behavior | Radix UI, react-day-picker, react-aria-components, sonner | [UI SDK](https://ui-sdk.dev) for every component |
 | Files | `components/ui/*.tsx` | `components/ui/v2/*.tsx` |
-| Utilities | `cn`, `tv`, `recursiveCloneChildren`, `Polymorphic` | `cn`, plus `tailwind-variants/lite` in components with variants |
+| Utilities | `cn`, `tv`, `recursiveCloneChildren`, `Polymorphic` | `cn`, and `utils/v2/tv` for components with variants |
 | Styling hooks | Variant props such as `variant`, `mode`, and `size` | Button keeps its variant props. Elsewhere, `className` plus `data-slot` and state attributes |
 | Custom elements | `asChild` | `render` |
 | Styles | `styles/coreui.css` | The same file, plus `@layer ui-sdk;` above Tailwind |
@@ -55,7 +55,7 @@ The design tokens didn't change. Colors, typography, shadows, and dark mode come
   <Step>
     ### Remove what you no longer use
 
-    Once nothing imports a v1 file, delete it. When no v1 component is left, you can also remove `utils/tv.ts`, `recursiveCloneChildren`, `Polymorphic`, and the Radix packages. Keep the `tailwind-variants` package: v2 components with variants import it directly. If nothing else uses `tailwind-merge`, you can remove that too.
+    Once nothing imports a v1 file, delete it. When no v1 component is left, you can also remove `utils/tv.ts`, `recursiveCloneChildren`, `Polymorphic`, and the Radix packages. Keep the `tailwind-variants` package: v2's `utils/v2/tv.ts` uses it. If nothing else uses `tailwind-merge`, you can remove that too.
   </Step>
 </Steps>
 

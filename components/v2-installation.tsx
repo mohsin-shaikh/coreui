@@ -38,7 +38,7 @@ export async function V2Installation({ name }: { name: string }) {
         <h3>Set up CoreUI v2</h3>
         <p>
           Once per project, follow the <Link href="/docs/v2/installation">installation guide</Link> to add the
-          CoreUI styles, the UI SDK cascade layer, and the <code>cn</code> utility.
+          CoreUI styles, the UI SDK cascade layer, and the <code>cn</code> and <code>tv</code> utilities.
         </p>
       </Step>
       <Step>

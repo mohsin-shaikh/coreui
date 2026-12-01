@@ -140,9 +140,3 @@ test('cn resolves conflicts between the variant classes and className', () => {
   expect(classes).toContain('bg-bg-strong-950');
   expect(classes).not.toContain('bg-primary-base');
 });
-
-test('the install steps list tailwind-variants for button', async () => {
-  const { getInstallInfo } = await import('@/lib/v2-installation');
-  const { packages } = await getInstallInfo('button');
-  expect(packages).toEqual(['@ui-sdk/react', '@ui-sdk/core', 'tailwind-variants']);
-});
