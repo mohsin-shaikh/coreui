@@ -204,7 +204,7 @@ function SelectAll({
   children?: React.ReactNode;
 }) {
   return (
-    <SelectSelectAll className={(state) => cn(optionClasses, 'font-medium', resolve(className, state))} {...props}>
+    <SelectSelectAll className={(state) => cn(optionClasses, 'font-medium data-disabled:hidden', resolve(className, state))} {...props}>
       {(state) => (
         <>
           <span className="min-w-0 flex-1 truncate">{children}</span>

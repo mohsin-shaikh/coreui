@@ -65,7 +65,7 @@ export async function DataAttributes({ src }: { src: string }) {
             <tbody>
               {part.attributes.map((attribute) => (
                 <tr key={attribute.name}>
-                  <td>
+                  <td className="whitespace-nowrap">
                     <code>{attribute.name}</code>
                     {attribute.values.length ? (
                       <div className="mt-1 flex flex-wrap gap-1">

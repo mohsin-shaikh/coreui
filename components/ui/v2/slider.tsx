@@ -42,7 +42,6 @@ function Thumb({
     <SliderThumb
       className={cn(
         'box-content block size-1.5 shrink-0 cursor-pointer rounded-full border-[5px] border-static-white bg-primary-base shadow-toggle-switch outline-none',
-        'top-1/2 -translate-x-1/2 -translate-y-1/2',
         'has-focus-visible:ring-2 has-focus-visible:ring-primary-base',
         'data-disabled:cursor-not-allowed data-disabled:bg-bg-soft-200',
         className,

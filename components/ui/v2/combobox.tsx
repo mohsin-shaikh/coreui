@@ -263,7 +263,7 @@ function SelectAll({ className, children = 'Select all', ...props }: Omit<React.
     <ComboboxSelectAll
       className={(state) => cn(
         'flex min-h-9 cursor-pointer items-center gap-2 rounded-lg p-2 text-label-sm text-text-strong-950 outline-none',
-        'data-highlighted:bg-bg-weak-50 data-disabled:cursor-not-allowed data-disabled:text-text-disabled-300',
+        'data-highlighted:bg-bg-weak-50 data-disabled:hidden',
         'group-data-[modality=keyboard]/combobox-content:data-highlighted:ring-2 group-data-[modality=keyboard]/combobox-content:data-highlighted:ring-inset group-data-[modality=keyboard]/combobox-content:data-highlighted:ring-primary-base',
         typeof className === 'function' ? className(state) : className,
       )}
