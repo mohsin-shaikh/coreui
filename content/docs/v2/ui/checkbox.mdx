@@ -49,3 +49,9 @@ Checkbox in v2 uses [UI SDK](https://ui-sdk.dev) for the checked state, keyboard
 </Steps>
 
 Wrap the checkbox and its text in a label. The label names the option and stays the same in both states. Space checks or clears it. Enter does not.
+
+## Group
+
+<ComponentPreview name="v2-checkbox-group-demo" />
+
+`Group` keeps one list of checked values. Give each checkbox a `value`, and name the group with `aria-labelledby` or `aria-label`. A checkbox with `parent` checks or clears the whole group and shows a mixed state when only some are checked. Pass `allValues` so it renders right on the server.

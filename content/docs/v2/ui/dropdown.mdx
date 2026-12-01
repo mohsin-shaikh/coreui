@@ -49,3 +49,9 @@ Dropdown in v2 uses [UI SDK](https://ui-sdk.dev) for the menu, arrow keys, and d
 </Steps>
 
 Give each item a `value`. Choosing an item closes the menu. Arrow keys move through the items. Escape closes the menu and returns focus to the button.
+
+## Groups, checkboxes and submenus
+
+<ComponentPreview name="v2-dropdown-options-demo" />
+
+`Group` and `GroupLabel` name a set of items, and `Separator` divides them without becoming a stop for the arrow keys. `CheckboxItem` and `RadioItem` inside a `RadioGroup` keep the menu open and show their own mark. Put a `SubTrigger` and `SubContent` in a `Sub` to nest a menu; Arrow Right opens it. `ItemIcon` keeps an icon out of the item's name, a `shortcut` like `"mod+r"` shows the keys for each platform, and `destructive` marks an item like Delete.
