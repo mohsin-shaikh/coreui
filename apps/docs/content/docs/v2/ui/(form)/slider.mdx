@@ -1,0 +1,67 @@
+---
+title: Slider
+description: Adjust a number along a track.
+---
+
+<ComponentPreview name="v2-slider-demo" />
+
+Slider in v2 uses [UI SDK](https://ui-sdk.dev) for the thumb, keyboard, and form value. CoreUI supplies the track and the thumb.
+
+## Installation
+
+<V2Installation name="slider" />
+
+Name the thumb with `aria-label`. Arrow keys move it one step. Home and End jump to the ends.
+
+## Usage
+
+```tsx
+import * as Slider from '@/components/ui/slider';
+
+<Slider.Root defaultValue={40} min={0} max={100} step={5}>
+  <Slider.Thumb aria-label="Volume" />
+</Slider.Root>
+```
+
+`Root` draws the track and the filled range, and each `Thumb` is one handle. Name each thumb with `aria-label`, or a [Field](/docs/v2/ui/field) label. The wrapper is horizontal.
+
+## Examples
+
+### Range
+
+<ComponentPreview name="v2-slider-range-demo" />
+
+Pass an array for a range and render one `Thumb` per value, each with its `index` and its own name.
+
+### With Value
+
+<ComponentPreview name="v2-slider-with-value-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-slider-disabled-demo" />
+
+## Ranges
+
+Pass a list as the value and add one `Thumb` for each number. `minStepsBetweenThumbs` keeps them apart, and they never pass each other.
+
+```tsx
+<Slider.Root defaultValue={[20, 80]} minStepsBetweenThumbs={5}>
+  <Slider.Thumb aria-label="Minimum price" />
+  <Slider.Thumb aria-label="Maximum price" />
+</Slider.Root>
+```
+
+## Keyboard
+
+Focus a thumb to move it. Arrow keys move it one `step`, swapped for Left and Right in right-to-left text. Page Up, Page Down, or Shift with an arrow moves by `largeStep`, ten steps by default. Home and End go to the bounds, or as far as a neighbouring thumb allows.
+
+## State and forms
+
+Use `defaultValue`, or `value` with `onValueChange(value, details)` to control it. `onValueCommit` runs once a drag or key press ends, which suits saving. `format` takes `Intl.NumberFormat` options for what screen readers hear, like a percent or a currency. Give `Root` a `name` to submit the value with a form.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/slider.tsx" />

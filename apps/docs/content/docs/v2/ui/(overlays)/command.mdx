@@ -1,0 +1,91 @@
+---
+title: Command
+description: Search commands, run actions, and navigate nested command pages.
+---
+
+<ComponentPreview name="v2-command-demo" />
+
+Click **Open command menu** to open the palette. Running an action closes it and returns focus to the opening button. Close it with the top-right close icon or Escape; opening it again starts with an empty search on the first page.
+
+Command in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/command) for filtering, keyboard navigation, shortcuts, action execution, and nested pages. CoreUI supplies the search frame, command surface, groups, match styling, and shortcut hints.
+
+## Installation
+
+<V2Installation name="command" />
+
+## Usage
+
+```tsx
+import * as Command from '@/components/ui/command';
+
+<Command.Root aria-label="Workspace actions" onAction={(value) => runAction(value)}>
+  <Command.InputGroup>
+    <Command.Input aria-label="Find a command" placeholder="Search commands" />
+  </Command.InputGroup>
+  <Command.Empty>No matching commands.</Command.Empty>
+  <Command.List>
+    <Command.Group>
+      <Command.GroupLabel>Workspace</Command.GroupLabel>
+      <Command.Item value="document" shortcut="mod+shift+n">
+        <Command.ItemText>Create document</Command.ItemText>
+        <Command.Shortcut />
+      </Command.Item>
+      <Command.Item value="calendar" keywords={['schedule']}>
+        <Command.ItemText>Open calendar</Command.ItemText>
+      </Command.Item>
+    </Command.Group>
+  </Command.List>
+</Command.Root>
+```
+
+Root renders the command surface. Give it a name for agents and give Input an accessible name for people using assistive technology. InputGroup is a styled native div. Give each Item a unique value and perform application actions in Root's `onAction(value, details)` so keyboard, pointer, shortcuts, controllers, and agents reach the same code.
+
+## Examples
+
+### Inline
+
+<ComponentPreview name="v2-command-inline-demo" />
+
+A command list also works outside a dialog, as a searchable list on the page.
+
+## Search and keyboard
+
+Typing filters commands with the SDK's fuzzy matching. ItemText marks matched segments; `keywords` adds alternative search terms. Root's `filter` accepts `contains`, `startsWith`, a custom function, or `false` for externally filtered results. Render options with these styled parts to keep the CoreUI appearance.
+
+While the palette is open, the list stays visible. Up and Down move the highlight while focus stays in Input; Enter runs the highlighted command. Disabled items are skipped and cannot run. `autoHighlight={false}` waits for navigation instead of highlighting the first available command. Highlighted commands have a visible ring, and the list scrolls to keep them visible.
+
+Group and GroupLabel name related commands. Separator divides groups, and groups and separators disappear when filtering leaves them empty. Place Empty and Status outside List. Empty has default text or accepts custom content; Status accepts a render function for result counts or loading messages.
+
+## Shortcuts and action state
+
+Set `shortcut="mod+shift+n"` on an Item and put Shortcut inside it to display the platform's keys. The item also exposes `aria-keyshortcuts`. Shortcuts can run a mounted command even when search hides it. When composing with Dialog, shortcuts run while the dialog is open.
+
+Item's `onSelect(event)` runs before Root's `onAction`; `event.preventDefault()` cancels the action and page navigation. Return a promise from either callback for asynchronous work. The SDK sets `data-pending`, `aria-busy`, and `aria-disabled` until it settles and prevents duplicate execution. Item's render state exposes `pending` and `error` for custom progress and retry messages.
+
+## Nested pages
+
+Use an unnamed Page for the first commands and a named Page for a submenu. An Item with `page="appearance"` opens `<Command.Page value="appearance">`. Page renders no extra element.
+
+The `pages` array tracks the stack. `onPagesChange` keeps application breadcrumbs or headings synchronized, as in the demo. Opening a page clears search. Backspace in an empty search goes back and restores the parent query. Escape clears search first, then goes back. A return command can call `controller.pop()` from `onAction`.
+
+## State and controllers
+
+`value` is the highlighted command; it does not mean that the action ran. Use `defaultValue`, or `value` with `onValueChange`. Search uses `defaultQuery`, or `query` with `onQueryChange`; pages use `defaultPages`, or `pages` with `onPagesChange`. Change callbacks receive details and support `details.cancel()`.
+
+`createCommandController` is re-exported for `getValue`, `setValue`, `getQuery`, `setQuery`, `getPages`, `setPages`, `push`, `pop`, `run`, and `focus`. Keep a controller stable with `useState(() => createCommandController())`. Application state should follow SDK callbacks so controller and agent changes update the page too.
+
+## Dialog composition
+
+For a floating command palette, put Command inside the existing [Dialog](/docs/v2/ui/dialog). Give Dialog a title, open it with its Trigger, and close it in Command's `onAction`. Dialog handles dismissal and returns focus to the trigger. Use the SDK trigger's `shortcut="mod+k"` for an opening shortcut.
+
+Command itself handles search and actions; it submits no selected form value. Use [Combobox](/docs/v2/ui/combobox) for choosing a value to submit.
+
+## Customization
+
+Styled SDK parts forward refs, `render`, and state-based classes and styles. InputGroup takes native div props and refs. ItemIcon hides decorative icons from assistive technology and supports `mirror` for directional icons in right-to-left layouts. Shortcut formats its inherited item shortcut or an explicit `shortcut`, and accepts custom children. Page is the SDK's render helper.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/command.tsx" />

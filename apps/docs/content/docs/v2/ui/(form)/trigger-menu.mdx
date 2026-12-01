@@ -1,0 +1,90 @@
+---
+title: Trigger Menu
+description: Suggest mentions and commands at the text caret.
+---
+
+<ComponentPreview name="v2-trigger-menu-demo" />
+
+Type `@` to find a person or `/` to insert a writing template. The list filters as you type. Choose with the keyboard or pointer; templates insert text locally and do not execute commands.
+
+CoreUI styles [UI SDK Trigger Menu](https://ui-sdk.dev/docs/react/components/trigger-menu), including its caret popup, data-rendered suggestions, groups, loading/empty states, and argument hints.
+
+## Installation
+
+<V2Installation name="trigger-menu" />
+
+## Usage
+
+```tsx
+import * as TriggerMenu from '@/components/ui/trigger-menu';
+
+<TriggerMenu.Root triggers={[{
+  char: '@',
+  items: [{ value: 'ada', label: 'Ada Lovelace' }],
+}]}>
+  <TriggerMenu.Input aria-label="Message" placeholder="Type @…" />
+  <TriggerMenu.Status />
+  <TriggerMenu.Content>
+    <TriggerMenu.Empty />
+    <TriggerMenu.List />
+  </TriggerMenu.Content>
+</TriggerMenu.Root>
+```
+
+Root is a logical scope without a DOM element. Input is a styled textarea; use `render={<input />}` for a single-line combobox, and a smaller height class if desired. Name the field with Field.Label or `aria-label`, and always render Status: its screen reader announcement reports counts, loading, and keyboard instructions without interrupting typed characters.
+
+With no Content, Root adds a styled popup, Empty, and List. Put custom Content directly under Root, as shown above: the wrapper exposes the underlying SDK content so it does not also create its unstyled default popup. Do not hide Content inside a fragment or another component. Content defaults to Empty and List when its children are omitted.
+
+## Trigger data and insertion
+
+Each trigger has `char`, optional token `type`, and `items`. Items may be strings, `{ value, label, keywords?, disabled? }` objects, labeled groups, separators, or an asynchronous loader. List's default renderer preserves the SDK data semantics, including command arguments and per-item `after` behavior. CoreUI styles those generated parts as well as manually composed Item parts.
+
+```tsx
+const people = [
+  { type: 'group' as const, label: 'Team', items: [
+    { value: 'ada', label: 'Ada Lovelace' },
+  ] },
+];
+```
+
+A plain textarea inserts the trigger, chosen label, and a trailing space. Override a trigger's `insert(item, details)` to return your own string or token. The demo's `/` trigger inserts each template's text. `onSelect(value, details)` receives the item, trigger, match, arguments, event, and `preventDefault()`; `details.insert()` replaces default insertion with custom content. Returning a Promise can resolve a pending token when used with Token Input.
+
+`boundary`, `spaces`, `pattern`, and `maxLength` constrain matches. `filter` controls client filtering. Loader results are already filtered; use the supplied AbortSignal to stop stale work. Empty keeps the popup open when there are no matches and displays loading text while a loader runs. Without Empty, no matches closes the popup. Root also accepts an external `status`.
+
+## Custom composition and arguments
+
+Use List with Item, ItemIcon, Group, GroupLabel, and Separator for custom layouts. Set Item's `label` when its children contain more than plain text, and key items by value. List accepts functional children receiving filtered `state.items`. The exported Items is the SDK's data renderer.
+
+A data item's `arguments` asks for command arguments in order. Each has `name`, optional `hint`, `required`, suggestions, and `allowCustomValue`. Render Hint next to Status to show remaining arguments as ghost text at the caret. `after="compose"` resumes editing, `"continue"` continues the same trigger, and `"submit"` asks a token editor to send; Tab never submits. Use these only when sending is intended.
+
+## Keyboard and focus
+
+| Key | Behavior |
+| --- | --- |
+| Down / Up | Moves the highlighted suggestion while focus stays in the editor |
+| Enter | Chooses the highlighted suggestion or completes command arguments |
+| Tab | Chooses a suggestion or accepts an argument |
+| Escape | Closes and dismisses the current match |
+| Ctrl+Space | Reopens a dismissed match; configure with `shortcut` |
+| Backspace | Goes to the previous command argument past its start |
+| Undo shortcut | Restores the query after an insertion |
+
+The textarea keeps its native textbox role and references the popup with ARIA. The single-line input uses combobox semantics. The SDK manages the active descendant and focus. Item disabled state prevents selection. Native text field undo and IME behavior depend on the browser; Safari may group insertion and preceding typing in one undo step.
+
+## Token and external editors
+
+Nest Root inside [Token Input](/docs/v2/ui/token-input) without Input to get atomic tokens. To connect an independent editor, pass a `TextEditorAdapter` as `editor`; `textFieldAdapter` adapts a native text field. Keep the adapter stable and use the SDK's documented editor replacement/undo contract.
+
+## Controller, positioning, and customization
+
+A stable `createTriggerMenuController()` exposes `open`, `close`, `setOpen`, `isOpen`, `getQuery`, `getMatch`, `insert`, and `focus`. `open({ trigger })` types the trigger if needed and returns a Promise that resolves when the popup closes, so do not await it just to wait for opening. Controlled `open` still needs a matching trigger in the editor. Change callbacks receive reasons and cancellation.
+
+Content supports `side`, `align`, offsets, collision padding, `anchor`, `container`, and `keepMounted`. Its width is bounded by available viewport space, and its height by `--available-height`. Transitions use `--transform-origin` and starting/ending state attributes, respecting reduced motion. Native caret anchoring, popup placement, and scroll behavior require a browser check.
+
+All styled parts forward refs, `render`, functional `className`/`style`, and SDK/native attributes. Content, List, Empty, Status, and Hint preserve functional children. Root forwards generic SDK options and children. ItemIcon is decorative and supports the SDK `mirror` option. Status defaults to visually hidden, and Hint is noninteractive ghost text.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/trigger-menu.tsx" />

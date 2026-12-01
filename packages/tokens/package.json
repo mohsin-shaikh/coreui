@@ -1,0 +1,11 @@
+{
+  "name": "@coreui/tokens",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "description": "CoreUI design tokens: colors, typography, shadows, animations, and dark mode, as Tailwind CSS v4 theme variables.",
+  "exports": {
+    "./coreui.css": "./coreui.css"
+  },
+  "files": ["coreui.css"]
+}

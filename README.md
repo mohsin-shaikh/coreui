@@ -1,47 +1,39 @@
 # coreui
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+CoreUI components and their documentation, in one pnpm workspace run with [Turborepo](https://turborepo.com).
 
-It is a Next.js app with [Static Export](https://nextjs.org/docs/app/guides/static-exports) configured.
+## Layout
 
-Run development server:
+| Path         | What it holds                                                                        |
+| ------------ | ------------------------------------------------------------------------------------ |
+| `apps/docs`  | The documentation site: Next.js with [Fumadocs](https://fumadocs.dev), statically exported. |
+| `packages/*` | Shared packages, split out of the docs app step by step.                             |
+
+## Commands
+
+Run these from the repository root. Turborepo runs each one in every package that has it.
 
 ```bash
-npm run dev
-# or
-pnpm dev
-# or
-yarn dev
+pnpm install       # install the whole workspace
+pnpm dev           # start the docs site at http://localhost:3000
+pnpm build         # build the static site into apps/docs/out
+pnpm test          # run the tests
+pnpm lint          # lint with oxlint
+pnpm types:check   # type-check
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+To run a command in one package only, filter by its name, for example `pnpm --filter @coreui/docs dev`.
 
-## Explore
+## Docs app
 
-In the project, you can see:
+Inside `apps/docs`:
 
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `lib/layout.shared.tsx`: Shared options for layouts, optional but preferred to keep.
+- `lib/source.ts`: the content source adapter. Fumadocs' [`loader()`](https://fumadocs.dev/docs/headless/source-api) gives access to the content.
+- `lib/layout.shared.tsx`: options shared by the layouts.
+- `content/docs`: the v1 and v2 documentation pages, in MDX.
 
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
-
-### Fumadocs MDX
-
-Collections are defined with the [Macro API](https://fumadocs.dev/docs/mdx/macro) in `lib/source.ts`.
-
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
-
-## Learn More
-
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.dev) - learn about Fumadocs
+| Route                     | Description                         |
+| ------------------------- | ----------------------------------- |
+| `app/(home)`              | The landing page and other pages.   |
+| `app/docs`                | The documentation layout and pages. |
+| `app/api/search/route.ts` | The search route handler.           |

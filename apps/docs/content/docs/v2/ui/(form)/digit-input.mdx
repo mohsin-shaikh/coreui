@@ -1,0 +1,46 @@
+---
+title: Digit Input
+description: Enter a verification code in individual digit boxes.
+---
+
+<ComponentPreview name="v2-digit-input-demo" />
+
+Digit Input in v2 uses [UI SDK's OTP Input](https://ui-sdk.dev/docs/react/components/otp-input) for typing, paste, autofill, selection, and form values. CoreUI supplies the digit boxes, active outline, and caret.
+
+## Installation
+
+<V2Installation name="digit-input" />
+
+## Usage
+
+Set `maxLength` and render one `Slot` per character, with an `index` starting at zero. The default length is four. Place slots inside a `Group`; a `Separator` between groups displays a dash without adding a character to the value.
+
+The boxes share one native input and one tab stop. Use a visible label with `htmlFor` pointing at the root's `id`, or give the root an `aria-label`. `aria-describedby` connects a hint or error message. Mobile keyboards and supported autofill services receive `inputMode="numeric"` and `autoComplete="one-time-code"` by default.
+
+Type digits, paste a code such as `12-34`, or use Backspace and arrow keys to edit. Unsupported characters are filtered out. Use `pattern="alphanumeric"` for recovery codes that include letters.
+
+Use `defaultValue` for an initial value, or `value` and `onValueChange` for controlled state. `onValueCommit` runs when a change fills every slot. It reports completion; it does not verify the code against a server.
+
+Add `name` to submit the full code as a single form value. `required` rejects an empty code, and partial codes fail native length validation. A form reset restores `defaultValue`.
+
+Set `disabled` to prevent focus, editing, and submission. Set `readOnly` to keep the value focusable and submitted while preventing edits. Set `hasError` or `aria-invalid="true"` to show the error outline, and connect an explanation with `aria-describedby`. Slot styling also follows invalid state supplied by UI SDK's Field component. Caret and transition animations respect reduced motion.
+
+## Examples
+
+### Has Error
+
+<ComponentPreview name="v2-digit-input-has-error-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-digit-input-disabled-demo" />
+
+### Six Digits With Separator
+
+<ComponentPreview name="v2-digit-input-separator-demo" />
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/digit-input.tsx" />

@@ -1,0 +1,98 @@
+---
+title: Color Picker
+description: Choose a color using an area, channel sliders, text input, and presets.
+---
+
+<ComponentPreview name="v2-color-picker-demo" />
+
+Adjust the brand color, opacity, or preset, then save or reset the form. The text input accepts CSS colors. Saving only updates the demo.
+
+Color Picker uses the **experimental** [UI SDK Color Picker](https://ui-sdk.dev/docs/react/components/color-picker) API in the installed beta release. CoreUI supplies the area, thumbs, tracks, swatches, and input styles. The experimental API may change.
+
+## Installation
+
+<V2Installation name="color-picker" />
+
+## Usage
+
+```tsx
+import * as ColorPicker from '@/components/ui/color-picker';
+
+<ColorPicker.Root aria-label="Brand color" name="brand" defaultValue="#335cff" />
+```
+
+Root supplies an area, hue (blue in sRGB) and alpha sliders, a swatch, and a named text input when its children are omitted. Compose parts explicitly to add presets or a screen picker, as in the demo.
+
+Area and Slider supply their respective thumb when children are omitted. The SDK positions thumbs and writes gradient and color CSS variables; CoreUI uses those variables for painting. Swatches and opacity tracks include a checkerboard beneath transparent colors.
+
+## Examples
+
+### With Popover
+
+<ComponentPreview name="v2-color-picker-with-popover-demo" />
+
+### Channel Inputs
+
+<ComponentPreview name="v2-color-picker-channel-inputs-demo" />
+
+`ChannelInput` edits one channel as a number, like red from 0 to 255.
+
+## Values, spaces, and channels
+
+Use a CSS color string with `defaultValue`, or `value` and `onValueChange(value, details)`. The change callback runs during editing and supports `details.cancel()`. `onValueCommit` reports the completed interaction for work that should wait until a drag or key step finishes.
+
+`space` defaults to `"hsv"`; available spaces are `"hsv"`, `"hsl"`, `"srgb"`, and `"oklch"`. `format` chooses how the value is written, such as `"hex"`, independently of the editing space. The demo explicitly uses HSV editing and hex output, including alpha when needed.
+
+Area accepts `x` and `y` channel names. Slider accepts `channel`, such as `"hue"`, `"alpha"`, or `"red"` in sRGB. A vertical Slider uses `orientation="vertical"` and grows upward. Text Input reads CSS colors on Enter or blur; unparseable text reverts to the selected color.
+
+## Presets and keyboard
+
+```tsx
+<ColorPicker.Swatches aria-label="Brand presets">
+  <ColorPicker.SwatchItem value="#335cff" aria-label="Blue" />
+  <ColorPicker.SwatchItem value="#1fc16b" aria-label="Green" />
+</ColorPicker.Swatches>
+```
+
+Presets use one tab stop and arrow-key navigation. Enter selects the focused preset. Selection compares the color rather than its string spelling.
+
+AreaThumb and SliderThumb use slider semantics. Arrow keys move one step; Shift with an arrow moves ten. Page Up/Down moves a tenth of the range. Home/End move to the channel edges. Enter commits typed input; Escape restores its current value. All controls have SDK names by default; use contextual or translated names as needed.
+
+## Forms and states
+
+`name` submits the CSS color. Reset restores `defaultValue`; in a controlled picker, also restore application state on reset. Set `form` to join an external form. A color picker always has a value, so `required` only marks it required and does not create an empty validation state.
+
+`disabled` prevents editing, focus, and submission, including through disabled fieldsets. `readOnly` keeps controls focusable and the value submitted without edits. Field supplies the picker's label and description. Give text inputs their own visible or accessible labels.
+
+## Numeric channel input limitation
+
+The optional SDK ChannelInput is not included: in beta.19, Enter does not commit it, and its native change handler reports an event type rejected by the SDK's strict diagnostics. Use the channel sliders or CSS text input for these edits. The integration tests retain SDK strict diagnostics.
+
+## Screen picking and wide gamut
+
+EyeDropper starts the browser's screen color picker from a user gesture. Unsupported browsers expose `data-unsupported` and disable it. The demo leaves the disabled control visible. Native screen picking requires a supported browser and remains a manual check.
+
+For areas whose channels cannot be drawn as CSS gradients, include AreaCanvas explicitly:
+
+```tsx
+<ColorPicker.Root aria-label="Wide-gamut color" space="oklch" gamut="p3">
+  <ColorPicker.Area>
+    <ColorPicker.AreaCanvas />
+    <ColorPicker.AreaThumb />
+  </ColorPicker.Area>
+</ColorPicker.Root>
+```
+
+The canvas paints the area pixel by pixel. `gamut` defaults to sRGB, accepts `"p3"`, or `false` to allow out-of-gamut colors. The SDK manages clamping and exposes `data-out-of-gamut` during an interaction. The default Root includes a canvas automatically for sRGB and OKLCH areas. In custom compositions, add it explicitly as above. The supplied demo uses HSV CSS gradients and does not require a canvas.
+
+## Controllers and customization
+
+`createColorPickerController()` exposes `getValue`, `setValue`, and `focus`. `setValue` accepts any supported CSS color and can be canceled. `focus` reaches the area thumb or first slider.
+
+All eleven parts forward refs, `render`, and state-based class and style callbacks. Optional children and custom thumbs are preserved. `Color`, `ColorChannel`, `ColorFormat`, `ColorGamut`, `ColorPickerSpace`, and `ColorPickerController` are re-exported. The underlying API remains experimental in this SDK release.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/color-picker.tsx" />

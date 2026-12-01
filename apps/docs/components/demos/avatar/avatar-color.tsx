@@ -1,0 +1,65 @@
+import * as Avatar from '@coreui/ui-v1/avatar';
+import { assetPath } from '@/lib/shared';
+
+export default function AvatarColor() {
+  return (
+    <div className='flex w-full max-w-96 flex-wrap justify-center gap-6'>
+      <Avatar.Root>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/james.png')} />
+      </Avatar.Root>
+
+      <Avatar.Root color='yellow'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/emma.png')} />
+      </Avatar.Root>
+
+      <Avatar.Root color='blue'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/arthur.png')} />
+      </Avatar.Root>
+
+      <Avatar.Root color='sky'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/wei.png')} />
+      </Avatar.Root>
+
+      <Avatar.Root color='purple'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/sophia.png')} />
+      </Avatar.Root>
+
+      <Avatar.Root color='red'>
+        <Avatar.Image src={assetPath('/images/avatar/memoji/lena.png')} />
+      </Avatar.Root>
+    </div>
+  );
+}
+
+export const code = `import * as Avatar from '@coreui/ui-v1/avatar';
+
+export function AvatarColor() {
+  return (
+    <div className='flex w-full max-w-96 flex-wrap justify-center gap-6'>
+      <Avatar.Root>
+        <Avatar.Image src='/images/avatar/memoji/james.png' />
+      </Avatar.Root>
+
+      <Avatar.Root color='yellow'>
+        <Avatar.Image src='/images/avatar/memoji/emma.png' />
+      </Avatar.Root>
+
+      <Avatar.Root color='blue'>
+        <Avatar.Image src='/images/avatar/memoji/arthur.png' />
+      </Avatar.Root>
+
+      <Avatar.Root color='sky'>
+        <Avatar.Image src='/images/avatar/memoji/wei.png' />
+      </Avatar.Root>
+
+      <Avatar.Root color='purple'>
+        <Avatar.Image src='/images/avatar/memoji/sophia.png' />
+      </Avatar.Root>
+
+      <Avatar.Root color='red'>
+        <Avatar.Image src='/images/avatar/memoji/lena.png' />
+      </Avatar.Root>
+    </div>
+  );
+}
+`;

@@ -1,0 +1,71 @@
+---
+title: Tooltip
+description: Show a short hint on hover or focus.
+---
+
+<ComponentPreview name="v2-tooltip-demo" />
+
+Tooltip in v2 uses [UI SDK](https://ui-sdk.dev) for hover, focus, and dismissal. CoreUI supplies the hint and the button.
+
+## Installation
+
+<V2Installation name="tooltip" />
+
+Name the trigger with its text. Focus opens the hint at once. The pointer waits briefly. Escape closes the hint and leaves focus on the trigger.
+
+## Usage
+
+```tsx
+import * as Tooltip from '@/components/ui/tooltip';
+
+<Tooltip.Root>
+  <Tooltip.Trigger>Publish</Tooltip.Trigger>
+  <Tooltip.Content>Visible to everyone in the workspace.</Tooltip.Content>
+</Tooltip.Root>
+```
+
+`Content` includes the arrow. A tooltip names a trigger that has no text, like an icon button, and describes any other trigger. Keep it to plain text: it can't be focused, so links or buttons inside it can't be reached. For anything interactive, use a [Popover](/docs/v2/ui/popover).
+
+## Examples
+
+`Content` takes `size` (`xsmall`, `small` by default, or `medium`) and `variant` (`dark` by default, or `light`). The arrow follows both.
+
+### Light
+
+<ComponentPreview name="v2-tooltip-light-demo" />
+
+### Size
+
+<ComponentPreview name="v2-tooltip-size-demo" />
+
+### Position
+
+<ComponentPreview name="v2-tooltip-position-demo" />
+
+`side` picks where the tooltip opens. It flips when there is no room.
+
+### Rich Content
+
+<ComponentPreview name="v2-tooltip-rich-content-demo" />
+
+A tooltip is a hint, so keep its content short and don't put links or buttons in it: people can't reach them. Use a [Popover](/docs/v2/ui/popover) for that.
+
+## Opening and closing
+
+Hover opens the tooltip after `delay` milliseconds, 600 by default; while another tooltip is open, or was a moment ago, the next one opens at once. Focus opens it immediately. Escape closes it without closing a dialog or menu around it, and pressing the trigger closes it too. Set `closeOnPress={false}` to keep it open, like a copy button whose tooltip turns into "Copied".
+
+Set `toggleable` for an info button whose only job is the tip, so a press opens and closes it on touch screens too.
+
+## Placement
+
+`side` and `align` on `Content` choose where it opens, and it flips when there isn't room.
+
+```tsx
+<Tooltip.Content side="right">Keyboard shortcuts</Tooltip.Content>
+```
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/tooltip.tsx" />

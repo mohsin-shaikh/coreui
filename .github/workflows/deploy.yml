@@ -19,12 +19,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Pinned rather than `pnpm@latest` so a new pnpm major can't land in CI
-      # unannounced. Keep in sync with the pnpm used locally.
+      # Reads the pinned version from `packageManager` in the root
+      # package.json, so CI and local installs use the same pnpm.
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10.33.4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -39,7 +37,7 @@ jobs:
       - name: Restore Next.js build cache
         uses: actions/cache@v4
         with:
-          path: .next/cache
+          path: apps/docs/.next/cache
           key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('**/*.ts', '**/*.tsx', '**/*.mdx', '**/*.css') }}
           restore-keys: |
             nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
@@ -47,20 +45,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Turborepo runs the docs app's build; NEXT_PUBLIC_* reach it through
+      # the `env` list in turbo.json.
       - name: Build with Next.js
         run: pnpm build
         env:
           # Project sites are served from https://<user>.github.io/<repo>.
           # Derived from the repo name so renaming it can't silently break the
-          # deployed asset URLs. metadataBase uses the origin; Next prefixes
-          # basePath onto relative OG/Twitter image paths.
+          # deployed asset URLs. metadataBase uses the origin; Next does not
+          # add basePath to metadata image paths, so the docs page adds it.
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out # Next.js static output directory
+          path: ./apps/docs/out # Next.js static output directory
 
   # Split from the build so the deploy credentials are never exposed to
   # dependency install scripts.

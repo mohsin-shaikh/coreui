@@ -1,0 +1,63 @@
+'use client';
+
+import { useState } from 'react';
+
+import * as Pagination from '@coreui/ui/pagination';
+
+export default function PaginationRoundedDemo() {
+  const [page, setPage] = useState(3);
+
+  return (
+    <Pagination.Root variant="rounded" pageCount={10} page={page} onPageChange={setPage}>
+      <Pagination.List>
+        {({ items }) => (
+          <>
+            <Pagination.Item>
+              <Pagination.Previous />
+            </Pagination.Item>
+            {items.map((item) => (
+              <Pagination.Item key={item}>
+                {typeof item === 'number' ? <Pagination.Link page={item} /> : <Pagination.Ellipsis />}
+              </Pagination.Item>
+            ))}
+            <Pagination.Item>
+              <Pagination.Next />
+            </Pagination.Item>
+          </>
+        )}
+      </Pagination.List>
+    </Pagination.Root>
+  );
+}
+
+export const code = `'use client';
+
+import { useState } from 'react';
+
+import * as Pagination from '@coreui/ui/pagination';
+
+export function PaginationRoundedDemo() {
+  const [page, setPage] = useState(3);
+
+  return (
+    <Pagination.Root variant="rounded" pageCount={10} page={page} onPageChange={setPage}>
+      <Pagination.List>
+        {({ items }) => (
+          <>
+            <Pagination.Item>
+              <Pagination.Previous />
+            </Pagination.Item>
+            {items.map((item) => (
+              <Pagination.Item key={item}>
+                {typeof item === 'number' ? <Pagination.Link page={item} /> : <Pagination.Ellipsis />}
+              </Pagination.Item>
+            ))}
+            <Pagination.Item>
+              <Pagination.Next />
+            </Pagination.Item>
+          </>
+        )}
+      </Pagination.List>
+    </Pagination.Root>
+  );
+}`;

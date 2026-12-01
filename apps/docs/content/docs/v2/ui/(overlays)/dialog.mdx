@@ -1,0 +1,78 @@
+---
+title: Dialog
+description: Open a task over the page.
+---
+
+<ComponentPreview name="v2-dialog-demo" />
+
+Dialog in v2 uses [UI SDK](https://ui-sdk.dev) for focus, Escape, and the dimmed page. CoreUI supplies the panel and the button.
+
+## Installation
+
+<V2Installation name="dialog" />
+
+Give the dialog a title. The title names it. Escape, a close button, and a press on the dimmed page close it and return focus to the trigger.
+
+## Usage
+
+```tsx
+import * as Dialog from '@/components/ui/dialog';
+
+<Dialog.Root>
+  <Dialog.Trigger>Delete project</Dialog.Trigger>
+  <Dialog.Backdrop />
+  <Dialog.Content>
+    <Dialog.Title>Delete project?</Dialog.Title>
+    <Dialog.Description>This removes every file in it.</Dialog.Description>
+    <Dialog.Close>Cancel</Dialog.Close>
+  </Dialog.Content>
+</Dialog.Root>
+```
+
+`Title` names the dialog and `Description` describes it. Every dialog needs a title. `Close` closes it; give an icon-only close button an `aria-label`. For a confirmation with two clear choices, use [Alert Dialog](/docs/v2/ui/alert-dialog) instead.
+
+## Examples
+
+### With Header
+
+<ComponentPreview name="v2-dialog-with-header-demo" />
+
+### Keyboard Shortcut
+
+<ComponentPreview name="v2-dialog-keyboard-shortcut-demo" />
+
+A trigger's `shortcut` opens the dialog from the keyboard, and `Shortcut` shows the keys. `mod` is Command on Apple platforms and Control elsewhere.
+
+## Focus and dismissal
+
+Opening moves focus into the content, and Tab stays inside while the dialog is open. Escape, the close button, or a press on the backdrop closes it, and focus returns to the trigger. `initialFocus` on `Content` chooses where focus starts.
+
+Set `dismissible={false}` on `Root` while a form has unsaved changes. Escape and outside presses then stop closing it, and `onDismissAttempt` runs instead, so you can ask first. Close parts still close it.
+
+## Actions that take time
+
+Pass an `action` to `Close` that returns a promise. The dialog stays open while it runs, the button gets `data-pending`, and the dialog closes once the promise resolves. A rejection keeps it open.
+
+```tsx
+<Dialog.Close action={() => deleteProject()}>Delete</Dialog.Close>
+```
+
+## Controlled
+
+Use `open` with `onOpenChange(open, details)` to open the dialog from your own state, like after a request finishes. `details.reason` says what closed it.
+
+## Trigger and close buttons
+
+`Trigger` takes [Button](/docs/v2/ui/button)'s `variant`, `mode`, and `size`, and defaults to a medium neutral stroke button. `Close` defaults to a small neutral stroke button.
+
+```tsx
+<Dialog.Trigger variant="primary" mode="filled">
+  New contact
+</Dialog.Trigger>
+```
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/dialog.tsx" />

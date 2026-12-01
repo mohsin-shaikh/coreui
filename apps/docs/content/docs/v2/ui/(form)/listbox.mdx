@@ -1,0 +1,75 @@
+---
+title: Listbox
+description: Choose one or several options from an always-visible list.
+---
+
+<ComponentPreview name="v2-listbox-demo" />
+
+Listbox in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/listbox) for selection, focus, keyboard navigation, typeahead, and native form integration. CoreUI supplies the list surface, option states, group labels, and checkmarks.
+
+## Installation
+
+<V2Installation name="listbox" />
+
+## Usage
+
+```tsx
+import * as Listbox from '@/components/ui/listbox';
+
+<Listbox.Root aria-label="Workspace" defaultValue="design">
+  <Listbox.Item value="design">Design team<Listbox.Indicator /></Listbox.Item>
+  <Listbox.Item value="engineering">Engineering team<Listbox.Indicator /></Listbox.Item>
+</Listbox.Root>
+```
+
+Name the list with `aria-label`, `aria-labelledby`, or a Field label. Give each Item a stable, unique value and keep interactive controls outside the list. `Indicator` includes a decorative checkmark shown for selected options. `Icon` supports decorative leading icons and `mirror` for directional icons in right-to-left text.
+
+Use Group and GroupLabel to name related options, and Separator to divide sections. Separators are hidden from assistive technology; navigation and range selection continue across groups.
+
+## Examples
+
+### Multiple
+
+<ComponentPreview name="v2-listbox-multiple-demo" />
+
+`multiple` lets people choose several options. Shift selects a range.
+
+### From Data
+
+<ComponentPreview name="v2-listbox-from-data-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-listbox-disabled-demo" />
+
+## Single and multiple selection
+
+A single list takes one value or `null` and selects as focus moves by default. Set `activation="manual"` to wait for a press, Space, or Enter. `deselectable` allows pressing the selected item to clear it.
+
+With `multiple`, values are arrays. The default manual model lets a press or Space toggle an option while arrow keys move focus. Shift extends a range, and Ctrl/Cmd+A selects all enabled options or clears them. With `activation="automatic"`, pointer and arrow selection follow a native multiple-select model, where Ctrl/Cmd adds to the selection.
+
+Use `defaultValue` for uncontrolled selection, or `value` with `onValueChange(value, details)` for controlled selection. `details.cancel()` refuses a change. The demo's summary updates through these callbacks.
+
+## Keyboard and focus
+
+Up and Down navigate a vertical list. Home and End jump to its ends, Page Up and Page Down move ten options, and typing finds matching labels. Set `orientation="horizontal"` for Left and Right, which follow the page's text direction. `loop={false}` stops navigation at the ends.
+
+The list has one Tab stop and normally moves DOM focus between options. With `virtualFocus`, focus stays on the list and `aria-activedescendant` identifies the highlighted option. `data-selected` and `data-highlighted` can refer to different options in manual or multiple mode.
+
+## Forms, disabled, and read-only states
+
+Use Root's `name`, or inherit it from a Field. Multiple selection submits one form entry per selected value. Reset restores `defaultValue`; `required` blocks submission without a selection. Use Field.Error for an inline validation message, as in the demo.
+
+Disabled options cannot be selected and are skipped by navigation and ranges. Disabling Root or its Field removes the list from the Tab order and form data. `readOnly` keeps the list navigable and submitted while preventing selection changes.
+
+## Custom rendering and controllers
+
+All seven parts accept refs, `render`, and state-based classes and styles. Root and Item preserve generic value types. For object values, supply `itemToValue` and, when needed, `isItemEqualToValue`.
+
+`createListboxController` is re-exported for `setValue`, `clear`, `selectAll`, `highlight`, and `focus`. Changes use the same callbacks and cancellation rules as user selection. `Indicator` accepts custom children and `keepMounted` when you want to style its unselected state.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/listbox.tsx" />

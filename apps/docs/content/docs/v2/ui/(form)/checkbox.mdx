@@ -1,0 +1,51 @@
+---
+title: Checkbox
+description: Choose or clear an option.
+---
+
+<ComponentPreview name="v2-checkbox-demo" />
+
+Checkbox in v2 uses [UI SDK](https://ui-sdk.dev) for the checked state, keyboard, and form value. CoreUI supplies the box and the mark.
+
+## Installation
+
+<V2Installation name="checkbox" />
+
+## Usage
+
+```tsx
+import * as Checkbox from '@/components/ui/checkbox';
+
+<label className="flex items-center gap-2">
+  <Checkbox.Root name="terms" />
+  Accept terms
+</label>
+```
+
+Wrap the checkbox and its text in a label. The label names the option and stays the same in both states. Space checks or clears it. Enter does not.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="v2-checkbox-disabled-demo" />
+
+### With Label
+
+<ComponentPreview name="v2-checkbox-with-label-demo" />
+
+### With Advanced Label
+
+<ComponentPreview name="v2-checkbox-with-advanced-label-demo" />
+
+## Groups
+
+<ComponentPreview name="v2-checkbox-group-demo" />
+
+`Group` keeps one list of checked values. Give each checkbox a `value`, and name the group with `aria-labelledby` or `aria-label`. A checkbox with `parent` checks or clears the whole group and shows a mixed state when only some are checked. Pass `allValues` so it renders right on the server.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/checkbox.tsx" />

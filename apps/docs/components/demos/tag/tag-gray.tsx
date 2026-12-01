@@ -1,0 +1,32 @@
+import { RiPushpinFill } from '@remixicon/react';
+
+import * as Tag from '@coreui/ui-v1/tag';
+
+export default function TagGray() {
+  return (
+    <div className='flex gap-6'>
+      <Tag.Root variant='gray'>Tag</Tag.Root>
+      <Tag.Root variant='gray'>
+        <Tag.Icon as={RiPushpinFill} />
+        Customer
+      </Tag.Root>
+    </div>
+  );
+}
+
+export const code = `import { RiPushpinFill } from '@remixicon/react';
+
+import * as Tag from '@coreui/ui-v1/tag';
+
+export function TagGray() {
+  return (
+    <div className='flex gap-6'>
+      <Tag.Root variant='gray'>Tag</Tag.Root>
+      <Tag.Root variant='gray'>
+        <Tag.Icon as={RiPushpinFill} />
+        Customer
+      </Tag.Root>
+    </div>
+  );
+}
+`;

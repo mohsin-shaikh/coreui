@@ -1,0 +1,66 @@
+---
+title: Collapsible
+description: Expand a single panel with keyboard support and optional preserved content.
+---
+
+<ComponentPreview name="v2-collapsible-demo" />
+
+Collapsible in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/collapsible) for open state, keyboard behavior, focus recovery, and mounting. CoreUI supplies the card, trigger, arrow, and height transition.
+
+## Installation
+
+<V2Installation name="collapsible" />
+
+## Usage
+
+```tsx
+import * as Collapsible from '@/components/ui/collapsible';
+
+<Collapsible.Root aria-label="Project details">
+  <Collapsible.Trigger>
+    Project details
+    <Collapsible.Arrow />
+  </Collapsible.Trigger>
+  <Collapsible.Panel>
+    <div className="px-3.5 pb-3.5">Panel contents</div>
+  </Collapsible.Panel>
+</Collapsible.Root>
+```
+
+Put `Trigger` and `Panel` inside `Root`. Give the trigger a stable visible name; `Arrow` is decorative and rotates while open. Enter, Space, and clicks toggle the panel. The trigger reports `aria-expanded` and points at the panel while it is mounted. Tab enters the content only while it is open.
+
+Add content padding to an inner element so it does not interfere with the panel's measured height. The panel uses `--collapsible-panel-height`, with starting and ending styles for its transition. Reduced motion disables the transition.
+
+## Examples
+
+### Open by Default
+
+<ComponentPreview name="v2-collapsible-default-open-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-collapsible-disabled-demo" />
+
+## State and disabled triggers
+
+The panel starts closed. Use `defaultOpen` to start open, or `open` with `onOpenChange` for controlled state. `details.cancel()` rejects a requested change. `onOpenChangeComplete` reports when the transition has finished.
+
+Set `disabled` on the root to prevent its trigger from toggling. The trigger stays focusable and reports `aria-disabled`. Programmatic state changes and controllers can still open or close it.
+
+## Preserving fields and finding hidden content
+
+Panels unmount after closing by default. Set `keepMounted` on the panel to preserve fields and local component state while keeping closed content hidden. The delivery-note example retains what you type when closed and reopened.
+
+Use `hiddenUntilFound` on a panel to keep closed text available to browser Find after hydration. A matching `beforematch` event reveals it without animation. Browser Find itself still needs a real-browser check.
+
+## Controlling from elsewhere
+
+Create a `createCollapsibleController()` once and pass it to the root's `controller`. Its `open`, `close`, `toggle`, and `setOpen` methods use the same change callbacks as the trigger. Closing while focus is inside the panel returns focus to the trigger.
+
+`Root`, `Trigger`, and `Panel` support `render`, refs, and state-based classes. Their state includes `open` and `disabled`. Use [Accordion](/docs/v2/ui/accordion) when several related panels should share navigation or selection behavior.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/collapsible.tsx" />

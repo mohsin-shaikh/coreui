@@ -1,0 +1,77 @@
+---
+title: Timeline
+description: Display dated events with status markers and keyboard navigation.
+---
+
+<ComponentPreview name="v2-timeline-demo" />
+
+Tab into a timeline and use arrow keys to move between events. The order journey runs vertically; the release milestones run horizontally and scroll on narrow screens. **Jump to delivery update** focuses the current delivery event.
+
+Timeline in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/timeline) for list semantics, event names, status, keyboard focus, and feed behavior. CoreUI supplies the event spacing, markers, connectors, and typography. The SDK currently marks this API as experimental.
+
+## Installation
+
+<V2Installation name="timeline" />
+
+## Usage
+
+```tsx
+import * as Timeline from '@/components/ui/timeline';
+
+<Timeline.Root aria-label="Order journey" loop={false}>
+  <Timeline.Item value="placed" status="complete">
+    <Timeline.Marker />
+    <Timeline.Connector />
+    <Timeline.Title>Order placed</Timeline.Title>
+    <Timeline.Time dateTime="2026-11-27">November 27</Timeline.Time>
+    <Timeline.Description>Your order was received.</Timeline.Description>
+  </Timeline.Item>
+  <Timeline.Item value="delivery" status="current">
+    <Timeline.Marker />
+    <Timeline.Connector />
+    <Timeline.Title>Out for delivery</Timeline.Title>
+    <Timeline.Time dateTime="2026-11-30">November 30</Timeline.Time>
+    <Timeline.Description>The carrier is on the way.</Timeline.Description>
+  </Timeline.Item>
+</Timeline.Root>
+```
+
+Root is a named list and Item is a listitem. Title names its event, while Time and Description describe it. Use `dateTime` on Time for a machine-readable date. Give events stable `value` props and React keys when rendering a collection.
+
+## Examples
+
+### Titles Only
+
+<ComponentPreview name="v2-timeline-titles-only-demo" />
+
+## Status and markers
+
+Item accepts `status="complete"`, `current`, or `upcoming`. Omit status for an ordinary activity history. Status attributes reach every part inside the event. The current event exposes `aria-current="step"` and takes the initial tab stop after hydration. Server markup keeps the tab stop on the first item until then.
+
+Marker shows a check for a complete event and a dot for other events. A ring distinguishes the current event, and upcoming events use muted styling. Custom children or a render function replace the default marker content. Marker and Connector are decorative and hidden from assistive technology.
+
+Connector joins the next event. Item hides its connector when it is the last event, using the SDK's `data-last` state and a `:last-child` fallback for server rendering. The supplied layout places Marker and Connector directly inside Item; if rearranging the parts, adjust their positioning classes to match.
+
+## Keyboard and layout
+
+Tab enters on the current event, or the first one, and remembers the event used last. Up and Down move between vertical events. Set `orientation="horizontal"` for a row with Left and Right navigation; right-to-left text reverses those keys. Home and End reach the first and last event. Arrow keys wrap by default; `loop={false}` stops at the ends, as in the demo.
+
+Horizontal items have a minimum width and the row scrolls on narrow screens. Spacing uses logical start and end properties to follow the page's direction.
+
+Links and buttons inside an event remain in the tab order. Tab enters those controls, and their arrow keys keep their own behavior. For expandable details, compose an existing [Collapsible](/docs/v2/ui/collapsible) inside Item.
+
+## Feed mode
+
+Set `feed` on Root for a feed of articles. The SDK supplies each article's position and set size; `busy` reports that a feed is changing or loading. Page Down and Page Up move between articles even from controls inside them. Provide loading and pagination in application code as needed.
+
+## Controllers and customization
+
+`createTimelineController()` is re-exported. Keep it stable with `useState(() => createTimelineController())`, pass it to Root, and use `controller.focus(value)` to focus a specific event. Calling `focus()` with no value focuses the event holding the tab stop. Timeline displays application status; it does not change an event's status when focus moves.
+
+All seven parts forward refs, `render`, and state-based classes and styles. Root state includes orientation, feed, and busy. Item and its parts expose orientation and status. The SDK provides `--timeline-count` on Root and `--timeline-index` on each item when mounted, together with first and last attributes for dynamic collections.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/timeline.tsx" />

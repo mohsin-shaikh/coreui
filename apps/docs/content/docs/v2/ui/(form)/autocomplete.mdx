@@ -1,0 +1,86 @@
+---
+title: Autocomplete
+description: Suggest text while typing and allow values beyond the suggestions.
+---
+
+<ComponentPreview name="v2-autocomplete-demo" />
+
+Autocomplete in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/autocomplete) for filtering, keyboard navigation, completion, popup behavior, and form integration. CoreUI supplies the input frame, controls, suggestion surface, match styling, and empty state.
+
+## Installation
+
+<V2Installation name="autocomplete" />
+
+## Usage
+
+```tsx
+import * as Autocomplete from '@/components/ui/autocomplete';
+
+<Autocomplete.Root name="city" presentation="popover" modal={false}>
+  <div className="flex flex-col gap-1.5">
+    <Autocomplete.Label>City</Autocomplete.Label>
+    <Autocomplete.InputGroup>
+      <Autocomplete.Input placeholder="Search for a city" />
+      <Autocomplete.Clear aria-label="Clear city" />
+      <Autocomplete.Trigger aria-label="Show cities" />
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No cities found.</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Item value="Berlin"><Autocomplete.ItemText>Berlin</Autocomplete.ItemText></Autocomplete.Item>
+      <Autocomplete.Item value="Bern"><Autocomplete.ItemText>Bern</Autocomplete.ItemText></Autocomplete.Item>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete.Root>
+```
+
+Root shares state without rendering a DOM element. InputGroup is a styled native div that frames the input and optional Clear and Trigger buttons. Use Label or a Field label to name the input. Each Item needs a unique value. Map suggestions to these styled parts for the CoreUI appearance.
+
+The input text is the value. Choosing a suggestion fills it in, and text that matches no suggestion is still valid. Use a Combobox when the value must be a selected option.
+
+## Examples
+
+### From Data
+
+<ComponentPreview name="v2-autocomplete-from-data-demo" />
+
+`Items` renders suggestions, groups, and separators from an array.
+
+### Disabled
+
+<ComponentPreview name="v2-autocomplete-disabled-demo" />
+
+## Filtering and keyboard
+
+Typing filters suggestions and opens the popup. Up and Down move the highlight while focus stays in the input; `aria-activedescendant` identifies the highlighted option. Enter chooses it and closes the popup without submitting the form. Escape closes suggestions and keeps the entered text.
+
+`ItemText` marks matching text and accepts custom match-segment rendering. Disabled suggestions cannot be chosen, but they do not restrict what text can be typed. `autoHighlight` highlights the first match while typing, and `openOnFocus` opens suggestions when focus enters.
+
+Clear empties the text and returns focus to the input. Trigger opens or closes suggestions without typing. Both include default icons and names; use contextual names when several fields appear together.
+
+## State and forms
+
+Use `defaultValue`, or `value` with `onValueChange(value, details)` for controlled text. Visibility uses `defaultOpen`, or `open` with `onOpenChange`. Change callbacks can refuse a change with `details.cancel()`.
+
+Set `name`, `required`, `disabled`, and `readOnly` on Root. The native input submits its text, including values outside the suggestions. A form reset restores the default. Disabled fields are omitted from form data; read-only fields remain focusable and submitted. Field.Error can display inline validation messages, as in the demo.
+
+## Popup styling and customization
+
+The supplied Content styles target the popover presentation used in the example. It matches the input width and limits its height to available space. Side, alignment, offsets, collision padding, and the container are configurable. If you opt into SDK sheet presentation, supply matching sheet styles through Content's state classes.
+
+Styled SDK parts accept refs, `render`, and state-based classes and styles. InputGroup accepts native div props and refs. Trigger, Clear, and Empty accept custom children. The popup's keyboard modality and highlighted option attributes supply a visible focus indicator without moving DOM focus into the list.
+
+`createAutocompleteController` is re-exported for `setValue`, `clear`, `setOpen`, `highlight`, and `focus`. Controller and agent changes use the same callbacks as typing and selection.
+
+## Groups and status
+
+<ComponentPreview name="v2-autocomplete-groups-demo" />
+
+`Group` and `GroupLabel` name a set of suggestions, and `Separator` divides them. Filtering hides groups with no match. `Status` shows how many suggestions match, or "Searching…" while results load. Pass children to change the wording. `ItemIcon` keeps an icon out of the suggestion's name.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/autocomplete.tsx" />

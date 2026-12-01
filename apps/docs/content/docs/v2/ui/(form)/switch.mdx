@@ -1,0 +1,55 @@
+---
+title: Switch
+description: Turn a setting on or off.
+---
+
+<ComponentPreview name="v2-switch-demo" />
+
+Switch in v2 uses [UI SDK](https://ui-sdk.dev) for the pressed state, keyboard, and form value. CoreUI supplies the track and thumb.
+
+## Installation
+
+<V2Installation name="switch" />
+
+Wrap the switch and its text in a label. The label names the setting and stays the same in both states. Space turns it on or off. Enter does not.
+
+## Usage
+
+```tsx
+import * as Switch from '@/components/ui/switch';
+
+<label className="flex items-center gap-2">
+  <Switch.Root defaultChecked />
+  Weekly digest
+</label>
+```
+
+Wrap the switch and its text in a label, so the text names it and pressing the text toggles it. Use a switch for a setting that takes effect at once; for a choice that's submitted later, use a [Checkbox](/docs/v2/ui/checkbox).
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="v2-switch-disabled-demo" />
+
+### With Label
+
+<ComponentPreview name="v2-switch-with-label-demo" />
+
+### With Advanced Label
+
+<ComponentPreview name="v2-switch-with-advanced-label-demo" />
+
+## Keyboard
+
+Space turns it on or off. Enter submits its form and never toggles it.
+
+## State and forms
+
+Use `defaultChecked`, or `checked` with `onCheckedChange(checked, details)` to control it. `details.cancel()` keeps it as it was, like when a save fails. Give it a `name` to submit with a form; it sends `value`, `"on"` by default, while checked. `disabled` stops changes and leaves it out of the form, and `readOnly` keeps it focusable and submitted.
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/switch.tsx" />

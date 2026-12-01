@@ -1,0 +1,68 @@
+---
+title: Drawer
+description: Slide a panel in from the edge of the page.
+---
+
+<ComponentPreview name="v2-drawer-demo" />
+
+Drawer in v2 uses [UI SDK](https://ui-sdk.dev) for the sheet, drag, and dismissal. CoreUI supplies the panel and the button.
+
+## Installation
+
+<V2Installation name="drawer" />
+
+Give the drawer a title. The title names it. `side` chooses the edge. Escape, a close button, a press on the dimmed page, or a drag toward the edge closes it and returns focus to the trigger.
+
+Put a `Description` under the title. The drawer is described by it, so screen readers read it when the drawer opens.
+
+## Usage
+
+```tsx
+import * as Drawer from '@/components/ui/drawer';
+
+<Drawer.Root side="right">
+  <Drawer.Trigger>Filters</Drawer.Trigger>
+  <Drawer.Backdrop />
+  <Drawer.Content>
+    <Drawer.Title>Filters</Drawer.Title>
+    <Drawer.Description>Narrow down the results.</Drawer.Description>
+    <Drawer.Close>Done</Drawer.Close>
+  </Drawer.Content>
+</Drawer.Root>
+```
+
+`side` chooses the edge: `"left"` or `"right"`, or `"start"` and `"end"` to follow the writing direction. The content is a full-height panel that adds a border on the side facing the page.
+
+## Examples
+
+### Start Side
+
+<ComponentPreview name="v2-drawer-start-side-demo" />
+
+`side="start"` opens the drawer from the start edge: the left in left-to-right languages.
+
+## Focus and dismissal
+
+A drawer is a dialog: opening moves focus inside, Tab stays inside while it's open, and closing returns focus to the trigger. Escape, a close button, a press on the backdrop, or a drag toward its edge closes it.
+
+Set `dismissible={false}` while a form inside has unsaved changes, and use `onDismissAttempt` to ask first. Pass `action` to `Close` to keep the drawer open while a promise runs, like saving.
+
+## Controlled
+
+Use `open` with `onOpenChange(open, details)`, or create a controller with `createDrawerController()` and pass it to `Root` to open and close the drawer from elsewhere in the page.
+
+## Trigger and close buttons
+
+`Trigger` takes [Button](/docs/v2/ui/button)'s `variant`, `mode`, and `size`, and defaults to a medium neutral stroke button. `Close` defaults to a medium neutral stroke button.
+
+```tsx
+<Drawer.Trigger variant="primary" mode="filled">
+  New contact
+</Drawer.Trigger>
+```
+
+## Data attributes
+
+Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
+
+<DataAttributes src="@coreui/ui/src/drawer.tsx" />
