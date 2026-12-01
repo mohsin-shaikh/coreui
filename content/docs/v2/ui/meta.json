@@ -4,6 +4,8 @@
   "pages": [
     "---Actions---",
     "...(actions)",
+    "---Date & Time---",
+    "...(date-time)",
     "---Displaying Data---",
     "...(displaying-data)",
     "---Feedback---",

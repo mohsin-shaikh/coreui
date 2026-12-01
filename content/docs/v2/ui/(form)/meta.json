@@ -1,12 +1,9 @@
 {
   "pages": [
     "autocomplete",
-    "calendar",
     "checkbox",
     "color-picker",
     "combobox",
-    "date-input",
-    "date-picker",
     "digit-input",
     "field",
     "file-input",
@@ -22,7 +19,6 @@
     "slider",
     "switch",
     "textarea",
-    "time-input",
     "token-input",
     "trigger-menu"
   ]
