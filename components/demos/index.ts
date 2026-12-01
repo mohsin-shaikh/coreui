@@ -574,6 +574,8 @@ import V2TimeInputDemo, { code as v2TimeInputDemoCode } from './v2/time-input-de
 import V2ColorPickerDemo, { code as v2ColorPickerDemoCode } from './v2/color-picker-demo';
 import V2NavigationMenuDemo, { code as v2NavigationMenuDemoCode } from './v2/navigation-menu-demo';
 import V2CarouselDemo, { code as v2CarouselDemoCode } from './v2/carousel-demo';
+import V2PreferencesDemo, { code as v2PreferencesDemoCode } from './v2/preferences-demo';
+import V2TreeDemo, { code as v2TreeDemoCode } from './v2/tree-demo';
 import V2DatePickerDemo, { code as v2DatePickerDemoCode } from './v2/date-picker-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
@@ -1622,6 +1624,14 @@ export const Index: Record<
   'v2-date-picker-demo': {
     component: V2DatePickerDemo,
     code: v2DatePickerDemoCode,
+  },
+  'v2-tree-demo': {
+    component: V2TreeDemo,
+    code: v2TreeDemoCode,
+  },
+  'v2-preferences-demo': {
+    component: V2PreferencesDemo,
+    code: v2PreferencesDemoCode,
   },
   'v2-carousel-demo': {
     component: V2CarouselDemo,

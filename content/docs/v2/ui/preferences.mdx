@@ -1,0 +1,124 @@
+---
+title: Preferences
+description: Save user choices and apply them through scoped data attributes.
+---
+
+<ComponentPreview name="v2-preferences-demo" />
+
+Choose a list or grid layout and comfortable or compact spacing, then reload to restore your choices. Reset preferences saves the defaults. The demo changes only its own file preview and uses dedicated browser storage keys.
+
+Preferences wraps the **experimental** [UI SDK Preferences API](https://ui-sdk.dev/docs/react/components/preferences) in the installed beta release. It applies data attributes before hydration and keeps React consumers in sync. CoreUI adds a scope class and an optional styled Panel. The experimental API may change.
+
+## Installation
+
+<Steps>
+  <Step>
+    ### Install the following dependencies:
+
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab value="npm">
+        ```bash
+        npm install @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="pnpm">
+        ```bash
+        pnpm add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+      <Tab value="yarn">
+        ```bash
+        yarn add @ui-sdk/react @ui-sdk/core
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+
+    ```css
+    @layer ui-sdk;
+    ```
+  </Step>
+  <Step>
+    ### Create a `preferences.tsx` file and paste the following code into it.
+
+    <ComponentSource src="components/ui/v2/preferences.tsx" title="components/ui/v2/preferences.tsx" />
+  </Step>
+  <Step>
+    ### Check the import paths to ensure they match your project setup.
+  </Step>
+</Steps>
+
+## Usage
+
+Define preferences in client code and pass stable instances to Root:
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import * as Preferences from '@/components/ui/v2/preferences';
+
+function FileView({ children }: { children: React.ReactNode }) {
+  const [view] = useState(() => Preferences.createPreference({
+    values: ['list', 'grid'] as const,
+    defaultValue: 'list',
+    attribute: 'data-view',
+    storage: Preferences.createLocalStorage('my-app-file-view'),
+  }));
+
+  return <Preferences.Root preferences={[view]}>
+    <Preferences.Panel>{children}</Preferences.Panel>
+  </Preferences.Root>;
+}
+```
+
+Root renders a div with `display: contents`, applies each local preference's data attribute, and supplies `group/preferences` for descendant selectors. It adds no layout box. Panel is an optional styled section and forwards normal section props and its ref.
+
+The wrapper re-exports the SDK's preference factories and storage helpers. These foundation utilities are public exports of `@ui-sdk/core`; this SDK release has no separate preferences or storage entry point.
+
+## Read and change a preference
+
+`usePreference(preference)` reads the state and subscribes to changes. A plain preference returns `{ value }`; a color scheme also includes `system` and `resolved`.
+
+```tsx
+const { value } = Preferences.usePreference(view);
+view.set('grid');
+```
+
+`set` returns whether the value changed. `onValueChange(value, details)` can call `details.cancel()` to refuse it. Pass an interaction's `reason` and native `event` when available; the demo forwards change details from V2 Segmented Control. Controllers and agents therefore update the saved preferences through the same callbacks as pointer and keyboard controls.
+
+Preferences itself is a state scope, not an interactive widget. Name the controls that edit it; the demo uses labeled Segmented Controls and a Reset button.
+
+## Style from attributes
+
+```tsx
+<Preferences.Root preferences={[view]}>
+  <ul className="grid grid-cols-1 group-data-[view=grid]/preferences:sm:grid-cols-2">
+    <li>Product roadmap.pdf</li>
+  </ul>
+</Preferences.Root>
+```
+
+A preference's `attribute` must begin with `data-`. Style descendants from it so saved layout can apply before React updates. The demo uses separate attributes for layout and density. Use different attributes/storage keys for independent choices, and share a preference instance when consumers should stay in sync.
+
+## Persistence and reset
+
+`createLocalStorage(key)` persists between visits. `createSessionStorage(key)` lasts for the tab's session. `createCookieStorage` can read a request's Cookie header for server rendering. Without storage, a preference lives in memory. Invalid saved values are ignored in favor of the default.
+
+Reset by setting the documented defaults, as the demo does, or remove the saved storage value. Changes synchronize across mounted consumers using the same preference or storage key. Browser storage may be unavailable; first-paint behavior and persistence across an actual reload remain manual browser checks.
+
+## Global scope and color scheme
+
+`global: true` puts a preference's attribute on `<html>`. Mount one Root to apply that global instance, and give `<html>` `suppressHydrationWarning` when the startup script can change it. The demo uses local scopes so it does not alter the documentation site's theme.
+
+`createColorScheme()` supports `"light"`, `"dark"`, and `"system"`. Its state resolves the system choice and follows the browser's preference while subscribed. Apply CSS to its `data-color-scheme` attribute; do not add a second global color scheme manager to an app that already has one.
+
+## Server rendering and hydration
+
+Preferences is experimental in the installed SDK. On the server, Root renders defaults and an inline startup script that reads saved local/session values before paint. `usePreference` starts from `initialState` for hydration, then catches up to the stored state. When a Content Security Policy requires it, pass `nonce` to Root.
+
+Preferences contain functions and must be created/passed in client modules. Keep their instances stable. For request-specific cookie preferences, create an instance per request rather than sharing user state in a server module. See the [SDK server rendering guide](https://ui-sdk.dev/docs/react/server-rendering).
+
+Root forwards SDK props, including `preferences`, `nonce`, `style`, `className`, and refs. It preserves the SDK's display-contents behavior. `Panel` forwards native section props. `usePreference`, `createPreference`, `createColorScheme`, `createLocalStorage`, `createSessionStorage`, `createCookieStorage`, `Preference`, `PreferenceLike`, `PreferenceOptions`, and `ColorSchemeValue` are re-exported.
