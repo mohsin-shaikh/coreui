@@ -1,0 +1,75 @@
+---
+title: Migrating from v1
+description: What changes when you move a component from v1 to v2.
+icon: ArrowRightLeft
+---
+
+v1 and v2 can live in the same project. v2 files go in `components/ui/v2`, so you can move one component at a time and leave the rest on v1.
+
+## What changed
+
+| | v1 | v2 |
+| --- | --- | --- |
+| Behavior | Radix UI, react-day-picker, react-aria-components, sonner | [UI SDK](https://ui-sdk.dev) for every component |
+| Files | `components/ui/*.tsx` | `components/ui/v2/*.tsx` |
+| Utilities | `cn`, `tv`, `recursiveCloneChildren`, `Polymorphic` | `cn` only |
+| Styling hooks | Variant props such as `variant`, `mode`, and `size` | `className` plus `data-slot` and state attributes |
+| Custom elements | `asChild` | `render` |
+| Styles | `styles/coreui.css` | The same file, plus `@layer ui-sdk;` above Tailwind |
+
+The design tokens didn't change. Colors, typography, shadows, and dark mode come from the same `coreui.css`, so v1 and v2 components look the same side by side.
+
+## Steps
+
+<Steps>
+  <Step>
+    ### Add UI SDK and the cascade layer
+
+    Install `@ui-sdk/react` and `@ui-sdk/core`, then put `@layer ui-sdk;` on the first line of your global stylesheet. The [installation guide](/docs/v2/installation) shows both.
+  </Step>
+  <Step>
+    ### Copy the v2 component
+
+    Each component page lists the packages it needs and any other v2 components it builds on.
+  </Step>
+  <Step>
+    ### Update the imports
+
+    ```tsx
+    import * as Button from '@/components/ui/button'; // [!code --]
+    import * as Button from '@/components/ui/v2/button'; // [!code ++]
+    ```
+  </Step>
+  <Step>
+    ### Replace variant props with classes
+
+    v2 components ship one default look. Where v1 took a prop, pass classes or target the component's data attributes. Each page has a **Data attributes** section listing them.
+
+    ```tsx
+    <Button.Root variant="neutral" mode="stroke">Cancel</Button.Root> // [!code --]
+    <Button.Root className="bg-bg-white-0 text-text-sub-600 ring-1 ring-inset ring-stroke-soft-200 hover:bg-bg-weak-50">Cancel</Button.Root> // [!code ++]
+    ```
+  </Step>
+  <Step>
+    ### Remove what you no longer use
+
+    Once nothing imports a v1 file, delete it. When no v1 component is left, you can also remove `tv`, `recursiveCloneChildren`, `Polymorphic`, and the Radix packages.
+  </Step>
+</Steps>
+
+## Renamed components
+
+| v1 | v2 |
+| --- | --- |
+| [Modal](/docs/v1/ui/modal) | [Dialog](/docs/v2/ui/dialog) and [Alert Dialog](/docs/v2/ui/alert-dialog) |
+| [Datepicker](/docs/v1/ui/datepicker) | [Calendar](/docs/v2/ui/calendar) and [Date Picker](/docs/v2/ui/date-picker) |
+| [Command Menu](/docs/v1/ui/command-menu) | [Command](/docs/v2/ui/command) |
+| [File Upload](/docs/v1/ui/file-upload) | [File Input](/docs/v2/ui/file-input) |
+| [Tab Menu](/docs/v1/ui/tab-menu-horizontal) | [Tabs](/docs/v2/ui/tabs) |
+| [Toast](/docs/v1/ui/toast) and [Notification](/docs/v1/ui/notification) | [Toast](/docs/v2/ui/toast) |
+
+Components with the same name in both versions, such as Checkbox, Select, and Slider, keep their names in v2.
+
+## Not in v2 yet
+
+Alert, Badge, Banner, Breadcrumb, Kbd, Link Button, Status Badge, the steppers, Table, and Tag are still v1 only. Keep using them from v1 alongside your v2 components.

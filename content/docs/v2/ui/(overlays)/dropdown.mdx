@@ -9,44 +9,21 @@ Dropdown in v2 uses [UI SDK](https://ui-sdk.dev) for the menu, arrow keys, and d
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
+<V2Installation name="dropdown" />
 
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+## Usage
 
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `dropdown.tsx` file and paste the following code into it.
+```tsx
+import * as Dropdown from '@/components/ui/v2/dropdown';
 
-    <ComponentSource src="components/ui/v2/dropdown.tsx" title="components/ui/v2/dropdown.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<Dropdown.Root onAction={(value) => console.log(value)}>
+  <Dropdown.Trigger>Options</Dropdown.Trigger>
+  <Dropdown.Content>
+    <Dropdown.Item value="rename">Rename</Dropdown.Item>
+    <Dropdown.Item value="duplicate">Duplicate</Dropdown.Item>
+  </Dropdown.Content>
+</Dropdown.Root>
+```
 
 Give each item a `value`. Choosing an item closes the menu. Arrow keys move through the items. Escape closes the menu and returns focus to the button.
 

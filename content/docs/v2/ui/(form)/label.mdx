@@ -9,44 +9,7 @@ Label in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/label) to nam
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `label.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/label.tsx" title="components/ui/v2/label.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="label" />
 
 ## Usage
 
@@ -68,3 +31,7 @@ Point `htmlFor` at the control's `id`, using `useId` when the same form can appe
 Set `disabled` on `Root` to dim the label and its helper parts. This is a styling flag: also disable the associated control to prevent focus or changes. The demo's Account ID field does both. Enabled labels omit `aria-disabled`.
 
 `Root` supports refs, `render`, and state-based classes. `Asterisk` and `Sub` accept native span props and refs. When using UI SDK's Field component for descriptions and validation messages, use its `FieldLabel` part so those relationships remain connected.
+
+## Data attributes
+
+`Label.Root` renders `[data-slot="label"]` and has no state attributes. When `disabled` is set it gets `aria-disabled="true"`, and `Asterisk` and `Sub` read that through the `group/label` class, so style the disabled state with `aria-disabled:` on the root or `group-aria-disabled/label:` on its parts.

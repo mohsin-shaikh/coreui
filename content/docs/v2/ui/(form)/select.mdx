@@ -9,44 +9,24 @@ Select in v2 uses [UI SDK](https://ui-sdk.dev) to open the list, move through it
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
+<V2Installation name="select" />
 
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
+## Usage
 
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `select.tsx` file and paste the following code into it.
+```tsx
+import * as Select from '@/components/ui/v2/select';
 
-    <ComponentSource src="components/ui/v2/select.tsx" title="components/ui/v2/select.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<Select.Root placeholder="Select a fruit">
+  <Select.Label>Fruit</Select.Label>
+  <Select.Trigger>
+    <Select.Value />
+  </Select.Trigger>
+  <Select.Content>
+    <Select.Item value="apple">Apple</Select.Item>
+    <Select.Item value="banana">Banana</Select.Item>
+  </Select.Content>
+</Select.Root>
+```
 
 The trigger opens the list. Arrow keys move through the options, and Enter chooses one. Type the first letters of an option to jump to it. Escape closes the list and returns focus to the trigger.
 

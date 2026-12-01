@@ -4,6 +4,109 @@ description: Get started with CoreUI v2
 icon: Zap
 ---
 
-v2 is the next version of the CoreUI docs. Components here use [UI SDK](https://ui-sdk.dev) for behavior, and CoreUI for the look.
+v2 rebuilds CoreUI on [UI SDK](https://ui-sdk.dev). UI SDK handles behavior: state, keyboard, focus, ARIA, and form values. CoreUI supplies the look. You copy each component into your project and own the code.
 
-[Tabs](/docs/v2/ui/tabs), [Select](/docs/v2/ui/select), [Switch](/docs/v2/ui/switch), [Checkbox](/docs/v2/ui/checkbox), [Radio](/docs/v2/ui/radio), [Slider](/docs/v2/ui/slider), [Input](/docs/v2/ui/input), [Textarea](/docs/v2/ui/textarea), [Tooltip](/docs/v2/ui/tooltip), [Popover](/docs/v2/ui/popover), [Dialog](/docs/v2/ui/dialog), [Dropdown](/docs/v2/ui/dropdown), [Drawer](/docs/v2/ui/drawer), [Accordion](/docs/v2/ui/accordion), [Button](/docs/v2/ui/button), [Button Group](/docs/v2/ui/button-group), [Segmented Control](/docs/v2/ui/segmented-control), [Digit Input](/docs/v2/ui/digit-input), [Progress Bar](/docs/v2/ui/progress-bar), [Pagination](/docs/v2/ui/pagination), [Progress Circle](/docs/v2/ui/progress-circle), [Avatar](/docs/v2/ui/avatar), [Rating](/docs/v2/ui/rating), [Divider](/docs/v2/ui/divider), [Collapsible](/docs/v2/ui/collapsible), [Label](/docs/v2/ui/label), [Field](/docs/v2/ui/field), [Number Input](/docs/v2/ui/number-input), [Password Input](/docs/v2/ui/password-input), [Toggle](/docs/v2/ui/toggle), [Scroll Area](/docs/v2/ui/scroll-area), [Toolbar](/docs/v2/ui/toolbar), [Alert Dialog](/docs/v2/ui/alert-dialog), [Listbox](/docs/v2/ui/listbox), [Autocomplete](/docs/v2/ui/autocomplete), [Combobox](/docs/v2/ui/combobox), [Command](/docs/v2/ui/command), [Hover Card](/docs/v2/ui/hover-card), [Menubar](/docs/v2/ui/menubar), [Meter](/docs/v2/ui/meter), [Timeline](/docs/v2/ui/timeline), [Resizable](/docs/v2/ui/resizable), [File Input](/docs/v2/ui/file-input), [Toast](/docs/v2/ui/toast), [Calendar](/docs/v2/ui/calendar), [Date Input](/docs/v2/ui/date-input), [Time Input](/docs/v2/ui/time-input), [Date Picker](/docs/v2/ui/date-picker), [Color Picker](/docs/v2/ui/color-picker), [Carousel](/docs/v2/ui/carousel), [Navigation Menu](/docs/v2/ui/navigation-menu), [Tree](/docs/v2/ui/tree), [Preferences](/docs/v2/ui/preferences), [Token Input](/docs/v2/ui/token-input), [Trigger Menu](/docs/v2/ui/trigger-menu), [Image Cropper](/docs/v2/ui/image-cropper), and [Waterfall](/docs/v2/ui/waterfall) are the first components. The current component set is still documented in [v1](/docs/v1/introduction).
+Start with [Installation](/docs/v2/installation). If you already use v1, read [Migrating from v1](/docs/v2/migrating-from-v1).
+
+<Callout title="v2 is in beta">
+  Component APIs may still change before the stable release. v1 stays available at [/docs/v1](/docs/v1/introduction).
+</Callout>
+
+## Components
+
+### Actions
+
+<Cards>
+  <Card title="Button" href="/docs/v2/ui/button" description="Run an action from a primary button." />
+  <Card title="Button Group" href="/docs/v2/ui/button-group" description="Choose one view from a joined row of buttons." />
+  <Card title="Toggle" href="/docs/v2/ui/toggle" description="Keep buttons pressed individually or in groups with keyboard navigation." />
+  <Card title="Toolbar" href="/docs/v2/ui/toolbar" description="Group actions, toggles, links, and fields in one keyboard focus order." />
+</Cards>
+
+### Date & Time
+
+<Cards>
+  <Card title="Calendar" href="/docs/v2/ui/calendar" description="Choose a date, multiple dates, or a range from an accessible month grid." />
+  <Card title="Date Input" href="/docs/v2/ui/date-input" description="Enter dates in locale-ordered segments, with keyboard stepping and native forms." />
+  <Card title="Date Picker" href="/docs/v2/ui/date-picker" description="Type a date or choose from a calendar, with range selection and forms." />
+  <Card title="Time Input" href="/docs/v2/ui/time-input" description="Enter a time in accessible segments, with 12-hour or 24-hour clocks and form validation." />
+</Cards>
+
+### Displaying Data
+
+<Cards>
+  <Card title="Avatar" href="/docs/v2/ui/avatar" description="Display a person or team image with initials or an icon as a fallback." />
+  <Card title="Carousel" href="/docs/v2/ui/carousel" description="Page through slides with native scrolling, keyboard controls, and optional rotation." />
+  <Card title="Divider" href="/docs/v2/ui/divider" description="Separate content groups with horizontal, vertical, or decorative lines." />
+  <Card title="Meter" href="/docs/v2/ui/meter" description="Display a measurement within a known range, with a label and formatted value." />
+  <Card title="Progress Bar" href="/docs/v2/ui/progress-bar" description="Display task progress with a label, percentage, or indeterminate state." />
+  <Card title="Progress Circle" href="/docs/v2/ui/progress-circle" description="Display task progress as a circular ring with a centered value." />
+  <Card title="Rating" href="/docs/v2/ui/rating" description="Choose a star rating or display a read-only average." />
+  <Card title="Timeline" href="/docs/v2/ui/timeline" description="Display dated events with status markers and keyboard navigation." />
+  <Card title="Tree" href="/docs/v2/ui/tree" description="Browse a hierarchy with expandable branches, selection, and optional checkboxes." />
+  <Card title="Waterfall" href="/docs/v2/ui/waterfall" description="Inspect nested spans on a shared, keyboard-accessible time axis." />
+</Cards>
+
+### Feedback
+
+<Cards>
+  <Card title="Toast" href="/docs/v2/ui/toast" description="Notifications with actions, timed dismissal, and keyboard access." />
+  <Card title="Tooltip" href="/docs/v2/ui/tooltip" description="Show a short hint on hover or focus." />
+</Cards>
+
+### Form
+
+<Cards>
+  <Card title="Autocomplete" href="/docs/v2/ui/autocomplete" description="Suggest text while typing and allow values beyond the suggestions." />
+  <Card title="Checkbox" href="/docs/v2/ui/checkbox" description="Choose or clear an option." />
+  <Card title="Color Picker" href="/docs/v2/ui/color-picker" description="Choose a color using an area, channel sliders, text input, and presets." />
+  <Card title="Combobox" href="/docs/v2/ui/combobox" description="Search options and choose one or several values." />
+  <Card title="Digit Input" href="/docs/v2/ui/digit-input" description="Enter a verification code in individual digit boxes." />
+  <Card title="Field" href="/docs/v2/ui/field" description="Connect form controls to labels, descriptions, and validation errors." />
+  <Card title="File Input" href="/docs/v2/ui/file-input" description="Choose, drop, or paste files with validation and a removable file list." />
+  <Card title="Image Cropper" href="/docs/v2/ui/image-cropper" description="Choose and export a region of an image with keyboard and pointer controls." />
+  <Card title="Input" href="/docs/v2/ui/input" description="Enter a short piece of text." />
+  <Card title="Label" href="/docs/v2/ui/label" description="Name form controls and focus or toggle them by pressing their labels." />
+  <Card title="Listbox" href="/docs/v2/ui/listbox" description="Choose one or several options from an always-visible list." />
+  <Card title="Number Input" href="/docs/v2/ui/number-input" description="Enter numeric values with step buttons, keyboard controls, and locale formatting." />
+  <Card title="Password Input" href="/docs/v2/ui/password-input" description="Enter passwords with an accessible visibility toggle and native form behavior." />
+  <Card title="Preferences" href="/docs/v2/ui/preferences" description="Save user choices and apply them through scoped data attributes." />
+  <Card title="Radio" href="/docs/v2/ui/radio" description="Choose one option from a short list." />
+  <Card title="Select" href="/docs/v2/ui/select" description="Choose one value from a popup list." />
+  <Card title="Slider" href="/docs/v2/ui/slider" description="Adjust a number along a track." />
+  <Card title="Switch" href="/docs/v2/ui/switch" description="Turn a setting on or off." />
+  <Card title="Textarea" href="/docs/v2/ui/textarea" description="Enter more than one line of text." />
+  <Card title="Token Input" href="/docs/v2/ui/token-input" description="Edit text and atomic tokens in a multiline message field." />
+  <Card title="Trigger Menu" href="/docs/v2/ui/trigger-menu" description="Suggest mentions and commands at the text caret." />
+</Cards>
+
+### Layout
+
+<Cards>
+  <Card title="Accordion" href="/docs/v2/ui/accordion" description="Show and hide sections of content from their headings." />
+  <Card title="Collapsible" href="/docs/v2/ui/collapsible" description="Expand a single panel with keyboard support and optional preserved content." />
+  <Card title="Resizable" href="/docs/v2/ui/resizable" description="Resize split panels with pointer and keyboard controls." />
+  <Card title="Scroll Area" href="/docs/v2/ui/scroll-area" description="Scroll content vertically or horizontally with styled scrollbars and native browser behavior." />
+  <Card title="Segmented Control" href="/docs/v2/ui/segmented-control" description="Choose one option from a compact row with a sliding background." />
+  <Card title="Tabs" href="/docs/v2/ui/tabs" description="Switch between related panels, with one tab selected at a time." />
+</Cards>
+
+### Navigation
+
+<Cards>
+  <Card title="Menubar" href="/docs/v2/ui/menubar" description="Navigate application menus with one tab stop, arrow keys, and nested choices." />
+  <Card title="Navigation Menu" href="/docs/v2/ui/navigation-menu" description="Site navigation with disclosure panels, native links, and keyboard access." />
+  <Card title="Pagination" href="/docs/v2/ui/pagination" description="Move between result pages with numbered links and navigation controls." />
+</Cards>
+
+### Overlays
+
+<Cards>
+  <Card title="Alert Dialog" href="/docs/v2/ui/alert-dialog" description="Ask for confirmation with clear choices, focus management, and optional async actions." />
+  <Card title="Command" href="/docs/v2/ui/command" description="Search commands, run actions, and navigate nested command pages." />
+  <Card title="Dialog" href="/docs/v2/ui/dialog" description="Open a task over the page." />
+  <Card title="Drawer" href="/docs/v2/ui/drawer" description="Slide a panel in from the edge of the page." />
+  <Card title="Dropdown" href="/docs/v2/ui/dropdown" description="Choose an action from a button." />
+  <Card title="Hover Card" href="/docs/v2/ui/hover-card" description="Preview a link on hover or keyboard focus while preserving navigation." />
+  <Card title="Popover" href="/docs/v2/ui/popover" description="Open a small panel beside a button." />
+</Cards>

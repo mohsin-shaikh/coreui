@@ -11,44 +11,7 @@ Meter in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/meter) for ra
 
 ## Installation
 
-<Steps>
-  <Step>
-    ### Install the following dependencies:
-
-    <Tabs items={['npm', 'pnpm', 'yarn']}>
-      <Tab value="npm">
-        ```bash
-        npm install @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="pnpm">
-        ```bash
-        pnpm add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-      <Tab value="yarn">
-        ```bash
-        yarn add @ui-sdk/react @ui-sdk/core
-        ```
-      </Tab>
-    </Tabs>
-  </Step>
-  <Step>
-    ### Declare the UI SDK cascade layer at the top of your global stylesheet, above Tailwind.
-
-    ```css
-    @layer ui-sdk;
-    ```
-  </Step>
-  <Step>
-    ### Create a `meter.tsx` file and paste the following code into it.
-
-    <ComponentSource src="components/ui/v2/meter.tsx" title="components/ui/v2/meter.tsx" />
-  </Step>
-  <Step>
-    ### Check the import paths to ensure they match your project setup.
-  </Step>
-</Steps>
+<V2Installation name="meter" />
 
 ## Usage
 
@@ -102,3 +65,17 @@ Root accepts `color="blue"`, `red`, `orange`, or `green`; blue is the default. C
 All five parts forward refs, `render`, and state-based classes and styles. Every part exposes `value` and `percent`, while Value adds formatted `text`. The SDK supplies `--meter-value` on Root and the indicator's width. The fill transitions on changes and respects reduced motion. Direction inherits from the page, including right-to-left layouts.
 
 Meters are readable in agent snapshots and expose no editing actions. An agent changes a reading through the application control responsible for it, such as the Slider in the demo.
+
+## Data attributes
+
+Meter has no state attributes. Each part has a `data-slot` you can target, and the reading lives in CSS.
+
+| Part | Selector |
+| --- | --- |
+| `Meter.Root` | `[data-slot="meter"]` |
+| `Meter.Label` | `[data-slot="meter-label"]` |
+| `Meter.Value` | `[data-slot="meter-value"]` |
+| `Meter.Track` | `[data-slot="meter-track"]` |
+| `Meter.Indicator` | `[data-slot="meter-indicator"]` |
+
+`Meter.Root` sets `--meter-value` to the reading's position between `min` and `max`, as a percentage like `40%`. Use it to place other content beside the reading.
