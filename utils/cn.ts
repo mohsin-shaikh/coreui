@@ -1,7 +1,6 @@
-import clsx, { type ClassValue } from 'clsx';
-import { extendTailwindMerge } from 'tailwind-merge';
+import { createCn } from 'cn/config';
 
-export { type ClassValue } from 'clsx';
+export { type ClassValue } from 'cn';
 
 // CoreUI Typography Classes - Dynamic Pattern Matching
 
@@ -48,11 +47,4 @@ export const twMergeConfig = {
   },
 };
 
-const customTwMerge = extendTailwindMerge(twMergeConfig);
-
-/**
- * Utilizes `clsx` with `tailwind-merge`, use in cases of possible class conflicts.
- */
-export function cn(...classes: ClassValue[]) {
-  return customTwMerge(clsx(...classes));
-}
+export const cn = createCn(twMergeConfig);
