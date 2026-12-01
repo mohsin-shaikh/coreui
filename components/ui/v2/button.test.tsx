@@ -1,10 +1,20 @@
+import { useState } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createAgent } from '@ui-sdk/react/agent';
 import { expect, test } from 'vitest';
 
-import ButtonDemo from '@/components/demos/v2/button-demo';
 import * as V2Button from '@/components/ui/v2/button';
+
+function Counter() {
+  const [pressed, setPressed] = useState(0);
+  return (
+    <>
+      <V2Button.Root onClick={() => setPressed((count) => count + 1)}>Button</V2Button.Root>
+      <p>{pressed === 0 ? 'Ready' : `Pressed ${pressed}`}</p>
+    </>
+  );
+}
 
 function button() {
   return screen.getByRole('button', { name: 'Button' });
@@ -12,7 +22,7 @@ function button() {
 
 test('clicking the button records the press', async () => {
   const user = userEvent.setup();
-  render(<ButtonDemo />);
+  render(<Counter />);
 
   expect(screen.getByText('Ready')).toBeTruthy();
 
@@ -22,7 +32,7 @@ test('clicking the button records the press', async () => {
 
 test('an agent can press the button', async () => {
   const agent = createAgent();
-  render(<ButtonDemo />);
+  render(<Counter />);
 
   const components = agent
     .snapshot()

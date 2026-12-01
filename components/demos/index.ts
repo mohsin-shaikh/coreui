@@ -545,7 +545,16 @@ import V2CheckboxGroupDemo, { code as v2CheckboxGroupDemoCode } from './v2/check
 import V2DrawerDemo, { code as v2DrawerDemoCode } from './v2/drawer-demo';
 import V2AccordionDemo, { code as v2AccordionDemoCode } from './v2/accordion-demo';
 import V2ButtonDemo, { code as v2ButtonDemoCode } from './v2/button-demo';
-import V2ButtonVariantsDemo, { code as v2ButtonVariantsDemoCode } from './v2/button-variants-demo';
+import V2ButtonCompositionDemo, { code as v2ButtonCompositionDemoCode } from './v2/button-composition-demo';
+import V2ButtonRetryDemo, { code as v2ButtonRetryDemoCode } from './v2/button-retry-demo';
+import V2ButtonLinkDemo, { code as v2ButtonLinkDemoCode } from './v2/button-link-demo';
+import V2ButtonFullWidthDemo, { code as v2ButtonFullWidthDemoCode } from './v2/button-full-width-demo';
+import V2ButtonWithIconDemo, { code as v2ButtonWithIconDemoCode } from './v2/button-with-icon-demo';
+import V2ButtonDisabledDemo, { code as v2ButtonDisabledDemoCode } from './v2/button-disabled-demo';
+import V2ButtonSizeDemo, { code as v2ButtonSizeDemoCode } from './v2/button-size-demo';
+import V2ButtonErrorDemo, { code as v2ButtonErrorDemoCode } from './v2/button-error-demo';
+import V2ButtonNeutralDemo, { code as v2ButtonNeutralDemoCode } from './v2/button-neutral-demo';
+import V2ButtonPrimaryDemo, { code as v2ButtonPrimaryDemoCode } from './v2/button-primary-demo';
 import V2ButtonPendingDemo, { code as v2ButtonPendingDemoCode } from './v2/button-pending-demo';
 import V2ButtonGroupDemo, { code as v2ButtonGroupDemoCode } from './v2/button-group-demo';
 import V2SegmentedControlDemo, { code as v2SegmentedControlDemoCode } from './v2/segmented-control-demo';
@@ -1617,9 +1626,45 @@ export const Index: Record<
     component: V2ButtonDemo,
     code: v2ButtonDemoCode,
   },
-  'v2-button-variants-demo': {
-    component: V2ButtonVariantsDemo,
-    code: v2ButtonVariantsDemoCode,
+  'v2-button-composition-demo': {
+    component: V2ButtonCompositionDemo,
+    code: v2ButtonCompositionDemoCode,
+  },
+  'v2-button-retry-demo': {
+    component: V2ButtonRetryDemo,
+    code: v2ButtonRetryDemoCode,
+  },
+  'v2-button-link-demo': {
+    component: V2ButtonLinkDemo,
+    code: v2ButtonLinkDemoCode,
+  },
+  'v2-button-full-width-demo': {
+    component: V2ButtonFullWidthDemo,
+    code: v2ButtonFullWidthDemoCode,
+  },
+  'v2-button-with-icon-demo': {
+    component: V2ButtonWithIconDemo,
+    code: v2ButtonWithIconDemoCode,
+  },
+  'v2-button-disabled-demo': {
+    component: V2ButtonDisabledDemo,
+    code: v2ButtonDisabledDemoCode,
+  },
+  'v2-button-size-demo': {
+    component: V2ButtonSizeDemo,
+    code: v2ButtonSizeDemoCode,
+  },
+  'v2-button-error-demo': {
+    component: V2ButtonErrorDemo,
+    code: v2ButtonErrorDemoCode,
+  },
+  'v2-button-neutral-demo': {
+    component: V2ButtonNeutralDemo,
+    code: v2ButtonNeutralDemoCode,
+  },
+  'v2-button-primary-demo': {
+    component: V2ButtonPrimaryDemo,
+    code: v2ButtonPrimaryDemoCode,
   },
   'v2-button-pending-demo': {
     component: V2ButtonPendingDemo,

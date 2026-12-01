@@ -1,11 +1,11 @@
 ---
 title: Button
-description: Run an action, in any of CoreUI's button looks.
+description: Renders a button or an element styled to resemble a button.
 ---
 
 <ComponentPreview name="v2-button-demo" />
 
-Button in v2 uses [UI SDK](https://ui-sdk.dev) for the press, the pending state, and keeping a disabled button reachable. CoreUI supplies the variants, modes, and sizes.
+Button in v2 uses [UI SDK](https://ui-sdk.dev) for the press, the pending state, and keeping a disabled button reachable. CoreUI supplies the variants, modes, and sizes, the same looks as v1.
 
 ## Installation
 
@@ -15,86 +15,96 @@ Button in v2 uses [UI SDK](https://ui-sdk.dev) for the press, the pending state,
 
 ```tsx
 import * as Button from '@/components/ui/v2/button';
-import { RiAddLine } from '@remixicon/react';
 
-<Button.Root>
-  <Button.Icon>
-    <RiAddLine />
-  </Button.Icon>
-  New project
-</Button.Root>
-```
-
-`Root` renders a native `button` with `type="button"` unless you pass another `type`. `Icon` sizes a decorative icon to sit beside the text. A button with only an icon needs an `aria-label`.
-
-## Variants, modes, and sizes
-
-<ComponentPreview name="v2-button-variants-demo" />
-
-`variant` sets the color: `primary` (default), `neutral`, or `error`. `mode` sets the weight: `filled` (default), `stroke`, `lighter`, or `ghost`. `size` sets the height: `medium` (40px, default), `small`, `xsmall`, or `xxsmall`. They are the same looks as v1's button, so a v1 button keeps its props when you move it to v2.
-
-```tsx
-<Button.Root variant="neutral" mode="stroke" size="small">
+<Button.Root variant="neutral" mode="stroke">
   Cancel
 </Button.Root>
 ```
 
-`className` is merged last, so it overrides any of them. It can also be a function of the button's state, `{ disabled, pending, error }`. To give another element a button's look, such as a link from your router, use `buttonClasses({ variant, mode, size })`.
+`Root` renders a native `button` with `type="button"`, so it never submits a form by accident. Pass `type="submit"` or `type="reset"` when it should. A button with only an icon needs an `aria-label`.
 
-## Pending actions
+## Examples
+
+### Primary (Default)
+
+<ComponentPreview name="v2-button-primary-demo" />
+
+### Neutral
+
+<ComponentPreview name="v2-button-neutral-demo" />
+
+### Error
+
+<ComponentPreview name="v2-button-error-demo" />
+
+### Size
+
+<ComponentPreview name="v2-button-size-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-button-disabled-demo" />
+
+`disabled` works like the native attribute: the button can't be focused or pressed. Add `focusableWhenDisabled` to keep it in the tab order with `aria-disabled` instead, so it can host a tooltip that says why.
+
+### With Icon
+
+<ComponentPreview name="v2-button-with-icon-demo" />
+
+### Full Width
+
+<ComponentPreview name="v2-button-full-width-demo" />
+
+### Link
+
+<ComponentPreview name="v2-button-link-demo" />
+
+Pass an element to `render` to make the button a link. It keeps its `href` and link semantics, and a disabled or pending button stops the navigation. This replaces v1's `asChild`.
+
+### Pending
 
 <ComponentPreview name="v2-button-pending-demo" />
 
-Return a promise from `onClick` to keep the button pending until it settles. It keeps focus, ignores further presses, and gets `data-pending`, so a form can't submit twice. After a second, screen readers hear "Loading"; set `pendingAnnouncement` to change it, or pass an empty string to silence it.
+Return a promise from `onClick` and the button stays pending until it settles: it keeps focus, ignores further presses, and gets `data-pending`. Mark content with `data-show="idle"` or `data-show="pending"` and the button shows the right one. Swap the icon, not the label: a label that changes while focused isn't reliably announced. After a second, screen readers hear `pendingAnnouncement`, "Loading" by default.
 
-Mark content with `data-show="idle"` or `data-show="pending"` to swap it while the button waits. The button hides the other one for you. Keep the label the same and swap only the icon: a label that changes while the button has focus isn't reliably announced.
+### Retry after an error
 
-```tsx
-<Button.Root onClick={() => saveDraft()} pendingAnnouncement="Saving">
-  <Button.Icon data-show="idle"><RiSave3Line /></Button.Icon>
-  <Button.Icon data-show="pending"><RiLoader4Line className="animate-spin" /></Button.Icon>
-  Save draft
-</Button.Root>
-```
+<ComponentPreview name="v2-button-retry-demo" />
 
-## Errors
+If the handler throws or its promise rejects, the `error` state holds the reason until the next press. Pass a function as `children` to read it. Show what went wrong next to the button too.
 
-If the handler throws or its promise rejects, the button's `error` state holds the reason until the next press. Pass a function as `children` to read it, for example to offer a retry.
+## Composition
 
-```tsx
-<Button.Root onClick={() => publish()}>
-  {(state) => (state.error ? 'Try again' : 'Publish')}
-</Button.Root>
-```
+You can simplify component usage by creating a custom API that abstracts the core functionalities.
 
-Show what went wrong next to the button as well, so the reason is visible and not only the new label.
+<ComponentPreview name="v2-button-composition-demo" />
 
-## Links
+## API Reference
 
-Pass an element to `render` to make the button a link. It keeps its `href` and link semantics, including opening in a new tab. A router's link works the same way. A disabled or pending button stops the navigation. This replaces v1's `asChild`.
+### Button.Root
 
-```tsx
-import Link from 'next/link';
+Based on UI SDK's [Button](https://ui-sdk.dev/docs/components/button). It supports all native `<button>` props, and adds:
 
-<Button.Root render={<Link href="/settings" />} variant="neutral" mode="stroke">
-  Settings
-</Button.Root>
-```
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"primary"` \| `"neutral"` \| `"error"` | `"primary"` |
+| `mode` | `"filled"` \| `"stroke"` \| `"lighter"` \| `"ghost"` | `"filled"` |
+| `size` | `"medium"` \| `"small"` \| `"xsmall"` \| `"xxsmall"` | `"medium"` |
+| `render` | `React.ReactElement` \| `(props, state) => React.ReactElement` | |
+| `focusableWhenDisabled` | `boolean` | `false` |
+| `pendingAnnouncement` | `string` | `"Loading"` |
+| `className` | `string` \| `(state) => string` | |
+| `children` | `React.ReactNode` \| `(state) => React.ReactNode` | |
 
-## Forms
+`state` is `{ disabled, pending, error }`. `className` is merged last, so it overrides the variant classes.
 
-`Root` defaults to `type="button"`, so it never submits a form by accident. Set `type="submit"` to submit, or `type="reset"` to restore the form's default values.
+### Button.Icon
 
-```tsx
-<Button.Root type="submit">Subscribe</Button.Root>
-<Button.Root type="reset" variant="neutral" mode="ghost">Reset</Button.Root>
-```
+A `<span>` that sizes a decorative icon to sit beside the label. It is hidden from screen readers and supports all `<span>` props.
 
-A button only tracks the promise from its own `onClick`. For an async form submit handler, keep your own pending flag and set `disabled` with `focusableWhenDisabled` while it runs.
+### buttonClasses
 
-## Disabled
-
-`disabled` works like the native attribute: the button can't be focused or pressed. Add `focusableWhenDisabled` to keep it in the tab order with `aria-disabled` instead, so it keeps focus while it becomes disabled and can host a tooltip that says why.
+`buttonClasses({ variant, mode, size })` returns the classes for a look, for an element that can't be a `Button.Root`.
 
 ## Data attributes
 
