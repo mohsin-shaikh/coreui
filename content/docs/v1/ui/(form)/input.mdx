@@ -9,7 +9,7 @@ description: Text input is used to set a value that is a single line of text.
 
 In Figma the Input exposes **Type** (Search / Phone / Dropdown / Emoji …), **Label**, **Hint Text**, **Left / Right Icon**, and **Size**. In code these come from composition rather than a single prop:
 
-- **Label / Hint Text**: use the separate [Label](/docs/v0.1/ui/label) and [Hint](/docs/v0.1/ui/hint) components above and below the input.
+- **Label / Hint Text**: use the separate [Label](/docs/v1/ui/label) and [Hint](/docs/v1/ui/hint) components above and below the input.
 - **Left / Right Icon**: add `Input.Icon`, `Input.Affix`, or `Input.InlineAffix` inside `Input.Wrapper`.
 - **Type**: pass the native `type` (`search`, `tel`, …) to `Input.Input`, and compose icons/affixes for the richer variants (see the Examples below).
 - **Size**: the `size` prop on `Input.Root` (`medium` | `small` | `xsmall`).

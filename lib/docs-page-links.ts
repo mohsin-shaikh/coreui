@@ -2,34 +2,34 @@ import type { DocsPageLink } from '@/components/docs-page-header';
 
 /** Dependency / external badges shown under the page description. */
 export const docsPageLinks: Record<string, DocsPageLink[]> = {
-  '/docs/v0.1/ui/button': [
+  '/docs/v1/ui/button': [
     {
       label: '@radix-ui/react-slot',
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/toast': [
+  '/docs/v1/ui/toast': [
     { label: 'sonner', href: 'https://sonner.emilkowal.ski' },
   ],
-  '/docs/v0.1/ui/tooltip': [
+  '/docs/v1/ui/tooltip': [
     {
       label: '@radix-ui/react-tooltip',
       href: 'https://www.radix-ui.com/primitives/docs/components/tooltip',
     },
   ],
-  '/docs/v0.1/ui/checkbox': [
+  '/docs/v1/ui/checkbox': [
     {
       label: '@radix-ui/react-checkbox',
       href: 'https://www.radix-ui.com/primitives/docs/components/checkbox',
     },
   ],
-  '/docs/v0.1/ui/color-picker': [
+  '/docs/v1/ui/color-picker': [
     {
       label: 'react-aria-components',
       href: 'https://react-spectrum.adobe.com/react-aria/components.html',
     },
   ],
-  '/docs/v0.1/ui/datepicker': [
+  '/docs/v1/ui/datepicker': [
     {
       label: 'react-day-picker',
       href: 'https://react-day-picker.js.org',
@@ -39,31 +39,31 @@ export const docsPageLinks: Record<string, DocsPageLink[]> = {
       href: 'https://date-fns.org',
     },
   ],
-  '/docs/v0.1/ui/digit-input': [
+  '/docs/v1/ui/digit-input': [
     {
       label: 'react-otp-input',
       href: 'https://github.com/devfolioco/react-otp-input',
     },
   ],
-  '/docs/v0.1/ui/file-upload': [
+  '/docs/v1/ui/file-upload': [
     {
       label: '@radix-ui/react-slot',
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/label': [
+  '/docs/v1/ui/label': [
     {
       label: '@radix-ui/react-label',
       href: 'https://www.radix-ui.com/primitives/docs/components/label',
     },
   ],
-  '/docs/v0.1/ui/radio': [
+  '/docs/v1/ui/radio': [
     {
       label: '@radix-ui/react-radio-group',
       href: 'https://www.radix-ui.com/primitives/docs/components/radio-group',
     },
   ],
-  '/docs/v0.1/ui/select': [
+  '/docs/v1/ui/select': [
     {
       label: '@radix-ui/react-select',
       href: 'https://www.radix-ui.com/primitives/docs/components/select',
@@ -77,43 +77,43 @@ export const docsPageLinks: Record<string, DocsPageLink[]> = {
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/slider': [
+  '/docs/v1/ui/slider': [
     {
       label: '@radix-ui/react-slider',
       href: 'https://www.radix-ui.com/primitives/docs/components/slider',
     },
   ],
-  '/docs/v0.1/ui/switch': [
+  '/docs/v1/ui/switch': [
     {
       label: '@radix-ui/react-switch',
       href: 'https://www.radix-ui.com/primitives/docs/components/switch',
     },
   ],
-  '/docs/v0.1/ui/status-badge': [
+  '/docs/v1/ui/status-badge': [
     {
       label: '@radix-ui/react-slot',
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/tag': [
+  '/docs/v1/ui/tag': [
     {
       label: '@radix-ui/react-slot',
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/accordion': [
+  '/docs/v1/ui/accordion': [
     {
       label: '@radix-ui/react-accordion',
       href: 'https://www.radix-ui.com/primitives/docs/components/accordion',
     },
   ],
-  '/docs/v0.1/ui/breadcrumb': [
+  '/docs/v1/ui/breadcrumb': [
     {
       label: '@radix-ui/react-slot',
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/segmented-control': [
+  '/docs/v1/ui/segmented-control': [
     {
       label: '@radix-ui/react-tabs',
       href: 'https://www.radix-ui.com/primitives/docs/components/tabs',
@@ -215,68 +215,68 @@ export const docsPageLinks: Record<string, DocsPageLink[]> = {
       href: 'https://ui-sdk.dev/docs/components/tabs',
     },
   ],
-  '/docs/v0.1/ui/tab-menu-horizontal': [
+  '/docs/v1/ui/tab-menu-horizontal': [
     {
       label: '@radix-ui/react-tabs',
       href: 'https://www.radix-ui.com/primitives/docs/components/tabs',
     },
   ],
-  '/docs/v0.1/ui/tab-menu-vertical': [
+  '/docs/v1/ui/tab-menu-vertical': [
     {
       label: '@radix-ui/react-tabs',
       href: 'https://www.radix-ui.com/primitives/docs/components/tabs',
     },
   ],
-  '/docs/v0.1/ui/dot-stepper': [
+  '/docs/v1/ui/dot-stepper': [
     {
       label: '@radix-ui/react-slot',
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/horizontal-stepper': [
+  '/docs/v1/ui/horizontal-stepper': [
     {
       label: '@radix-ui/react-slot',
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/pagination': [
+  '/docs/v1/ui/pagination': [
     {
       label: '@radix-ui/react-slot',
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/vertical-stepper': [
+  '/docs/v1/ui/vertical-stepper': [
     {
       label: '@radix-ui/react-slot',
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/ui/command-menu': [
+  '/docs/v1/ui/command-menu': [
     { label: 'cmdk', href: 'https://cmdk.paco.me' },
     {
       label: '@radix-ui/react-dialog',
       href: 'https://www.radix-ui.com/primitives/docs/components/dialog',
     },
   ],
-  '/docs/v0.1/ui/drawer': [
+  '/docs/v1/ui/drawer': [
     {
       label: '@radix-ui/react-dialog',
       href: 'https://www.radix-ui.com/primitives/docs/components/dialog',
     },
   ],
-  '/docs/v0.1/ui/dropdown': [
+  '/docs/v1/ui/dropdown': [
     {
       label: '@radix-ui/react-dropdown-menu',
       href: 'https://www.radix-ui.com/primitives/docs/components/dropdown-menu',
     },
   ],
-  '/docs/v0.1/ui/modal': [
+  '/docs/v1/ui/modal': [
     {
       label: '@radix-ui/react-dialog',
       href: 'https://www.radix-ui.com/primitives/docs/components/dialog',
     },
   ],
-  '/docs/v0.1/ui/popover': [
+  '/docs/v1/ui/popover': [
     {
       label: '@radix-ui/react-popover',
       href: 'https://www.radix-ui.com/primitives/docs/components/popover',
@@ -286,11 +286,11 @@ export const docsPageLinks: Record<string, DocsPageLink[]> = {
       href: 'https://www.radix-ui.com/primitives/docs/utilities/slot',
     },
   ],
-  '/docs/v0.1/utils/cn': [
+  '/docs/v1/utils/cn': [
     { label: 'clsx', href: 'https://github.com/lukeed/clsx' },
     { label: 'tailwind-merge', href: 'https://github.com/dcastil/tailwind-merge' },
   ],
-  '/docs/v0.1/utils/tv': [
+  '/docs/v1/utils/tv': [
     { label: 'tailwind-variants', href: 'https://www.tailwind-variants.org' },
   ],
 };

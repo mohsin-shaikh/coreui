@@ -3,7 +3,7 @@ title: tv
 description: An instance of tailwind-variants wired to CoreUI's class merging.
 ---
 
-CoreUI components describe their variants with [tailwind-variants](https://www.tailwind-variants.org). `tv` is a preconfigured instance of it, so variant styles resolve conflicts the same way [`cn`](/docs/v0.1/utils/cn) does.
+CoreUI components describe their variants with [tailwind-variants](https://www.tailwind-variants.org). `tv` is a preconfigured instance of it, so variant styles resolve conflicts the same way [`cn`](/docs/v1/utils/cn) does.
 
 ## Installation
 
@@ -32,7 +32,7 @@ CoreUI components describe their variants with [tailwind-variants](https://www.t
   <Step>
     ### Set up `cn` first.
 
-    `tv` imports `twMergeConfig` from it, so follow the [cn page](/docs/v0.1/utils/cn) before continuing.
+    `tv` imports `twMergeConfig` from it, so follow the [cn page](/docs/v1/utils/cn) before continuing.
   </Step>
   <Step>
     ### Create a `utils/tv.ts` file and paste the following code into it.
@@ -59,7 +59,7 @@ CoreUI components describe their variants with [tailwind-variants](https://www.t
 
 The package's default export builds its own `tailwind-merge` instance, which doesn't know about CoreUI's typography utilities. A variant that sets `text-label-sm` would then fail to override a base `text-paragraph-md`.
 
-`createTV({ twMergeConfig })` hands it the same group definitions [`cn`](/docs/v0.1/utils/cn) uses, so the two behave identically. Import from `@/utils/tv`, never from the package:
+`createTV({ twMergeConfig })` hands it the same group definitions [`cn`](/docs/v1/utils/cn) uses, so the two behave identically. Import from `@/utils/tv`, never from the package:
 
 ```ts
 import { tv } from '@/utils/tv';
