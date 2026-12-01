@@ -1,4 +1,4 @@
-import * as Switch from '@/components/ui/switch';
+import * as Switch from '@coreui/ui-v1/switch';
 
 export default function SwitchDisabled() {
   return (
@@ -9,7 +9,7 @@ export default function SwitchDisabled() {
   );
 }
 
-export const code = `import * as Switch from '@/components/ui/switch';
+export const code = `import * as Switch from '@coreui/ui-v1/switch';
 
 export function SwitchDisabled() {
   return (

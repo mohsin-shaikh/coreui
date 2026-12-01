@@ -1,8 +1,8 @@
 'use client';
 
-import * as Button from '@/components/ui/button';
-import * as AlertToast from '@/components/ui/toast-alert';
-import { toast } from '@/components/ui/toast';
+import * as Button from '@coreui/ui-v1/button';
+import * as AlertToast from '@coreui/ui-v1/toast-alert';
+import { toast } from '@coreui/ui-v1/toast';
 
 export default function ToastDemo() {
   return (
@@ -26,9 +26,9 @@ export default function ToastDemo() {
 
 export const code = `'use client';
 
-import * as Button from '@/components/ui/button';
-import * as AlertToast from '@/components/ui/toast-alert';
-import { toast } from '@/components/ui/toast';
+import * as Button from '@coreui/ui-v1/button';
+import * as AlertToast from '@coreui/ui-v1/toast-alert';
+import { toast } from '@coreui/ui-v1/toast';
 
 export function ToastDemo() {
   return (

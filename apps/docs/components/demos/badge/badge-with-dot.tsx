@@ -1,4 +1,4 @@
-import * as Badge from '@/components/ui/badge';
+import * as Badge from '@coreui/ui-v1/badge';
 
 export default function BadgeWithDot() {
   return (
@@ -9,7 +9,7 @@ export default function BadgeWithDot() {
   );
 }
 
-export const code = `import * as Badge from '@/components/ui/badge';
+export const code = `import * as Badge from '@coreui/ui-v1/badge';
 
 export default function BadgeWithDot() {
   return (

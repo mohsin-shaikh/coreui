@@ -1,7 +1,7 @@
 import { RiUploadCloud2Line } from '@remixicon/react';
 
-import * as Field from '@/components/ui/v2/field';
-import * as FileInput from '@/components/ui/v2/file-input';
+import * as Field from '@coreui/ui/field';
+import * as FileInput from '@coreui/ui/file-input';
 
 export default function FileInputDisabledDemo() {
   return (
@@ -20,8 +20,8 @@ export default function FileInputDisabledDemo() {
 
 export const code = `import { RiUploadCloud2Line } from '@remixicon/react';
 
-import * as Field from '@/components/ui/v2/field';
-import * as FileInput from '@/components/ui/v2/file-input';
+import * as Field from '@coreui/ui/field';
+import * as FileInput from '@coreui/ui/file-input';
 
 export function FileInputDisabledDemo() {
   return (

@@ -1,6 +1,6 @@
 'use client';
 
-import * as Button from '@/components/ui/v2/button';
+import * as Button from '@coreui/ui/button';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -21,7 +21,7 @@ export default function ButtonRetryDemo() {
 
 export const code = `'use client';
 
-import * as Button from '@/components/ui/v2/button';
+import * as Button from '@coreui/ui/button';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

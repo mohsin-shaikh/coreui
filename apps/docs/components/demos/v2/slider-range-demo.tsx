@@ -1,4 +1,4 @@
-import * as Slider from '@/components/ui/v2/slider';
+import * as Slider from '@coreui/ui/slider';
 
 export default function SliderRangeDemo() {
   return (
@@ -11,7 +11,7 @@ export default function SliderRangeDemo() {
   );
 }
 
-export const code = `import * as Slider from '@/components/ui/v2/slider';
+export const code = `import * as Slider from '@coreui/ui/slider';
 
 export function SliderRangeDemo() {
   return (

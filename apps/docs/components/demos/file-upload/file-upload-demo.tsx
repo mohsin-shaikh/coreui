@@ -1,6 +1,6 @@
 import { RiUploadCloud2Line } from '@remixicon/react';
 
-import * as FileUpload from '@/components/ui/file-upload';
+import * as FileUpload from '@coreui/ui-v1/file-upload';
 
 export default function FileUploadDemo() {
   return (
@@ -22,7 +22,7 @@ export default function FileUploadDemo() {
 
 export const code = `import { RiUploadCloud2Line } from '@remixicon/react';
 
-import * as FileUpload from '@/components/ui/file-upload';
+import * as FileUpload from '@coreui/ui-v1/file-upload';
 
 export function FileUploadDemo() {
   return (

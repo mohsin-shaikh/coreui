@@ -1,4 +1,4 @@
-import * as Popover from '@/components/ui/v2/popover';
+import * as Popover from '@coreui/ui/popover';
 
 function CloseIcon() {
   return (
@@ -30,7 +30,7 @@ export default function PopoverDemo() {
   );
 }
 
-export const code = `import * as Popover from '@/components/ui/v2/popover';
+export const code = `import * as Popover from '@coreui/ui/popover';
 
 function CloseIcon() {
   return (

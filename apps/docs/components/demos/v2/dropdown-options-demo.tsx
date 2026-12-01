@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { RiDeleteBinLine, RiFileCopyLine, RiPencilLine, RiShareLine } from '@remixicon/react';
 
-import * as Dropdown from '@/components/ui/v2/dropdown';
+import * as Dropdown from '@coreui/ui/dropdown';
 
 export default function DropdownOptionsDemo() {
   const [showGrid, setShowGrid] = React.useState(true);
@@ -61,7 +61,7 @@ export const code = `'use client';
 import * as React from 'react';
 import { RiDeleteBinLine, RiFileCopyLine, RiPencilLine, RiShareLine } from '@remixicon/react';
 
-import * as Dropdown from '@/components/ui/v2/dropdown';
+import * as Dropdown from '@coreui/ui/dropdown';
 
 export function DropdownOptionsDemo() {
   const [showGrid, setShowGrid] = React.useState(true);

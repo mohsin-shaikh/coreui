@@ -2,8 +2,8 @@
 
 import { RiGlobalLine, RiUser6Line } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Select from '@/components/ui/select';
+import * as Input from '@coreui/ui-v1/input';
+import * as Select from '@coreui/ui-v1/select';
 
 const data = [
   {
@@ -52,8 +52,8 @@ export const code = `'use client';
 
 import { RiGlobalLine, RiUser6Line } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Select from '@/components/ui/select';
+import * as Input from '@coreui/ui-v1/input';
+import * as Select from '@coreui/ui-v1/select';
 
 const data = [
   {

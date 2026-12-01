@@ -1,4 +1,4 @@
-import * as Button from '@/components/ui/v2/button';
+import * as Button from '@coreui/ui/button';
 
 export default function ButtonNeutralDemo() {
   return (
@@ -19,7 +19,7 @@ export default function ButtonNeutralDemo() {
   );
 }
 
-export const code = `import * as Button from '@/components/ui/v2/button';
+export const code = `import * as Button from '@coreui/ui/button';
 
 export function ButtonNeutralDemo() {
   return (

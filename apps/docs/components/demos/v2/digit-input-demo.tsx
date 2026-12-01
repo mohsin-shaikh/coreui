@@ -2,7 +2,7 @@
 
 import { useId } from 'react';
 
-import * as DigitInput from '@/components/ui/v2/digit-input';
+import * as DigitInput from '@coreui/ui/digit-input';
 
 export default function DigitInputDemo() {
   const id = useId();
@@ -37,7 +37,7 @@ export const code = `'use client';
 
 import { useId } from 'react';
 
-import * as DigitInput from '@/components/ui/v2/digit-input';
+import * as DigitInput from '@coreui/ui/digit-input';
 
 export function DigitInputDemo() {
   const id = useId();

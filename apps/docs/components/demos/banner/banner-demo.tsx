@@ -1,7 +1,7 @@
 import { RiCloseLine, RiSparklingFill } from '@remixicon/react';
 
-import * as Banner from '@/components/ui/banner';
-import * as LinkButton from '@/components/ui/link-button';
+import * as Banner from '@coreui/ui-v1/banner';
+import * as LinkButton from '@coreui/ui-v1/link-button';
 
 export default function BannerDemo() {
   return (
@@ -31,8 +31,8 @@ export default function BannerDemo() {
 
 export const code = `import { RiCloseLine, RiSparklingFill } from '@remixicon/react';
 
-import * as Banner from '@/components/ui/banner';
-import * as LinkButton from '@/components/ui/link-button';
+import * as Banner from '@coreui/ui-v1/banner';
+import * as LinkButton from '@coreui/ui-v1/link-button';
 
 export default function BannerDemo() {
   return (

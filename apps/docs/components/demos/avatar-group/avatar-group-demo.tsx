@@ -1,5 +1,5 @@
-import * as Avatar from '@/components/ui/avatar';
-import * as AvatarGroup from '@/components/ui/avatar-group';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as AvatarGroup from '@coreui/ui-v1/avatar-group';
 import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
 
 export default function AvatarGroupDemo() {
@@ -19,8 +19,8 @@ export default function AvatarGroupDemo() {
   );
 }
 
-export const code = `import * as Avatar from '@/components/ui/avatar';
-import * as AvatarGroup from '@/components/ui/avatar-group';
+export const code = `import * as Avatar from '@coreui/ui-v1/avatar';
+import * as AvatarGroup from '@coreui/ui-v1/avatar-group';
 import { AVATAR_IMAGES } from '@/components/demos/shared/avatar-images';
 
 export default function AvatarGroupDemo() {

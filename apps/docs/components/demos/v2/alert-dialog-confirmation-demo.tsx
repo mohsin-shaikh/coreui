@@ -1,4 +1,4 @@
-import * as AlertDialog from '@/components/ui/v2/alert-dialog';
+import * as AlertDialog from '@coreui/ui/alert-dialog';
 
 export default function AlertDialogConfirmationDemo() {
   return (
@@ -21,7 +21,7 @@ export default function AlertDialogConfirmationDemo() {
   );
 }
 
-export const code = `import * as AlertDialog from '@/components/ui/v2/alert-dialog';
+export const code = `import * as AlertDialog from '@coreui/ui/alert-dialog';
 
 export function AlertDialogConfirmationDemo() {
   return (

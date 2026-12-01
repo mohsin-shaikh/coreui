@@ -1,4 +1,4 @@
-import * as Avatar from '@/components/ui/avatar';
+import * as Avatar from '@coreui/ui-v1/avatar';
 import { assetPath } from '@/lib/shared';
 
 const src = assetPath('/images/avatar/illustration/matthew.png');
@@ -37,7 +37,7 @@ export default function AvatarSize() {
   );
 }
 
-export const code = `import * as Avatar from '@/components/ui/avatar';
+export const code = `import * as Avatar from '@coreui/ui-v1/avatar';
 
 export default function AvatarSize() {
   return (

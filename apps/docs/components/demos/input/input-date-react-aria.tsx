@@ -8,8 +8,8 @@ import {
   Label as ReactAriaLabel,
 } from 'react-aria-components';
 
-import { inputVariants } from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import { inputVariants } from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 export default function InputDateReactAria() {
   const { root, wrapper, icon } = inputVariants();
@@ -46,8 +46,8 @@ import {
   Label as ReactAriaLabel,
 } from 'react-aria-components';
 
-import { inputVariants } from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import { inputVariants } from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 export function InputDateField() {
   const { root, wrapper, icon } = inputVariants();

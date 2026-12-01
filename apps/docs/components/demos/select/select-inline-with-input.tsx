@@ -2,8 +2,8 @@
 
 import { RiSearchLine } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Select from '@/components/ui/select';
+import * as Input from '@coreui/ui-v1/input';
+import * as Select from '@coreui/ui-v1/select';
 
 const permissions = [
   { value: 'view', label: 'can view' },
@@ -39,8 +39,8 @@ export const code = `'use client';
 
 import { RiSearchLine } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Select from '@/components/ui/select';
+import * as Input from '@coreui/ui-v1/input';
+import * as Select from '@coreui/ui-v1/select';
 
 const permissions = [
   { value: 'view', label: 'can view' },

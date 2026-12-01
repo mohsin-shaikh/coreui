@@ -1,4 +1,4 @@
-import * as Tooltip from '@/components/ui/v2/tooltip';
+import * as Tooltip from '@coreui/ui/tooltip';
 
 const sizes = ['xsmall', 'small', 'medium'] as const;
 
@@ -15,7 +15,7 @@ export default function TooltipSizeDemo() {
   );
 }
 
-export const code = `import * as Tooltip from '@/components/ui/v2/tooltip';
+export const code = `import * as Tooltip from '@coreui/ui/tooltip';
 
 const sizes = ['xsmall', 'small', 'medium'] as const;
 

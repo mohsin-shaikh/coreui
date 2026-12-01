@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as SegmentedControl from '@/components/ui/v2/segmented-control';
-import * as Waterfall from '@/components/ui/v2/waterfall';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as SegmentedControl from '@coreui/ui/segmented-control';
+import * as Waterfall from '@coreui/ui/waterfall';
 
 const trace: Waterfall.WaterfallData = [{ value: 'request', label: 'GET /dashboard', start: 0, duration: 980, children: [
   { value: 'session', label: 'Session check', start: 8, duration: 92 },
@@ -38,10 +38,10 @@ export default function WaterfallDemo() {
 export const code = `'use client';
 
 import { useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as SegmentedControl from '@/components/ui/v2/segmented-control';
-import * as Waterfall from '@/components/ui/v2/waterfall';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as SegmentedControl from '@coreui/ui/segmented-control';
+import * as Waterfall from '@coreui/ui/waterfall';
 
 const trace: Waterfall.WaterfallData = [{ value: 'request', label: 'GET /dashboard', start: 0, duration: 980, children: [
   { value: 'session', label: 'Session check', start: 8, duration: 92 },

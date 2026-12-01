@@ -1,4 +1,4 @@
-import * as Avatar from '@/components/ui/v2/avatar';
+import * as Avatar from '@coreui/ui/avatar';
 
 const colors = ['gray', 'yellow', 'blue', 'sky', 'purple', 'red'] as const;
 
@@ -14,7 +14,7 @@ export default function AvatarColorDemo() {
   );
 }
 
-export const code = `import * as Avatar from '@/components/ui/v2/avatar';
+export const code = `import * as Avatar from '@coreui/ui/avatar';
 
 const colors = ['gray', 'yellow', 'blue', 'sky', 'purple', 'red'] as const;
 

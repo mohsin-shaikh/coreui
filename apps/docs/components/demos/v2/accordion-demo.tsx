@@ -1,6 +1,6 @@
 import { RiAccountCircleLine, RiMapPinTimeLine, RiQuestionLine } from '@remixicon/react';
 
-import * as Accordion from '@/components/ui/v2/accordion';
+import * as Accordion from '@coreui/ui/accordion';
 
 export default function AccordionDemo() {
   return (
@@ -61,7 +61,7 @@ export default function AccordionDemo() {
 
 export const code = `import { RiAccountCircleLine, RiMapPinTimeLine, RiQuestionLine } from '@remixicon/react';
 
-import * as Accordion from '@/components/ui/v2/accordion';
+import * as Accordion from '@coreui/ui/accordion';
 
 export function AccordionDemo() {
   return (

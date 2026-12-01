@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as ImageCropper from '@/components/ui/v2/image-cropper';
-import * as SegmentedControl from '@/components/ui/v2/segmented-control';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as ImageCropper from '@coreui/ui/image-cropper';
+import * as SegmentedControl from '@coreui/ui/segmented-control';
 
 const photo = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c7d2fe"/><stop offset="1" stop-color="#ffe4c4"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h960v640H0z"/><circle cx="710" cy="170" r="70" fill="#fff4d6"/><path d="m0 430 220-260 205 230 160-185 375 235v190H0z" fill="#818bb4"/><path d="m0 510 270-180 200 165 230-175 260 200v120H0z" fill="#4d5d86"/><path d="M0 580q240-120 480-20t480-10v90H0z" fill="#293754"/></svg>');
 const initialCrop: ImageCropper.ImageCrop = { x: 120, y: 100, width: 720, height: 405, rotation: 0, flipX: false, flipY: false };
@@ -61,10 +61,10 @@ export default function ImageCropperDemo() {
 export const code = `'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as ImageCropper from '@/components/ui/v2/image-cropper';
-import * as SegmentedControl from '@/components/ui/v2/segmented-control';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as ImageCropper from '@coreui/ui/image-cropper';
+import * as SegmentedControl from '@coreui/ui/segmented-control';
 
 const photo = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c7d2fe"/><stop offset="1" stop-color="#ffe4c4"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h960v640H0z"/><circle cx="710" cy="170" r="70" fill="#fff4d6"/><path d="m0 430 220-260 205 230 160-185 375 235v190H0z" fill="#818bb4"/><path d="m0 510 270-180 200 165 230-175 260 200v120H0z" fill="#4d5d86"/><path d="M0 580q240-120 480-20t480-10v90H0z" fill="#293754"/></svg>');
 const initialCrop: ImageCropper.ImageCrop = { x: 120, y: 100, width: 720, height: 405, rotation: 0, flipX: false, flipY: false };

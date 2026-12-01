@@ -1,4 +1,4 @@
-import * as Avatar from '@/components/ui/avatar';
+import * as Avatar from '@coreui/ui-v1/avatar';
 import { assetPath } from '@/lib/shared';
 
 export default function AvatarStatus() {
@@ -42,7 +42,7 @@ export default function AvatarStatus() {
   );
 }
 
-export const code = `import * as Avatar from '@/components/ui/avatar';
+export const code = `import * as Avatar from '@coreui/ui-v1/avatar';
 
 export function AvatarStatus() {
   return (

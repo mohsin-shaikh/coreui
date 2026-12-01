@@ -11,11 +11,11 @@ import {
 } from '@remixicon/react';
 import Image from 'next/image';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Button from '@/components/ui/button';
-import * as CompactButton from '@/components/ui/compact-button';
-import * as Divider from '@/components/ui/divider';
-import * as Drawer from '@/components/ui/drawer';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Button from '@coreui/ui-v1/button';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
+import * as Divider from '@coreui/ui-v1/divider';
+import * as Drawer from '@coreui/ui-v1/drawer';
 import { assetPath } from '@/lib/shared';
 
 const TransactionItem = React.forwardRef<
@@ -261,11 +261,11 @@ import {
   RiShoppingCartLine,
 } from '@remixicon/react';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Button from '@/components/ui/button';
-import * as CompactButton from '@/components/ui/compact-button';
-import * as Divider from '@/components/ui/divider';
-import * as Drawer from '@/components/ui/drawer';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Button from '@coreui/ui-v1/button';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
+import * as Divider from '@coreui/ui-v1/divider';
+import * as Drawer from '@coreui/ui-v1/drawer';
 
 const TransactionItem = React.forwardRef<
   HTMLButtonElement,

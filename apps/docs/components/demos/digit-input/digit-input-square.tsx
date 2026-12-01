@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import * as DigitInput from '@/components/ui/digit-input';
+import * as DigitInput from '@coreui/ui-v1/digit-input';
 
 export default function DigitInputSquare() {
   const [digitInputValue, setDigitInputValue] = React.useState('');
@@ -23,7 +23,7 @@ export const code = `'use client';
 
 import * as React from 'react';
 
-import * as DigitInput from '@/components/ui/digit-input';
+import * as DigitInput from '@coreui/ui-v1/digit-input';
 
 export function DigitInputSquare() {
   const [digitInputValue, setDigitInputValue] = React.useState('');

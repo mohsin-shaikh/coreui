@@ -1,6 +1,6 @@
 import { RiAddLine } from '@remixicon/react';
 
-import * as CompactButton from '@/components/ui/compact-button';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
 
 export default function CompactButtonSize() {
   return (
@@ -17,7 +17,7 @@ export default function CompactButtonSize() {
 
 export const code = `import { RiAddLine } from '@remixicon/react';
 
-import * as CompactButton from '@/components/ui/compact-button';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
 
 export default function CompactButtonSize() {
   return (

@@ -9,7 +9,7 @@ import {
   RiSmartphoneLine,
 } from '@remixicon/react';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 
 const payments = [
   {
@@ -80,7 +80,7 @@ import {
   RiSmartphoneLine,
 } from '@remixicon/react';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 
 const payments = [
   {

@@ -1,4 +1,4 @@
-import * as Accordion from '@/components/ui/accordion';
+import * as Accordion from '@coreui/ui-v1/accordion';
 
 export default function AccordionArrowPosition() {
   return (
@@ -39,7 +39,7 @@ export default function AccordionArrowPosition() {
   );
 }
 
-export const code = `import * as Accordion from '@/components/ui/accordion';
+export const code = `import * as Accordion from '@coreui/ui-v1/accordion';
 
 export function AccordionArrowPosition() {
   return (

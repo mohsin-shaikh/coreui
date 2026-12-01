@@ -1,4 +1,4 @@
-import * as Tooltip from '@/components/ui/v2/tooltip';
+import * as Tooltip from '@coreui/ui/tooltip';
 
 export default function TooltipRichContentDemo() {
   return (
@@ -12,7 +12,7 @@ export default function TooltipRichContentDemo() {
   );
 }
 
-export const code = `import * as Tooltip from '@/components/ui/v2/tooltip';
+export const code = `import * as Tooltip from '@coreui/ui/tooltip';
 
 export function TooltipRichContentDemo() {
   return (

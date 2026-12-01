@@ -1,7 +1,7 @@
 'use client';
 
-import * as Input from '@/components/ui/input';
-import * as Select from '@/components/ui/select';
+import * as Input from '@coreui/ui-v1/input';
+import * as Select from '@coreui/ui-v1/select';
 import { assetPath } from '@/lib/shared';
 
 const currencies = [
@@ -60,8 +60,8 @@ export default function InputWithSelect() {
 
 export const code = `'use client';
 
-import * as Input from '@/components/ui/input';
-import * as Select from '@/components/ui/select';
+import * as Input from '@coreui/ui-v1/input';
+import * as Select from '@coreui/ui-v1/select';
 
 const currencies = [
   {

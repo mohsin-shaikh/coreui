@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { RiInformationFill } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
-import * as Label from '@/components/ui/label';
-import * as Textarea from '@/components/ui/textarea';
+import * as Hint from '@coreui/ui-v1/hint';
+import * as Label from '@coreui/ui-v1/label';
+import * as Textarea from '@coreui/ui-v1/textarea';
 
 function IconInfoCustom(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -52,9 +52,9 @@ export default function TextareaWithLabelAndHint() {
 export const code = `import * as React from 'react';
 import { RiInformationFill } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
-import * as Label from '@/components/ui/label';
-import * as Textarea from '@/components/ui/textarea';
+import * as Hint from '@coreui/ui-v1/hint';
+import * as Label from '@coreui/ui-v1/label';
+import * as Textarea from '@coreui/ui-v1/textarea';
 
 function IconInfoCustom(props: React.SVGProps<SVGSVGElement>) {
   return (

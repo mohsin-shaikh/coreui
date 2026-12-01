@@ -1,4 +1,4 @@
-import * as ScrollArea from '@/components/ui/v2/scroll-area';
+import * as ScrollArea from '@coreui/ui/scroll-area';
 
 const tokens = ['Color', 'Typography', 'Spacing', 'Radius', 'Shadow', 'Motion'];
 
@@ -23,7 +23,7 @@ export default function ScrollAreaHorizontalDemo() {
   );
 }
 
-export const code = `import * as ScrollArea from '@/components/ui/v2/scroll-area';
+export const code = `import * as ScrollArea from '@coreui/ui/scroll-area';
 
 const tokens = ['Color', 'Typography', 'Spacing', 'Radius', 'Shadow', 'Motion'];
 

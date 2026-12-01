@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { RiAddLine } from '@remixicon/react';
 
-import * as CompactButton from '@/components/ui/compact-button';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
 
 export default function CompactButtonAsChild() {
   return (
@@ -16,7 +16,7 @@ export default function CompactButtonAsChild() {
 export const code = `import Link from 'next/link';
 import { RiAddLine } from '@remixicon/react';
 
-import * as CompactButton from '@/components/ui/compact-button';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
 
 export default function CompactButtonAsChild() {
   return (

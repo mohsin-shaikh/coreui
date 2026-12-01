@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import * as Avatar from '@/components/ui/avatar';
+import * as Avatar from '@coreui/ui-v1/avatar';
 import { assetPath } from '@/lib/shared';
 
 export default function AvatarAsNextImage() {
@@ -20,7 +20,7 @@ export default function AvatarAsNextImage() {
 
 export const code = `import Image from 'next/image';
 
-import * as Avatar from '@/components/ui/avatar';
+import * as Avatar from '@coreui/ui-v1/avatar';
 
 export function AvatarNextImage() {
   return (

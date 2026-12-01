@@ -3,7 +3,7 @@
 import * as React from 'react';
 import * as TabsPrimitives from '@radix-ui/react-tabs';
 
-import * as VerticalStepper from '@/components/ui/vertical-stepper';
+import * as VerticalStepper from '@coreui/ui-v1/vertical-stepper';
 
 export default function VerticalStepperWithRadixTabs() {
   const [activeStep, setActiveStep] = React.useState('1');
@@ -59,7 +59,7 @@ export const code = `'use client';
 import * as React from 'react';
 import * as TabsPrimitives from '@radix-ui/react-tabs';
 
-import * as VerticalStepper from '@/components/ui/vertical-stepper';
+import * as VerticalStepper from '@coreui/ui-v1/vertical-stepper';
 
 export function VerticalStepperWithRadixTabs() {
   const [activeStep, setActiveStep] = React.useState('1');

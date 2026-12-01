@@ -1,4 +1,4 @@
-import * as StatusBadge from '@/components/ui/status-badge';
+import * as StatusBadge from '@coreui/ui-v1/status-badge';
 
 export default function StatusBadgeDemo() {
   return (
@@ -9,7 +9,7 @@ export default function StatusBadgeDemo() {
   );
 }
 
-export const code = `import * as StatusBadge from '@/components/ui/status-badge';
+export const code = `import * as StatusBadge from '@coreui/ui-v1/status-badge';
 
 export default function StatusBadgeDemo() {
   return (

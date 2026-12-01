@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as ScrollArea from '@/components/ui/v2/scroll-area';
+import * as Button from '@coreui/ui/button';
+import * as ScrollArea from '@coreui/ui/scroll-area';
 
 const components = [
   'Accordion', 'Avatar', 'Button', 'Button Group', 'Checkbox', 'Collapsible',
@@ -57,8 +57,8 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as ScrollArea from '@/components/ui/v2/scroll-area';
+import * as Button from '@coreui/ui/button';
+import * as ScrollArea from '@coreui/ui/scroll-area';
 
 const components = [
   'Accordion', 'Avatar', 'Button', 'Button Group', 'Checkbox', 'Collapsible',

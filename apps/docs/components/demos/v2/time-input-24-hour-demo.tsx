@@ -1,5 +1,5 @@
-import * as Field from '@/components/ui/v2/field';
-import * as TimeInput from '@/components/ui/v2/time-input';
+import * as Field from '@coreui/ui/field';
+import * as TimeInput from '@coreui/ui/time-input';
 
 export default function TimeInput24HourDemo() {
   return (
@@ -10,8 +10,8 @@ export default function TimeInput24HourDemo() {
   );
 }
 
-export const code = `import * as Field from '@/components/ui/v2/field';
-import * as TimeInput from '@/components/ui/v2/time-input';
+export const code = `import * as Field from '@coreui/ui/field';
+import * as TimeInput from '@coreui/ui/time-input';
 
 export function TimeInput24HourDemo() {
   return (

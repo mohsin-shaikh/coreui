@@ -1,4 +1,4 @@
-import * as Tag from '@/components/ui/tag';
+import * as Tag from '@coreui/ui-v1/tag';
 import { assetPath } from '@/lib/shared';
 
 export default function TagWithImage() {
@@ -17,7 +17,7 @@ export default function TagWithImage() {
   );
 }
 
-export const code = `import * as Tag from '@/components/ui/tag';
+export const code = `import * as Tag from '@coreui/ui-v1/tag';
 
 export function TagWithImage() {
   return (

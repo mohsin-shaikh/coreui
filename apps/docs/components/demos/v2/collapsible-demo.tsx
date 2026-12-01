@@ -2,8 +2,8 @@
 
 import { useId } from 'react';
 
-import * as Collapsible from '@/components/ui/v2/collapsible';
-import * as Textarea from '@/components/ui/v2/textarea';
+import * as Collapsible from '@coreui/ui/collapsible';
+import * as Textarea from '@coreui/ui/textarea';
 
 export default function CollapsibleDemo() {
   const noteId = useId();
@@ -53,8 +53,8 @@ export const code = `'use client';
 
 import { useId } from 'react';
 
-import * as Collapsible from '@/components/ui/v2/collapsible';
-import * as Textarea from '@/components/ui/v2/textarea';
+import * as Collapsible from '@coreui/ui/collapsible';
+import * as Textarea from '@coreui/ui/textarea';
 
 export function CollapsibleDemo() {
   const noteId = useId();

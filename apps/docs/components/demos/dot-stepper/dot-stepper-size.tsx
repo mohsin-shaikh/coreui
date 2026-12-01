@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import * as DotStepper from '@/components/ui/dot-stepper';
+import * as DotStepper from '@coreui/ui-v1/dot-stepper';
 
 export default function DotStepperSize() {
   const [activeStep, setActiveStep] = React.useState(0);
@@ -38,7 +38,7 @@ export const code = `'use client';
 
 import * as React from 'react';
 
-import * as DotStepper from '@/components/ui/dot-stepper';
+import * as DotStepper from '@coreui/ui-v1/dot-stepper';
 
 export function DotStepperSize() {
   const [activeStep, setActiveStep] = React.useState(0);

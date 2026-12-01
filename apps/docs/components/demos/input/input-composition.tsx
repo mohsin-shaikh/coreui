@@ -8,8 +8,8 @@ import {
   type RemixiconComponentType,
 } from '@remixicon/react';
 
-import * as InputPrimitives from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import * as InputPrimitives from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 type InputProps = React.ComponentPropsWithoutRef<typeof InputPrimitives.Input> &
   Pick<
@@ -94,8 +94,8 @@ import {
   type RemixiconComponentType,
 } from '@remixicon/react';
 
-import * as InputPrimitives from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import * as InputPrimitives from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 type InputProps = React.ComponentPropsWithoutRef<typeof InputPrimitives.Input> &
   Pick<

@@ -1,5 +1,5 @@
-import * as DatePicker from '@/components/ui/v2/date-picker';
-import * as Field from '@/components/ui/v2/field';
+import * as DatePicker from '@coreui/ui/date-picker';
+import * as Field from '@coreui/ui/field';
 
 export default function DatePickerDisabledDemo() {
   return (
@@ -16,8 +16,8 @@ export default function DatePickerDisabledDemo() {
   );
 }
 
-export const code = `import * as DatePicker from '@/components/ui/v2/date-picker';
-import * as Field from '@/components/ui/v2/field';
+export const code = `import * as DatePicker from '@coreui/ui/date-picker';
+import * as Field from '@coreui/ui/field';
 
 export function DatePickerDisabledDemo() {
   return (

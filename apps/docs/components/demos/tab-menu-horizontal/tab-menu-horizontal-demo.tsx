@@ -1,6 +1,6 @@
 import { RiArrowRightSLine, RiLayoutGridLine } from '@remixicon/react';
 
-import * as TabMenuHorizontal from '@/components/ui/tab-menu-horizontal';
+import * as TabMenuHorizontal from '@coreui/ui-v1/tab-menu-horizontal';
 
 export default function TabMenuHorizontalDemo() {
   return (
@@ -28,7 +28,7 @@ export default function TabMenuHorizontalDemo() {
 
 export const code = `import { RiArrowRightSLine, RiLayoutGridLine } from '@remixicon/react';
 
-import * as TabMenuHorizontal from '@/components/ui/tab-menu-horizontal';
+import * as TabMenuHorizontal from '@coreui/ui-v1/tab-menu-horizontal';
 
 export function TabMenuHorizontalDemo() {
   return (

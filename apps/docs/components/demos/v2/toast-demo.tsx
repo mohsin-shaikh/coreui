@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Toast from '@/components/ui/v2/toast';
+import * as Button from '@coreui/ui/button';
+import * as Toast from '@coreui/ui/toast';
 
 export default function ToastDemo() {
   const [toaster] = useState(() => Toast.createToaster());
@@ -36,8 +36,8 @@ export const code = `'use client';
 
 import { useEffect, useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Toast from '@/components/ui/v2/toast';
+import * as Button from '@coreui/ui/button';
+import * as Toast from '@coreui/ui/toast';
 
 export function ToastDemo() {
   const [toaster] = useState(() => Toast.createToaster());

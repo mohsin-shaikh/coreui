@@ -1,4 +1,4 @@
-import * as Input from '@/components/ui/v2/input';
+import * as Input from '@coreui/ui/input';
 
 export default function InputDemo() {
   return (
@@ -21,7 +21,7 @@ export default function InputDemo() {
   );
 }
 
-export const code = `import * as Input from '@/components/ui/v2/input';
+export const code = `import * as Input from '@coreui/ui/input';
 
 export function InputDemo() {
   return (

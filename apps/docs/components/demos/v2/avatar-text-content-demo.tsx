@@ -1,4 +1,4 @@
-import * as Avatar from '@/components/ui/v2/avatar';
+import * as Avatar from '@coreui/ui/avatar';
 
 const people = [
   { name: 'Ada Lovelace', initials: 'AL', color: 'blue' },
@@ -18,7 +18,7 @@ export default function AvatarTextContentDemo() {
   );
 }
 
-export const code = `import * as Avatar from '@/components/ui/v2/avatar';
+export const code = `import * as Avatar from '@coreui/ui/avatar';
 
 const people = [
   { name: 'Ada Lovelace', initials: 'AL', color: 'blue' },

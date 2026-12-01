@@ -1,4 +1,4 @@
-import * as Tooltip from '@/components/ui/v2/tooltip';
+import * as Tooltip from '@coreui/ui/tooltip';
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 
@@ -15,7 +15,7 @@ export default function TooltipPositionDemo() {
   );
 }
 
-export const code = `import * as Tooltip from '@/components/ui/v2/tooltip';
+export const code = `import * as Tooltip from '@coreui/ui/tooltip';
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 

@@ -1,4 +1,4 @@
-import * as Listbox from '@/components/ui/v2/listbox';
+import * as Listbox from '@coreui/ui/listbox';
 
 export default function ListboxDisabledDemo() {
   return (
@@ -9,7 +9,7 @@ export default function ListboxDisabledDemo() {
   );
 }
 
-export const code = `import * as Listbox from '@/components/ui/v2/listbox';
+export const code = `import * as Listbox from '@coreui/ui/listbox';
 
 export function ListboxDisabledDemo() {
   return (

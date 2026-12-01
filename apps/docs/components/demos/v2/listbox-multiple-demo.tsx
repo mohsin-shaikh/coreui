@@ -1,4 +1,4 @@
-import * as Listbox from '@/components/ui/v2/listbox';
+import * as Listbox from '@coreui/ui/listbox';
 
 const topics = ['Comments', 'Mentions', 'Releases', 'Billing'];
 
@@ -15,7 +15,7 @@ export default function ListboxMultipleDemo() {
   );
 }
 
-export const code = `import * as Listbox from '@/components/ui/v2/listbox';
+export const code = `import * as Listbox from '@coreui/ui/listbox';
 
 const topics = ['Comments', 'Mentions', 'Releases', 'Billing'];
 

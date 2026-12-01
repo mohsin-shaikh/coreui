@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as FancyButtonPrimitive from '@/components/ui/fancy-button';
-import { fancyButtonVariants } from '@/components/ui/fancy-button';
-import type { VariantProps } from '@/utils/tv';
+import * as FancyButtonPrimitive from '@coreui/ui-v1/fancy-button';
+import { fancyButtonVariants } from '@coreui/ui-v1/fancy-button';
+import type { VariantProps } from '@coreui/utils/tv';
 
 type FancyButtonProps = VariantProps<typeof fancyButtonVariants> &
   React.ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -30,9 +30,9 @@ export default function FancyButtonComposition() {
 export const code = `import * as React from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as FancyButtonPrimitive from '@/components/ui/fancy-button';
-import { fancyButtonVariants } from '@/components/ui/fancy-button';
-import type { VariantProps } from '@/utils/tv';
+import * as FancyButtonPrimitive from '@coreui/ui-v1/fancy-button';
+import { fancyButtonVariants } from '@coreui/ui-v1/fancy-button';
+import type { VariantProps } from '@coreui/utils/tv';
 
 type FancyButtonProps = VariantProps<typeof fancyButtonVariants> &
   React.ButtonHTMLAttributes<HTMLButtonElement> & {

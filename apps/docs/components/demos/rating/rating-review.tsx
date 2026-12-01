@@ -5,7 +5,7 @@ import {
   SVGStarFill,
   SVGStarHalf,
   SVGStarLine,
-} from '@/components/ui/svg-rating-icons';
+} from '@coreui/ui-v1/svg-rating-icons';
 
 function StarRating({ rating }: { rating: number }) {
   const getStarIcon = (i: number) => {
@@ -60,7 +60,7 @@ export const code = `import {
   SVGStarFill,
   SVGStarHalf,
   SVGStarLine,
-} from '@/components/ui/svg-rating-icons';
+} from '@coreui/ui-v1/svg-rating-icons';
 
 function StarRating({ rating }: { rating: number }) {
   const getStarIcon = (i: number) => {

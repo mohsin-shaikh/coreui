@@ -1,4 +1,4 @@
-import * as Radio from '@/components/ui/radio';
+import * as Radio from '@coreui/ui-v1/radio';
 
 export default function RadioDisabled() {
   return (
@@ -10,7 +10,7 @@ export default function RadioDisabled() {
   );
 }
 
-export const code = `import * as Radio from '@/components/ui/radio';
+export const code = `import * as Radio from '@coreui/ui-v1/radio';
 
 export function RadioDisabled() {
   return (

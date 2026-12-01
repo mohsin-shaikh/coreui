@@ -1,4 +1,4 @@
-import * as Dropdown from '@/components/ui/v2/dropdown';
+import * as Dropdown from '@coreui/ui/dropdown';
 
 const actions = [
   { value: 'activity', label: 'Activity' },
@@ -21,7 +21,7 @@ export default function DropdownDemo() {
   );
 }
 
-export const code = `import * as Dropdown from '@/components/ui/v2/dropdown';
+export const code = `import * as Dropdown from '@coreui/ui/dropdown';
 
 const actions = [
   { value: 'activity', label: 'Activity' },

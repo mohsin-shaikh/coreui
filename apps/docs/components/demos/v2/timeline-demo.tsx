@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Timeline from '@/components/ui/v2/timeline';
+import * as Button from '@coreui/ui/button';
+import * as Timeline from '@coreui/ui/timeline';
 
 const delivery = [
   { value: 'placed', title: 'Order placed', dateTime: '2026-11-27', time: 'November 27', description: 'Your order was received.', status: 'complete' },
@@ -52,8 +52,8 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Timeline from '@/components/ui/v2/timeline';
+import * as Button from '@coreui/ui/button';
+import * as Timeline from '@coreui/ui/timeline';
 
 const delivery = [
   { value: 'placed', title: 'Order placed', dateTime: '2026-11-27', time: 'November 27', description: 'Your order was received.', status: 'complete' },

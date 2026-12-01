@@ -6,7 +6,7 @@ import {
   RiUserLine,
 } from '@remixicon/react';
 
-import * as TabMenuVertical from '@/components/ui/tab-menu-vertical';
+import * as TabMenuVertical from '@coreui/ui-v1/tab-menu-vertical';
 
 const items = [
   {
@@ -53,7 +53,7 @@ export const code = `import {
   RiUserLine,
 } from '@remixicon/react';
 
-import * as TabMenuVertical from '@/components/ui/tab-menu-vertical';
+import * as TabMenuVertical from '@coreui/ui-v1/tab-menu-vertical';
 
 const items = [
   {

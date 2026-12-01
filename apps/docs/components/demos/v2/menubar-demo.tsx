@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import * as Menubar from '@/components/ui/v2/menubar';
+import * as Menubar from '@coreui/ui/menubar';
 
 const edits = [
   { value: 'Undo edit', label: 'Undo edit', disabled: true },
@@ -68,7 +68,7 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Menubar from '@/components/ui/v2/menubar';
+import * as Menubar from '@coreui/ui/menubar';
 
 const edits = [
   { value: 'Undo edit', label: 'Undo edit', disabled: true },

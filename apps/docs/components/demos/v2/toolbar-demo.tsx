@@ -2,11 +2,11 @@
 
 import { useId, useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Input from '@/components/ui/v2/input';
-import * as Toggle from '@/components/ui/v2/toggle';
-import * as Toolbar from '@/components/ui/v2/toolbar';
-import { cn } from '@/utils/cn';
+import * as Button from '@coreui/ui/button';
+import * as Input from '@coreui/ui/input';
+import * as Toggle from '@coreui/ui/toggle';
+import * as Toolbar from '@coreui/ui/toolbar';
+import { cn } from '@coreui/utils/cn';
 
 export default function ToolbarDemo() {
   const id = useId();
@@ -54,11 +54,11 @@ export const code = `'use client';
 
 import { useId, useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Input from '@/components/ui/v2/input';
-import * as Toggle from '@/components/ui/v2/toggle';
-import * as Toolbar from '@/components/ui/v2/toolbar';
-import { cn } from '@/utils/cn';
+import * as Button from '@coreui/ui/button';
+import * as Input from '@coreui/ui/input';
+import * as Toggle from '@coreui/ui/toggle';
+import * as Toolbar from '@coreui/ui/toolbar';
+import { cn } from '@coreui/utils/cn';
 
 export function ToolbarDemo() {
   const id = useId();

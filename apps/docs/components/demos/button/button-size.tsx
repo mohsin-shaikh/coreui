@@ -1,4 +1,4 @@
-import * as Button from '@/components/ui/button';
+import * as Button from '@coreui/ui-v1/button';
 
 export default function ButtonSize() {
   return (
@@ -55,7 +55,7 @@ export default function ButtonSize() {
   );
 }
 
-export const code = `import * as Button from '@/components/ui/button';
+export const code = `import * as Button from '@coreui/ui-v1/button';
 
 export default function ButtonSize() {
   return (

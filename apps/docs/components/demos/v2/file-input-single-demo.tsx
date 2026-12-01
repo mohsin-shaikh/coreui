@@ -1,7 +1,7 @@
 import { RiFileLine } from '@remixicon/react';
 
-import * as Field from '@/components/ui/v2/field';
-import * as FileInput from '@/components/ui/v2/file-input';
+import * as Field from '@coreui/ui/field';
+import * as FileInput from '@coreui/ui/file-input';
 
 export default function FileInputSingleDemo() {
   return (
@@ -27,8 +27,8 @@ export default function FileInputSingleDemo() {
 
 export const code = `import { RiFileLine } from '@remixicon/react';
 
-import * as Field from '@/components/ui/v2/field';
-import * as FileInput from '@/components/ui/v2/file-input';
+import * as Field from '@coreui/ui/field';
+import * as FileInput from '@coreui/ui/file-input';
 
 export function FileInputSingleDemo() {
   return (

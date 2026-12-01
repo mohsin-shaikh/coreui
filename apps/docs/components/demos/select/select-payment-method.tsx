@@ -1,8 +1,8 @@
 'use client';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 import { assetPath } from '@/lib/shared';
-import { cn } from '@/utils/cn';
+import { cn } from '@coreui/utils/cn';
 
 const paymentMethods = [
   {
@@ -83,8 +83,8 @@ export default function SelectPaymentMethod() {
 
 export const code = `'use client';
 
-import * as Select from '@/components/ui/select';
-import { cn } from '@/utils/cn';
+import * as Select from '@coreui/ui-v1/select';
+import { cn } from '@coreui/utils/cn';
 
 const paymentMethods = [
   {

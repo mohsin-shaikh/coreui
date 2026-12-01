@@ -1,5 +1,5 @@
-import * as Switch from '@/components/ui/v2/switch';
-import * as Label from '@/components/ui/v2/label';
+import * as Switch from '@coreui/ui/switch';
+import * as Label from '@coreui/ui/label';
 
 export default function SwitchWithAdvancedLabelDemo() {
   return (
@@ -18,8 +18,8 @@ export default function SwitchWithAdvancedLabelDemo() {
   );
 }
 
-export const code = `import * as Switch from '@/components/ui/v2/switch';
-import * as Label from '@/components/ui/v2/label';
+export const code = `import * as Switch from '@coreui/ui/switch';
+import * as Label from '@coreui/ui/label';
 
 export function SwitchWithAdvancedLabelDemo() {
   return (

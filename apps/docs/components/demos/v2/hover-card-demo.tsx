@@ -1,6 +1,6 @@
 'use client';
 
-import * as HoverCard from '@/components/ui/v2/hover-card';
+import * as HoverCard from '@coreui/ui/hover-card';
 
 export default function HoverCardDemo() {
   return <div className="flex flex-col items-start gap-4">
@@ -31,7 +31,7 @@ export default function HoverCardDemo() {
 
 export const code = `'use client';
 
-import * as HoverCard from '@/components/ui/v2/hover-card';
+import * as HoverCard from '@coreui/ui/hover-card';
 
 export function HoverCardDemo() {
   return <div className="flex flex-col items-start gap-4">

@@ -1,4 +1,4 @@
-import * as Select from '@/components/ui/v2/select';
+import * as Select from '@coreui/ui/select';
 
 const fruits = [
   { value: 'apple', label: 'Apple' },
@@ -28,7 +28,7 @@ export default function SelectDemo() {
   );
 }
 
-export const code = `import * as Select from '@/components/ui/v2/select';
+export const code = `import * as Select from '@coreui/ui/select';
 
 const fruits = [
   { value: 'apple', label: 'Apple' },

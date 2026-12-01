@@ -1,4 +1,4 @@
-import * as Listbox from '@/components/ui/v2/listbox';
+import * as Listbox from '@coreui/ui/listbox';
 
 const plans = [
   { value: 'free', label: 'Free' },
@@ -15,7 +15,7 @@ export default function ListboxFromDataDemo() {
   );
 }
 
-export const code = `import * as Listbox from '@/components/ui/v2/listbox';
+export const code = `import * as Listbox from '@coreui/ui/listbox';
 
 const plans = [
   { value: 'free', label: 'Free' },

@@ -2,7 +2,7 @@
 
 import { RiGlobalLine } from '@remixicon/react';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 import { assetPath } from '@/lib/shared';
 
 const countries = [
@@ -77,7 +77,7 @@ export const code = `'use client';
 
 import { RiGlobalLine } from '@remixicon/react';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 
 const countries = [
   {

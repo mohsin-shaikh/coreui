@@ -1,4 +1,4 @@
-import * as Resizable from '@/components/ui/v2/resizable';
+import * as Resizable from '@coreui/ui/resizable';
 
 export default function ResizableCollapsibleDemo() {
   return (
@@ -14,7 +14,7 @@ export default function ResizableCollapsibleDemo() {
   );
 }
 
-export const code = `import * as Resizable from '@/components/ui/v2/resizable';
+export const code = `import * as Resizable from '@coreui/ui/resizable';
 
 export function ResizableCollapsibleDemo() {
   return (

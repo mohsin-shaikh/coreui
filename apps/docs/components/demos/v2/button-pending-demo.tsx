@@ -2,7 +2,7 @@
 
 import { RiLoader4Line, RiSave3Line } from '@remixicon/react';
 
-import * as Button from '@/components/ui/v2/button';
+import * as Button from '@coreui/ui/button';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -24,7 +24,7 @@ export const code = `'use client';
 
 import { RiLoader4Line, RiSave3Line } from '@remixicon/react';
 
-import * as Button from '@/components/ui/v2/button';
+import * as Button from '@coreui/ui/button';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

@@ -1,4 +1,4 @@
-import * as ProgressBar from '@/components/ui/progress-bar';
+import * as ProgressBar from '@coreui/ui-v1/progress-bar';
 
 export default function ProgressBarColor() {
   return (
@@ -13,7 +13,7 @@ export default function ProgressBarColor() {
   );
 }
 
-export const code = `import * as ProgressBar from '@/components/ui/progress-bar';
+export const code = `import * as ProgressBar from '@coreui/ui-v1/progress-bar';
 
 export default function ProgressBarColor() {
   return (

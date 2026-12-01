@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as LinkButtonPrimitive from '@/components/ui/link-button';
-import { linkButtonVariants } from '@/components/ui/link-button';
-import type { VariantProps } from '@/utils/tv';
+import * as LinkButtonPrimitive from '@coreui/ui-v1/link-button';
+import { linkButtonVariants } from '@coreui/ui-v1/link-button';
+import type { VariantProps } from '@coreui/utils/tv';
 
 type LinkButtonProps = VariantProps<typeof linkButtonVariants> &
   React.ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -30,9 +30,9 @@ export default function LinkButtonComposition() {
 export const code = `import * as React from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as LinkButtonPrimitive from '@/components/ui/link-button';
-import { linkButtonVariants } from '@/components/ui/link-button';
-import type { VariantProps } from '@/utils/tv';
+import * as LinkButtonPrimitive from '@coreui/ui-v1/link-button';
+import { linkButtonVariants } from '@coreui/ui-v1/link-button';
+import type { VariantProps } from '@coreui/utils/tv';
 
 type LinkButtonProps = VariantProps<typeof linkButtonVariants> &
   React.ButtonHTMLAttributes<HTMLButtonElement> & {

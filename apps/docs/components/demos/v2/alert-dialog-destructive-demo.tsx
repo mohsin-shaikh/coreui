@@ -1,4 +1,4 @@
-import * as AlertDialog from '@/components/ui/v2/alert-dialog';
+import * as AlertDialog from '@coreui/ui/alert-dialog';
 
 export default function AlertDialogDestructiveDemo() {
   return (
@@ -23,7 +23,7 @@ export default function AlertDialogDestructiveDemo() {
   );
 }
 
-export const code = `import * as AlertDialog from '@/components/ui/v2/alert-dialog';
+export const code = `import * as AlertDialog from '@coreui/ui/alert-dialog';
 
 export function AlertDialogDestructiveDemo() {
   return (

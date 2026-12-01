@@ -1,8 +1,8 @@
 import { RiCloseLine, RiUser6Line } from '@remixicon/react';
 
-import * as Button from '@/components/ui/button';
-import * as CompactButton from '@/components/ui/compact-button';
-import * as Popover from '@/components/ui/popover';
+import * as Button from '@coreui/ui-v1/button';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
+import * as Popover from '@coreui/ui-v1/popover';
 
 export default function PopoverPosition() {
   return (
@@ -159,9 +159,9 @@ export default function PopoverPosition() {
 
 export const code = `import { RiCloseLine, RiUser6Line } from '@remixicon/react';
 
-import * as Button from '@/components/ui/button';
-import * as CompactButton from '@/components/ui/compact-button';
-import * as Popover from '@/components/ui/popover';
+import * as Button from '@coreui/ui-v1/button';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
+import * as Popover from '@coreui/ui-v1/popover';
 
 export function PopoverPosition() {
   return (

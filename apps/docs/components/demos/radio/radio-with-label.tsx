@@ -1,5 +1,5 @@
-import * as Label from '@/components/ui/label';
-import * as Radio from '@/components/ui/radio';
+import * as Label from '@coreui/ui-v1/label';
+import * as Radio from '@coreui/ui-v1/radio';
 
 export default function RadioWithLabel() {
   return (
@@ -37,8 +37,8 @@ export default function RadioWithLabel() {
   );
 }
 
-export const code = `import * as Label from '@/components/ui/label';
-import * as Radio from '@/components/ui/radio';
+export const code = `import * as Label from '@coreui/ui-v1/label';
+import * as Radio from '@coreui/ui-v1/radio';
 
 export function RadioWithLabel() {
   return (

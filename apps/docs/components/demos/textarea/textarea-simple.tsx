@@ -1,4 +1,4 @@
-import * as Textarea from '@/components/ui/textarea';
+import * as Textarea from '@coreui/ui-v1/textarea';
 
 export default function TextareaSimple() {
   return (
@@ -8,7 +8,7 @@ export default function TextareaSimple() {
   );
 }
 
-export const code = `import * as Textarea from '@/components/ui/textarea';
+export const code = `import * as Textarea from '@coreui/ui-v1/textarea';
 
 export function TextareaSimple() {
   return (

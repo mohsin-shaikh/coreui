@@ -9,9 +9,9 @@ import {
   RiLock2Line,
 } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
-import { cn } from '@/utils/cn';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
+import { cn } from '@coreui/utils/cn';
 
 const defaultLevelColors = {
   1: 'text-error-base',
@@ -179,9 +179,9 @@ import {
   RiLock2Line,
 } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
-import { cn } from '@/utils/cn';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
+import { cn } from '@coreui/utils/cn';
 
 const defaultLevelColors = {
   1: 'text-error-base',

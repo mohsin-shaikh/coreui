@@ -1,6 +1,6 @@
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as FancyButton from '@/components/ui/fancy-button';
+import * as FancyButton from '@coreui/ui-v1/fancy-button';
 
 export default function FancyButtonWithIcon() {
   return (
@@ -13,7 +13,7 @@ export default function FancyButtonWithIcon() {
 
 export const code = `import { RiArrowRightLine } from '@remixicon/react';
 
-import * as FancyButton from '@/components/ui/fancy-button';
+import * as FancyButton from '@coreui/ui-v1/fancy-button';
 
 export default function FancyButtonWithIcon() {
   return (

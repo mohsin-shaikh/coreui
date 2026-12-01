@@ -1,5 +1,5 @@
-import * as Radio from '@/components/ui/v2/radio';
-import * as Label from '@/components/ui/v2/label';
+import * as Radio from '@coreui/ui/radio';
+import * as Label from '@coreui/ui/label';
 
 const plans = [
   { value: 'starter', label: 'Starter', note: 'Free', description: 'For individuals trying things out.' },
@@ -27,8 +27,8 @@ export default function RadioWithAdvancedLabelDemo() {
   );
 }
 
-export const code = `import * as Radio from '@/components/ui/v2/radio';
-import * as Label from '@/components/ui/v2/label';
+export const code = `import * as Radio from '@coreui/ui/radio';
+import * as Label from '@coreui/ui/label';
 
 const plans = [
   { value: 'starter', label: 'Starter', note: 'Free', description: 'For individuals trying things out.' },

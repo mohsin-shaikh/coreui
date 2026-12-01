@@ -1,10 +1,10 @@
 import type { ElementType } from 'react';
 import { RiCloseLine } from '@remixicon/react';
 
-import * as Banner from '@/components/ui/banner';
-import { bannerVariants } from '@/components/ui/banner';
-import * as LinkButton from '@/components/ui/link-button';
-import type { VariantProps } from '@/utils/tv';
+import * as Banner from '@coreui/ui-v1/banner';
+import { bannerVariants } from '@coreui/ui-v1/banner';
+import * as LinkButton from '@coreui/ui-v1/link-button';
+import type { VariantProps } from '@coreui/utils/tv';
 
 type BannerExampleProps = {
   variant: NonNullable<VariantProps<typeof bannerVariants>['variant']>;

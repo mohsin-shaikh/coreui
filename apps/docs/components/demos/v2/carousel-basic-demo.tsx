@@ -1,4 +1,4 @@
-import * as Carousel from '@/components/ui/v2/carousel';
+import * as Carousel from '@coreui/ui/carousel';
 
 const slides = ['Typography', 'Color', 'Layout'];
 
@@ -27,7 +27,7 @@ export default function CarouselBasicDemo() {
   );
 }
 
-export const code = `import * as Carousel from '@/components/ui/v2/carousel';
+export const code = `import * as Carousel from '@coreui/ui/carousel';
 
 const slides = ['Typography', 'Color', 'Layout'];
 

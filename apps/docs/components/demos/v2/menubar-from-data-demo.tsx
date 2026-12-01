@@ -1,4 +1,4 @@
-import * as Menubar from '@/components/ui/v2/menubar';
+import * as Menubar from '@coreui/ui/menubar';
 
 export default function MenubarFromDataDemo() {
   return (
@@ -24,7 +24,7 @@ export default function MenubarFromDataDemo() {
   );
 }
 
-export const code = `import * as Menubar from '@/components/ui/v2/menubar';
+export const code = `import * as Menubar from '@coreui/ui/menubar';
 
 export function MenubarFromDataDemo() {
   return (

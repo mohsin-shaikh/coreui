@@ -1,4 +1,4 @@
-import * as Dialog from '@/components/ui/v2/dialog';
+import * as Dialog from '@coreui/ui/dialog';
 
 function CloseIcon() {
   return (
@@ -39,7 +39,7 @@ export default function DialogDemo() {
   );
 }
 
-export const code = `import * as Dialog from '@/components/ui/v2/dialog';
+export const code = `import * as Dialog from '@coreui/ui/dialog';
 
 function CloseIcon() {
   return (

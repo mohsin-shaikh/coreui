@@ -7,8 +7,8 @@ import { type ToggleGroupSingleProps } from '@radix-ui/react-toggle-group';
 import {
   SVGHeartFill,
   SVGStarFill,
-} from '@/components/ui/svg-rating-icons';
-import { cn } from '@/utils/cn';
+} from '@coreui/ui-v1/svg-rating-icons';
+import { cn } from '@coreui/utils/cn';
 
 const StarRatingCells = React.forwardRef<
   React.ComponentRef<typeof ToggleGroupPrimitive.Root>,
@@ -103,8 +103,8 @@ import { type ToggleGroupSingleProps } from '@radix-ui/react-toggle-group';
 import {
   SVGHeartFill,
   SVGStarFill,
-} from '@/components/ui/svg-rating-icons';
-import { cn } from '@/utils/cn';
+} from '@coreui/ui-v1/svg-rating-icons';
+import { cn } from '@coreui/utils/cn';
 
 const StarRatingCells = React.forwardRef<
   React.ComponentRef<typeof ToggleGroupPrimitive.Root>,

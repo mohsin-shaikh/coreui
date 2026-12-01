@@ -1,7 +1,7 @@
 import { RiArrowLeftRightLine } from '@remixicon/react';
 
-import * as Field from '@/components/ui/v2/field';
-import * as NumberInput from '@/components/ui/v2/number-input';
+import * as Field from '@coreui/ui/field';
+import * as NumberInput from '@coreui/ui/number-input';
 
 export default function NumberInputScrubAreaDemo() {
   return (
@@ -23,8 +23,8 @@ export default function NumberInputScrubAreaDemo() {
 
 export const code = `import { RiArrowLeftRightLine } from '@remixicon/react';
 
-import * as Field from '@/components/ui/v2/field';
-import * as NumberInput from '@/components/ui/v2/number-input';
+import * as Field from '@coreui/ui/field';
+import * as NumberInput from '@coreui/ui/number-input';
 
 export function NumberInputScrubAreaDemo() {
   return (

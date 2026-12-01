@@ -1,4 +1,4 @@
-import * as Accordion from '@/components/ui/v2/accordion';
+import * as Accordion from '@coreui/ui/accordion';
 
 export default function AccordionMultipleDemo() {
   return (
@@ -36,7 +36,7 @@ export default function AccordionMultipleDemo() {
   );
 }
 
-export const code = `import * as Accordion from '@/components/ui/v2/accordion';
+export const code = `import * as Accordion from '@coreui/ui/accordion';
 
 export function AccordionMultipleDemo() {
   return (

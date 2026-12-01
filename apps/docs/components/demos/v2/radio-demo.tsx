@@ -1,4 +1,4 @@
-import * as Radio from '@/components/ui/v2/radio';
+import * as Radio from '@coreui/ui/radio';
 
 const speeds = [
   { value: 'standard', label: 'Standard' },
@@ -22,7 +22,7 @@ export default function RadioDemo() {
   );
 }
 
-export const code = `import * as Radio from '@/components/ui/v2/radio';
+export const code = `import * as Radio from '@coreui/ui/radio';
 
 const speeds = [
   { value: 'standard', label: 'Standard' },

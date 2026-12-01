@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import * as Button from '@/components/ui/button';
+import * as Button from '@coreui/ui-v1/button';
 
 export default function ButtonAsChild() {
   return (
@@ -12,7 +12,7 @@ export default function ButtonAsChild() {
 
 export const code = `import Link from 'next/link';
 
-import * as Button from '@/components/ui/button';
+import * as Button from '@coreui/ui-v1/button';
 
 export default function ButtonAsChild() {
   return (

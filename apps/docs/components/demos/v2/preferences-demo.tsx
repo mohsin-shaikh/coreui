@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as Preferences from '@/components/ui/v2/preferences';
-import * as SegmentedControl from '@/components/ui/v2/segmented-control';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as Preferences from '@coreui/ui/preferences';
+import * as SegmentedControl from '@coreui/ui/segmented-control';
 
 const files = [
   { name: 'Product roadmap.pdf', detail: '2.4 MB' }, { name: 'Launch checklist.md', detail: '12 KB' },
@@ -35,10 +35,10 @@ export default function PreferencesDemo() {
 export const code = `'use client';
 
 import { useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as Preferences from '@/components/ui/v2/preferences';
-import * as SegmentedControl from '@/components/ui/v2/segmented-control';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as Preferences from '@coreui/ui/preferences';
+import * as SegmentedControl from '@coreui/ui/segmented-control';
 
 const files = [
   { name: 'Product roadmap.pdf', detail: '2.4 MB' }, { name: 'Launch checklist.md', detail: '12 KB' },

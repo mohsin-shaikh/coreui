@@ -2,7 +2,7 @@
 
 import { useId } from 'react';
 
-import * as Resizable from '@/components/ui/v2/resizable';
+import * as Resizable from '@coreui/ui/resizable';
 
 export default function ResizableDemo() {
   const id = useId();
@@ -36,7 +36,7 @@ export const code = `'use client';
 
 import { useId } from 'react';
 
-import * as Resizable from '@/components/ui/v2/resizable';
+import * as Resizable from '@coreui/ui/resizable';
 
 export function ResizableDemo() {
   const id = useId();

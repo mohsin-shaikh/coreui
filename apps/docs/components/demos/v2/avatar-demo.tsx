@@ -1,6 +1,6 @@
 import { RiUserLine } from '@remixicon/react';
 
-import * as Avatar from '@/components/ui/v2/avatar';
+import * as Avatar from '@coreui/ui/avatar';
 import { assetPath } from '@/lib/shared';
 
 const sizes = ['80', '72', '64', '56', '48', '40', '32', '24', '20'] as const;
@@ -38,7 +38,7 @@ export default function AvatarDemo() {
 
 export const code = `import { RiUserLine } from '@remixicon/react';
 
-import * as Avatar from '@/components/ui/v2/avatar';
+import * as Avatar from '@coreui/ui/avatar';
 
 const sizes = ['80', '72', '64', '56', '48', '40', '32', '24', '20'] as const;
 

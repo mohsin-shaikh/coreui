@@ -1,9 +1,9 @@
 'use client';
 
 import { useId, useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as ColorPicker from '@/components/ui/v2/color-picker';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as ColorPicker from '@coreui/ui/color-picker';
+import * as Field from '@coreui/ui/field';
 
 const presets = [
   { label: 'Blue', value: '#335cff' }, { label: 'Purple', value: '#7d52f4' },
@@ -36,9 +36,9 @@ export default function ColorPickerDemo() {
 export const code = `'use client';
 
 import { useId, useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as ColorPicker from '@/components/ui/v2/color-picker';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as ColorPicker from '@coreui/ui/color-picker';
+import * as Field from '@coreui/ui/field';
 
 const presets = [
   { label: 'Blue', value: '#335cff' }, { label: 'Purple', value: '#7d52f4' },

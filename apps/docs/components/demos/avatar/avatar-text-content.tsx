@@ -1,4 +1,4 @@
-import * as Avatar from '@/components/ui/avatar';
+import * as Avatar from '@coreui/ui-v1/avatar';
 
 export default function AvatarTextContent() {
   return (
@@ -10,7 +10,7 @@ export default function AvatarTextContent() {
   );
 }
 
-export const code = `import * as Avatar from '@/components/ui/avatar';
+export const code = `import * as Avatar from '@coreui/ui-v1/avatar';
 
 export function AvatarText() {
   return (

@@ -1,4 +1,4 @@
-import * as DatePicker from '@/components/ui/v2/date-picker';
+import * as DatePicker from '@coreui/ui/date-picker';
 
 export default function DatePickerRangeDemo() {
   return (
@@ -16,7 +16,7 @@ export default function DatePickerRangeDemo() {
   );
 }
 
-export const code = `import * as DatePicker from '@/components/ui/v2/date-picker';
+export const code = `import * as DatePicker from '@coreui/ui/date-picker';
 
 export function DatePickerRangeDemo() {
   return (

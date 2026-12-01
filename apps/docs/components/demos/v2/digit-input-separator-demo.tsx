@@ -1,4 +1,4 @@
-import * as DigitInput from '@/components/ui/v2/digit-input';
+import * as DigitInput from '@coreui/ui/digit-input';
 
 export default function DigitInputSeparatorDemo() {
   return (
@@ -16,7 +16,7 @@ export default function DigitInputSeparatorDemo() {
   );
 }
 
-export const code = `import * as DigitInput from '@/components/ui/v2/digit-input';
+export const code = `import * as DigitInput from '@coreui/ui/digit-input';
 
 export function DigitInputSeparatorDemo() {
   return (

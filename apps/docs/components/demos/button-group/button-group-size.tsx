@@ -4,7 +4,7 @@ import {
   RiListUnordered,
 } from '@remixicon/react';
 
-import * as ButtonGroup from '@/components/ui/button-group';
+import * as ButtonGroup from '@coreui/ui-v1/button-group';
 
 export default function ButtonGroupSize() {
   return (
@@ -61,7 +61,7 @@ export const code = `import {
   RiListUnordered,
 } from '@remixicon/react';
 
-import * as ButtonGroup from '@/components/ui/button-group';
+import * as ButtonGroup from '@coreui/ui-v1/button-group';
 
 export default function ButtonGroupSize() {
   return (

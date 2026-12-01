@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as DateInput from '@/components/ui/v2/date-input';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as DateInput from '@coreui/ui/date-input';
+import * as Field from '@coreui/ui/field';
 
 export default function DateInputDemo() {
   const [submitted, setSubmitted] = useState<string | null>(null);
@@ -38,9 +38,9 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as DateInput from '@/components/ui/v2/date-input';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as DateInput from '@coreui/ui/date-input';
+import * as Field from '@coreui/ui/field';
 
 export function DateInputDemo() {
   const [submitted, setSubmitted] = useState<string | null>(null);

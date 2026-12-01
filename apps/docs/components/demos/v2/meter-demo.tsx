@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-import * as Meter from '@/components/ui/v2/meter';
-import * as Slider from '@/components/ui/v2/slider';
+import * as Meter from '@coreui/ui/meter';
+import * as Slider from '@coreui/ui/slider';
 
 export default function MeterDemo() {
   const [storage, setStorage] = useState(125);
@@ -38,8 +38,8 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Meter from '@/components/ui/v2/meter';
-import * as Slider from '@/components/ui/v2/slider';
+import * as Meter from '@coreui/ui/meter';
+import * as Slider from '@coreui/ui/slider';
 
 export function MeterDemo() {
   const [storage, setStorage] = useState(125);

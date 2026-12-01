@@ -1,4 +1,4 @@
-import * as Tree from '@/components/ui/v2/tree';
+import * as Tree from '@coreui/ui/tree';
 
 export default function TreeFromPathsDemo() {
   return (
@@ -11,7 +11,7 @@ export default function TreeFromPathsDemo() {
   );
 }
 
-export const code = `import * as Tree from '@/components/ui/v2/tree';
+export const code = `import * as Tree from '@coreui/ui/tree';
 
 export function TreeFromPathsDemo() {
   return (

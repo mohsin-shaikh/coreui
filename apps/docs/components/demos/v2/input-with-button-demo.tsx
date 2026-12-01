@@ -1,5 +1,5 @@
-import * as Button from '@/components/ui/v2/button';
-import * as Input from '@/components/ui/v2/input';
+import * as Button from '@coreui/ui/button';
+import * as Input from '@coreui/ui/input';
 
 export default function InputWithButtonDemo() {
   return (
@@ -12,8 +12,8 @@ export default function InputWithButtonDemo() {
   );
 }
 
-export const code = `import * as Button from '@/components/ui/v2/button';
-import * as Input from '@/components/ui/v2/input';
+export const code = `import * as Button from '@coreui/ui/button';
+import * as Input from '@coreui/ui/input';
 
 export function InputWithButtonDemo() {
   return (

@@ -26,7 +26,7 @@ function title(name: string) {
  */
 export async function V2Installation({ name }: { name: string }) {
   const { packages, components } = await getInstallInfo(name);
-  const file = `components/ui/v2/${name}.tsx`;
+  const file = `@coreui/ui/src/${name}.tsx`;
 
   return (
     <Steps>
@@ -65,7 +65,7 @@ export async function V2Installation({ name }: { name: string }) {
         <h3>
           Create <code>{`components/ui/${name}.tsx`}</code> and paste the following code into it.
         </h3>
-        <ComponentSource src={file} title={file} />
+        <ComponentSource src={file} title={`components/ui/${name}.tsx`} />
       </Step>
       <Step>
         <h3>Check the import paths to ensure they match your project setup.</h3>

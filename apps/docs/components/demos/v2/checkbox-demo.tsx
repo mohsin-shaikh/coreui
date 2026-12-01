@@ -1,4 +1,4 @@
-import * as Checkbox from '@/components/ui/v2/checkbox';
+import * as Checkbox from '@coreui/ui/checkbox';
 
 export default function CheckboxDemo() {
   return (
@@ -9,7 +9,7 @@ export default function CheckboxDemo() {
   );
 }
 
-export const code = `import * as Checkbox from '@/components/ui/v2/checkbox';
+export const code = `import * as Checkbox from '@coreui/ui/checkbox';
 
 export function CheckboxDemo() {
   return (

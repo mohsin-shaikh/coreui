@@ -1,1 +1,1 @@
-export { cn, type ClassValue, twMergeConfig } from '@/utils/cn';
+export { cn, type ClassValue, twMergeConfig } from '@coreui/utils/cn';

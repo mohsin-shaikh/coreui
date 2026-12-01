@@ -1,6 +1,6 @@
 'use client';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 
 const pages = [
   { value: '1', label: '1' },
@@ -29,7 +29,7 @@ export default function SelectCompactPaging() {
 
 export const code = `'use client';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 
 const pages = [
   { value: '1', label: '1' },

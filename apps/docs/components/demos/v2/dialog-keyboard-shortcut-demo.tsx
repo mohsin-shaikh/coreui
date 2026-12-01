@@ -1,4 +1,4 @@
-import * as Dialog from '@/components/ui/v2/dialog';
+import * as Dialog from '@coreui/ui/dialog';
 
 export default function DialogKeyboardShortcutDemo() {
   return (
@@ -21,7 +21,7 @@ export default function DialogKeyboardShortcutDemo() {
   );
 }
 
-export const code = `import * as Dialog from '@/components/ui/v2/dialog';
+export const code = `import * as Dialog from '@coreui/ui/dialog';
 
 export function DialogKeyboardShortcutDemo() {
   return (

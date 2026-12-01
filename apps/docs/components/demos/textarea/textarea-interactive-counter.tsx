@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import * as Textarea from '@/components/ui/textarea';
+import * as Textarea from '@coreui/ui-v1/textarea';
 
 export default function TextareaInteractiveCounter() {
   const [value, setValue] = React.useState('');
@@ -24,7 +24,7 @@ export const code = `'use client';
 
 import * as React from 'react';
 
-import * as Textarea from '@/components/ui/textarea';
+import * as Textarea from '@coreui/ui-v1/textarea';
 
 export function TextareaInteractiveCounter() {
   const [value, setValue] = React.useState('');

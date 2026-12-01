@@ -1,4 +1,4 @@
-import * as Tree from '@/components/ui/v2/tree';
+import * as Tree from '@coreui/ui/tree';
 
 const topics: Tree.TreeItemData[] = [
   { value: 'design', label: 'Design', children: [{ value: 'typography', label: 'Typography' }, { value: 'color', label: 'Color' }] },
@@ -19,7 +19,7 @@ export default function TreeCheckboxesDemo() {
   );
 }
 
-export const code = `import * as Tree from '@/components/ui/v2/tree';
+export const code = `import * as Tree from '@coreui/ui/tree';
 
 const topics: Tree.TreeItemData[] = [
   { value: 'design', label: 'Design', children: [{ value: 'typography', label: 'Typography' }, { value: 'color', label: 'Color' }] },

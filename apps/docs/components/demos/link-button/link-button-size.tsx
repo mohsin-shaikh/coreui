@@ -1,4 +1,4 @@
-import * as LinkButton from '@/components/ui/link-button';
+import * as LinkButton from '@coreui/ui-v1/link-button';
 
 export default function LinkButtonSize() {
   return (
@@ -9,7 +9,7 @@ export default function LinkButtonSize() {
   );
 }
 
-export const code = `import * as LinkButton from '@/components/ui/link-button';
+export const code = `import * as LinkButton from '@coreui/ui-v1/link-button';
 
 export default function LinkButtonSize() {
   return (

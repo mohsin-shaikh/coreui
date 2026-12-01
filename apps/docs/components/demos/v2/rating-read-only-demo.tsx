@@ -1,4 +1,4 @@
-import * as Rating from '@/components/ui/v2/rating';
+import * as Rating from '@coreui/ui/rating';
 
 export default function RatingReadOnlyDemo() {
   return (
@@ -10,7 +10,7 @@ export default function RatingReadOnlyDemo() {
   );
 }
 
-export const code = `import * as Rating from '@/components/ui/v2/rating';
+export const code = `import * as Rating from '@coreui/ui/rating';
 
 export function RatingReadOnlyDemo() {
   return (

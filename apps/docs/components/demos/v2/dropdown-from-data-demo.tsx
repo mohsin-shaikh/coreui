@@ -1,4 +1,4 @@
-import * as Dropdown from '@/components/ui/v2/dropdown';
+import * as Dropdown from '@coreui/ui/dropdown';
 
 export default function DropdownFromDataDemo() {
   return (
@@ -29,7 +29,7 @@ export default function DropdownFromDataDemo() {
   );
 }
 
-export const code = `import * as Dropdown from '@/components/ui/v2/dropdown';
+export const code = `import * as Dropdown from '@coreui/ui/dropdown';
 
 export function DropdownFromDataDemo() {
   return (

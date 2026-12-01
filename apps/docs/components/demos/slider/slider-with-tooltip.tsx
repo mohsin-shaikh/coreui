@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 
-import * as Slider from '@/components/ui/slider';
-import * as Tooltip from '@/components/ui/tooltip';
+import * as Slider from '@coreui/ui-v1/slider';
+import * as Tooltip from '@coreui/ui-v1/tooltip';
 
 export default function SliderWithTooltip() {
   const [value, setValue] = React.useState<number[]>([300, 450]);
@@ -58,8 +58,8 @@ export const code = `'use client';
 
 import * as React from 'react';
 
-import * as Slider from '@/components/ui/slider';
-import * as Tooltip from '@/components/ui/tooltip';
+import * as Slider from '@coreui/ui-v1/slider';
+import * as Tooltip from '@coreui/ui-v1/tooltip';
 
 export function SliderWithTooltip() {
   const [value, setValue] = React.useState<number[]>([300, 450]);

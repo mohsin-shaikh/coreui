@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import * as Select from '@/components/ui/v2/select';
+import * as Select from '@coreui/ui/select';
 
 const regions = [
   {
@@ -70,7 +70,7 @@ export const code = `'use client';
 
 import * as React from 'react';
 
-import * as Select from '@/components/ui/v2/select';
+import * as Select from '@coreui/ui/select';
 
 const regions = [
   {

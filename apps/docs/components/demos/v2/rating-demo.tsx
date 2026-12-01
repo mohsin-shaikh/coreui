@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Rating from '@/components/ui/v2/rating';
+import * as Button from '@coreui/ui/button';
+import * as Rating from '@coreui/ui/rating';
 
 export default function RatingDemo() {
   const [value, setValue] = useState<number | null>(3.5);
@@ -51,8 +51,8 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Rating from '@/components/ui/v2/rating';
+import * as Button from '@coreui/ui/button';
+import * as Rating from '@coreui/ui/rating';
 
 export function RatingDemo() {
   const [value, setValue] = useState<number | null>(3.5);

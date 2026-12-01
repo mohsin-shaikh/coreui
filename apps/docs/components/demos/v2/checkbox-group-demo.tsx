@@ -1,4 +1,4 @@
-import * as Checkbox from '@/components/ui/v2/checkbox';
+import * as Checkbox from '@coreui/ui/checkbox';
 
 const notifications = [
   { value: 'comments', label: 'Comments' },
@@ -32,7 +32,7 @@ export default function CheckboxGroupDemo() {
   );
 }
 
-export const code = `import * as Checkbox from '@/components/ui/v2/checkbox';
+export const code = `import * as Checkbox from '@coreui/ui/checkbox';
 
 const notifications = [
   { value: 'comments', label: 'Comments' },

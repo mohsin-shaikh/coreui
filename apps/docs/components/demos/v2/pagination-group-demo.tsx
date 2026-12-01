@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import * as Pagination from '@/components/ui/v2/pagination';
+import * as Pagination from '@coreui/ui/pagination';
 
 export default function PaginationGroupDemo() {
   const [page, setPage] = useState(3);
@@ -34,7 +34,7 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Pagination from '@/components/ui/v2/pagination';
+import * as Pagination from '@coreui/ui/pagination';
 
 export function PaginationGroupDemo() {
   const [page, setPage] = useState(3);

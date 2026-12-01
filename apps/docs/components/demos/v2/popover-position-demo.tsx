@@ -1,4 +1,4 @@
-import * as Popover from '@/components/ui/v2/popover';
+import * as Popover from '@coreui/ui/popover';
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 
@@ -18,7 +18,7 @@ export default function PopoverPositionDemo() {
   );
 }
 
-export const code = `import * as Popover from '@/components/ui/v2/popover';
+export const code = `import * as Popover from '@coreui/ui/popover';
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 

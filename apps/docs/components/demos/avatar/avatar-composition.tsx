@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import * as AvatarPrimitives from '@/components/ui/avatar';
+import * as AvatarPrimitives from '@coreui/ui-v1/avatar';
 import { assetPath } from '@/lib/shared';
 
 type AvatarProps = {
@@ -37,7 +37,7 @@ export default function AvatarComposition() {
 
 export const code = `import * as React from 'react';
 
-import * as AvatarPrimitives from '@/components/ui/avatar';
+import * as AvatarPrimitives from '@coreui/ui-v1/avatar';
 
 type AvatarProps = {
   src?: string;

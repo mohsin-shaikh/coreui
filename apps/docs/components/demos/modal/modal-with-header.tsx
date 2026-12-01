@@ -3,11 +3,11 @@
 import * as React from 'react';
 import { RiChatSettingsLine } from '@remixicon/react';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Button from '@/components/ui/button';
-import * as Modal from '@/components/ui/modal';
-import * as SegmentedControl from '@/components/ui/segmented-control';
-import * as Switch from '@/components/ui/switch';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Button from '@coreui/ui-v1/button';
+import * as Modal from '@coreui/ui-v1/modal';
+import * as SegmentedControl from '@coreui/ui-v1/segmented-control';
+import * as Switch from '@coreui/ui-v1/switch';
 import { assetPath } from '@/lib/shared';
 
 export default function ModalWithHeader() {
@@ -111,11 +111,11 @@ export const code = `'use client';
 import * as React from 'react';
 import { RiChatSettingsLine } from '@remixicon/react';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Button from '@/components/ui/button';
-import * as Modal from '@/components/ui/modal';
-import * as SegmentedControl from '@/components/ui/segmented-control';
-import * as Switch from '@/components/ui/switch';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Button from '@coreui/ui-v1/button';
+import * as Modal from '@coreui/ui-v1/modal';
+import * as SegmentedControl from '@coreui/ui-v1/segmented-control';
+import * as Switch from '@coreui/ui-v1/switch';
 
 export function ModalWithHeader() {
   const [open, setOpen] = React.useState(false);

@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 
-import * as Button from '@/components/ui/button';
-import * as Drawer from '@/components/ui/drawer';
+import * as Button from '@coreui/ui-v1/button';
+import * as Drawer from '@coreui/ui-v1/drawer';
 
 export default function DrawerBasic() {
   return (
@@ -42,8 +42,8 @@ export const code = `'use client';
 
 import * as React from 'react';
 
-import * as Button from '@/components/ui/button';
-import * as Drawer from '@/components/ui/drawer';
+import * as Button from '@coreui/ui-v1/button';
+import * as Drawer from '@coreui/ui-v1/drawer';
 
 export function DrawerBasic() {
   return (

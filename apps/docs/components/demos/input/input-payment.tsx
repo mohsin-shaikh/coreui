@@ -4,8 +4,8 @@ import * as React from 'react';
 import { RiBankCardLine } from '@remixicon/react';
 import { usePaymentInputs } from 'react-payment-inputs';
 
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 import { assetPath } from '@/lib/shared';
 import Image from 'next/image';
 
@@ -55,8 +55,8 @@ import * as React from 'react';
 import { RiBankCardLine } from '@remixicon/react';
 import { usePaymentInputs } from 'react-payment-inputs';
 
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 export function PaymentInput() {
   const { getCardNumberProps, meta } = usePaymentInputs();

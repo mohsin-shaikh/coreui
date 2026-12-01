@@ -1,8 +1,7 @@
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { sourceFilePath } from '@/lib/source-file';
 
-const v2Dir = 'components/ui/v2';
-const v2Import = /^@\/components\/ui\/v2\/([a-z-]+)$/;
+const v2Import = /^\.\/([a-z-]+)$/;
 const corePackages = ['@ui-sdk/react', '@ui-sdk/core'];
 
 export type InstallInfo = {
@@ -24,6 +23,8 @@ export function importSpecifiers(source: string): string[] {
 /** Turns `@ui-sdk/react/select` into `@ui-sdk/react` and `lodash/get` into `lodash`. */
 export function packageName(specifier: string): string | null {
   if (specifier.startsWith('.') || specifier.startsWith('@/')) return null;
+  // Workspace packages, like `@coreui/utils`, are files the setup guide copies in.
+  if (specifier.startsWith('@coreui/')) return null;
   if (specifier.startsWith('node:')) return null;
   const parts = specifier.split('/');
   return specifier.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0];
@@ -50,7 +51,7 @@ export function parseInstallInfo(source: string): InstallInfo {
 }
 
 async function readComponent(name: string) {
-  return readFile(join(/* turbopackIgnore: true */ process.cwd(), v2Dir, `${name}.tsx`), 'utf8');
+  return readFile(sourceFilePath(`@coreui/ui/src/${name}.tsx`), 'utf8');
 }
 
 /**

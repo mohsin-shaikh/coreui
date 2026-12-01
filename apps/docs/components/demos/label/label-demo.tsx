@@ -1,4 +1,4 @@
-import * as Label from '@/components/ui/label';
+import * as Label from '@coreui/ui-v1/label';
 
 export default function LabelDemo() {
   return (
@@ -10,7 +10,7 @@ export default function LabelDemo() {
   );
 }
 
-export const code = `import * as Label from '@/components/ui/label';
+export const code = `import * as Label from '@coreui/ui-v1/label';
 
 export function LabelDemo() {
   return (

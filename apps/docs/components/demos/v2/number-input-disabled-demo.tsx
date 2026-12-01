@@ -1,5 +1,5 @@
-import * as Field from '@/components/ui/v2/field';
-import * as NumberInput from '@/components/ui/v2/number-input';
+import * as Field from '@coreui/ui/field';
+import * as NumberInput from '@coreui/ui/number-input';
 
 export default function NumberInputDisabledDemo() {
   return (
@@ -16,8 +16,8 @@ export default function NumberInputDisabledDemo() {
   );
 }
 
-export const code = `import * as Field from '@/components/ui/v2/field';
-import * as NumberInput from '@/components/ui/v2/number-input';
+export const code = `import * as Field from '@coreui/ui/field';
+import * as NumberInput from '@coreui/ui/number-input';
 
 export function NumberInputDisabledDemo() {
   return (

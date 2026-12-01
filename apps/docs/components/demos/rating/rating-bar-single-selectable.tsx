@@ -4,7 +4,7 @@ import * as React from 'react';
 import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group';
 import { type ToggleGroupSingleProps } from '@radix-ui/react-toggle-group';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@coreui/utils/cn';
 
 const SingleSelectRatingCells = React.forwardRef<
   React.ComponentRef<typeof ToggleGroupPrimitive.Root>,
@@ -118,7 +118,7 @@ import * as React from 'react';
 import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group';
 import { type ToggleGroupSingleProps } from '@radix-ui/react-toggle-group';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@coreui/utils/cn';
 
 const SingleSelectRatingCells = React.forwardRef<
   React.ComponentRef<typeof ToggleGroupPrimitive.Root>,

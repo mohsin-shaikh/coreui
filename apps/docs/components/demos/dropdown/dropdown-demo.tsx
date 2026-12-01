@@ -10,12 +10,12 @@ import {
   RiSettings2Line,
 } from '@remixicon/react';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Badge from '@/components/ui/badge';
-import * as Button from '@/components/ui/button';
-import * as Divider from '@/components/ui/divider';
-import * as Dropdown from '@/components/ui/dropdown';
-import * as Switch from '@/components/ui/switch';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Badge from '@coreui/ui-v1/badge';
+import * as Button from '@coreui/ui-v1/button';
+import * as Divider from '@coreui/ui-v1/divider';
+import * as Dropdown from '@coreui/ui-v1/dropdown';
+import * as Switch from '@coreui/ui-v1/switch';
 import { assetPath } from '@/lib/shared';
 
 function CustomVerifiedIconSVG(props: React.SVGProps<SVGSVGElement>) {
@@ -127,12 +127,12 @@ import {
   RiSettings2Line,
 } from '@remixicon/react';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Badge from '@/components/ui/badge';
-import * as Button from '@/components/ui/button';
-import * as Divider from '@/components/ui/divider';
-import * as Dropdown from '@/components/ui/dropdown';
-import * as Switch from '@/components/ui/switch';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Badge from '@coreui/ui-v1/badge';
+import * as Button from '@coreui/ui-v1/button';
+import * as Divider from '@coreui/ui-v1/divider';
+import * as Dropdown from '@coreui/ui-v1/dropdown';
+import * as Switch from '@coreui/ui-v1/switch';
 
 function CustomVerifiedIconSVG(props: React.SVGProps<SVGSVGElement>) {
   return (

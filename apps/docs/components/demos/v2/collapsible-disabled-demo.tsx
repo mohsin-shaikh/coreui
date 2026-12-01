@@ -1,4 +1,4 @@
-import * as Collapsible from '@/components/ui/v2/collapsible';
+import * as Collapsible from '@coreui/ui/collapsible';
 
 export default function CollapsibleDisabledDemo() {
   return (
@@ -14,7 +14,7 @@ export default function CollapsibleDisabledDemo() {
   );
 }
 
-export const code = `import * as Collapsible from '@/components/ui/v2/collapsible';
+export const code = `import * as Collapsible from '@coreui/ui/collapsible';
 
 export function CollapsibleDisabledDemo() {
   return (

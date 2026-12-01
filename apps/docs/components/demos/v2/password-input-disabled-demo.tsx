@@ -1,5 +1,5 @@
-import * as Field from '@/components/ui/v2/field';
-import * as PasswordInput from '@/components/ui/v2/password-input';
+import * as Field from '@coreui/ui/field';
+import * as PasswordInput from '@coreui/ui/password-input';
 
 export default function PasswordInputDisabledDemo() {
   return (
@@ -13,8 +13,8 @@ export default function PasswordInputDisabledDemo() {
   );
 }
 
-export const code = `import * as Field from '@/components/ui/v2/field';
-import * as PasswordInput from '@/components/ui/v2/password-input';
+export const code = `import * as Field from '@coreui/ui/field';
+import * as PasswordInput from '@coreui/ui/password-input';
 
 export function PasswordInputDisabledDemo() {
   return (

@@ -1,6 +1,6 @@
 import { RiLayoutGridLine, RiListUnordered } from '@remixicon/react';
 
-import * as SegmentedControl from '@/components/ui/v2/segmented-control';
+import * as SegmentedControl from '@coreui/ui/segmented-control';
 
 export default function SegmentedControlIconOnlyDemo() {
   return (
@@ -20,7 +20,7 @@ export default function SegmentedControlIconOnlyDemo() {
 
 export const code = `import { RiLayoutGridLine, RiListUnordered } from '@remixicon/react';
 
-import * as SegmentedControl from '@/components/ui/v2/segmented-control';
+import * as SegmentedControl from '@coreui/ui/segmented-control';
 
 export function SegmentedControlIconOnlyDemo() {
   return (

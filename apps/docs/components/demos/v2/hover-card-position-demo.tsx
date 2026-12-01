@@ -1,4 +1,4 @@
-import * as HoverCard from '@/components/ui/v2/hover-card';
+import * as HoverCard from '@coreui/ui/hover-card';
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 
@@ -18,7 +18,7 @@ export default function HoverCardPositionDemo() {
   );
 }
 
-export const code = `import * as HoverCard from '@/components/ui/v2/hover-card';
+export const code = `import * as HoverCard from '@coreui/ui/hover-card';
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 

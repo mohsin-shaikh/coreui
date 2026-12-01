@@ -1,4 +1,4 @@
-import * as Select from '@/components/ui/v2/select';
+import * as Select from '@coreui/ui/select';
 
 const plans = [
   { value: 'free', label: 'Free' },
@@ -30,7 +30,7 @@ export default function SelectFromDataDemo() {
   );
 }
 
-export const code = `import * as Select from '@/components/ui/v2/select';
+export const code = `import * as Select from '@coreui/ui/select';
 
 const plans = [
   { value: 'free', label: 'Free' },

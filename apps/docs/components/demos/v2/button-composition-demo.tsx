@@ -1,6 +1,6 @@
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as ButtonPrimitive from '@/components/ui/v2/button';
+import * as ButtonPrimitive from '@coreui/ui/button';
 
 type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive.Root>, 'children'> & {
   children?: React.ReactNode;
@@ -32,7 +32,7 @@ export default function ButtonCompositionDemo() {
 
 export const code = `import { RiArrowRightLine } from '@remixicon/react';
 
-import * as ButtonPrimitive from '@/components/ui/v2/button';
+import * as ButtonPrimitive from '@coreui/ui/button';
 
 type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive.Root>, 'children'> & {
   children?: React.ReactNode;

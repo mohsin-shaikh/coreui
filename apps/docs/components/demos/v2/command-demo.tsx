@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { RiAddLine, RiArrowLeftLine, RiCalendarLine, RiCloseLine, RiDownloadLine, RiPaletteLine, RiSearchLine, RiUserLine } from '@remixicon/react';
 
-import * as Command from '@/components/ui/v2/command';
-import * as Dialog from '@/components/ui/v2/dialog';
+import * as Command from '@coreui/ui/command';
+import * as Dialog from '@coreui/ui/dialog';
 
 const actions = [
   { value: 'document', label: 'Create document', icon: RiAddLine, shortcut: 'mod+shift+n' },
@@ -82,8 +82,8 @@ export const code = `'use client';
 import { useState } from 'react';
 import { RiAddLine, RiArrowLeftLine, RiCalendarLine, RiCloseLine, RiDownloadLine, RiPaletteLine, RiSearchLine, RiUserLine } from '@remixicon/react';
 
-import * as Command from '@/components/ui/v2/command';
-import * as Dialog from '@/components/ui/v2/dialog';
+import * as Command from '@coreui/ui/command';
+import * as Dialog from '@coreui/ui/dialog';
 
 const actions = [
   { value: 'document', label: 'Create document', icon: RiAddLine, shortcut: 'mod+shift+n' },

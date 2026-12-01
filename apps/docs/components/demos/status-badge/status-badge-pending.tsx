@@ -1,6 +1,6 @@
 import { RiAlertFill } from '@remixicon/react';
 
-import * as StatusBadge from '@/components/ui/status-badge';
+import * as StatusBadge from '@coreui/ui-v1/status-badge';
 
 export default function StatusBadgePending() {
   return (
@@ -31,7 +31,7 @@ export default function StatusBadgePending() {
 
 export const code = `import { RiAlertFill } from '@remixicon/react';
 
-import * as StatusBadge from '@/components/ui/status-badge';
+import * as StatusBadge from '@coreui/ui-v1/status-badge';
 
 export function StatusBadgePending() {
   return (

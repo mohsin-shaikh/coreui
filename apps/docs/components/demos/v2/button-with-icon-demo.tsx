@@ -1,6 +1,6 @@
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as Button from '@/components/ui/v2/button';
+import * as Button from '@coreui/ui/button';
 
 export default function ButtonWithIconDemo() {
   return (
@@ -15,7 +15,7 @@ export default function ButtonWithIconDemo() {
 
 export const code = `import { RiArrowRightLine } from '@remixicon/react';
 
-import * as Button from '@/components/ui/v2/button';
+import * as Button from '@coreui/ui/button';
 
 export function ButtonWithIconDemo() {
   return (

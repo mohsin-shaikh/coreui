@@ -1,6 +1,6 @@
 import { RiInformationFill } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
+import * as Hint from '@coreui/ui-v1/hint';
 
 export default function HintDisabled() {
   return (
@@ -13,7 +13,7 @@ export default function HintDisabled() {
 
 export const code = `import { RiInformationFill } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
+import * as Hint from '@coreui/ui-v1/hint';
 
 export function HintDisabled() {
   return (

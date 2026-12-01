@@ -1,6 +1,6 @@
 'use client';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 
 const fruits = [
   { value: 'apple', label: 'Apple' },
@@ -31,7 +31,7 @@ export default function SelectDemo() {
 
 export const code = `'use client';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 
 const fruits = [
   { value: 'apple', label: 'Apple' },

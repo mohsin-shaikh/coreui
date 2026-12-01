@@ -9,12 +9,12 @@ import {
 } from 'react-aria-components';
 import type { ColorSpace } from 'react-aria-components';
 
-import * as Button from '@/components/ui/button';
-import * as ColorPicker from '@/components/ui/color-picker';
-import * as Divider from '@/components/ui/divider';
-import * as Input from '@/components/ui/input';
-import * as Popover from '@/components/ui/popover';
-import * as Select from '@/components/ui/select';
+import * as Button from '@coreui/ui-v1/button';
+import * as ColorPicker from '@coreui/ui-v1/color-picker';
+import * as Divider from '@coreui/ui-v1/divider';
+import * as Input from '@coreui/ui-v1/input';
+import * as Popover from '@coreui/ui-v1/popover';
+import * as Select from '@coreui/ui-v1/select';
 
 function EyeDropperButton() {
   return (
@@ -190,12 +190,12 @@ import {
 } from 'react-aria-components';
 import type { ColorSpace } from 'react-aria-components';
 
-import * as Button from '@/components/ui/button';
-import * as ColorPicker from '@/components/ui/color-picker';
-import * as Divider from '@/components/ui/divider';
-import * as Input from '@/components/ui/input';
-import * as Popover from '@/components/ui/popover';
-import * as Select from '@/components/ui/select';
+import * as Button from '@coreui/ui-v1/button';
+import * as ColorPicker from '@coreui/ui-v1/color-picker';
+import * as Divider from '@coreui/ui-v1/divider';
+import * as Input from '@coreui/ui-v1/input';
+import * as Popover from '@coreui/ui-v1/popover';
+import * as Select from '@coreui/ui-v1/select';
 
 function EyeDropperButton() {
   return (

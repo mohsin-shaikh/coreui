@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as ProgressBar from '@/components/ui/v2/progress-bar';
+import * as Button from '@coreui/ui/button';
+import * as ProgressBar from '@coreui/ui/progress-bar';
 
 const examples = [
   { label: 'Validating files', value: 65, color: 'orange' },
@@ -55,8 +55,8 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as ProgressBar from '@/components/ui/v2/progress-bar';
+import * as Button from '@coreui/ui/button';
+import * as ProgressBar from '@coreui/ui/progress-bar';
 
 const examples = [
   { label: 'Validating files', value: 65, color: 'orange' },

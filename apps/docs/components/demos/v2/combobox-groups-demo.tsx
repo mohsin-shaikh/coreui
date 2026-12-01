@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import * as Combobox from '@/components/ui/v2/combobox';
+import * as Combobox from '@coreui/ui/combobox';
 
 const initialGroups = [
   { label: 'Work', items: ['Bug', 'Feature', 'Docs'] },
@@ -64,7 +64,7 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Combobox from '@/components/ui/v2/combobox';
+import * as Combobox from '@coreui/ui/combobox';
 
 const initialGroups = [
   { label: 'Work', items: ['Bug', 'Feature', 'Docs'] },

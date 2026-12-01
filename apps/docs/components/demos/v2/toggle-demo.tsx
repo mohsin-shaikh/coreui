@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-import * as Toggle from '@/components/ui/v2/toggle';
-import { cn } from '@/utils/cn';
+import * as Toggle from '@coreui/ui/toggle';
+import { cn } from '@coreui/utils/cn';
 
 export default function ToggleDemo() {
   const [pinned, setPinned] = useState(false);
@@ -63,8 +63,8 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Toggle from '@/components/ui/v2/toggle';
-import { cn } from '@/utils/cn';
+import * as Toggle from '@coreui/ui/toggle';
+import { cn } from '@coreui/utils/cn';
 
 export function ToggleDemo() {
   const [pinned, setPinned] = useState(false);

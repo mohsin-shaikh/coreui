@@ -1,4 +1,4 @@
-import * as Toggle from '@/components/ui/v2/toggle';
+import * as Toggle from '@coreui/ui/toggle';
 
 export default function ToggleDisabledDemo() {
   return (
@@ -11,7 +11,7 @@ export default function ToggleDisabledDemo() {
   );
 }
 
-export const code = `import * as Toggle from '@/components/ui/v2/toggle';
+export const code = `import * as Toggle from '@coreui/ui/toggle';
 
 export function ToggleDisabledDemo() {
   return (

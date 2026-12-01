@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 
-import * as AlertDialog from '@/components/ui/v2/alert-dialog';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as Textarea from '@/components/ui/v2/textarea';
+import * as AlertDialog from '@coreui/ui/alert-dialog';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as Textarea from '@coreui/ui/textarea';
 
 const exampleDraft = 'Draft ideas for the next release.';
 
@@ -55,10 +55,10 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as AlertDialog from '@/components/ui/v2/alert-dialog';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as Textarea from '@/components/ui/v2/textarea';
+import * as AlertDialog from '@coreui/ui/alert-dialog';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as Textarea from '@coreui/ui/textarea';
 
 const exampleDraft = 'Draft ideas for the next release.';
 

@@ -2,10 +2,10 @@
 
 import { useId } from 'react';
 
-import * as Checkbox from '@/components/ui/v2/checkbox';
-import * as Input from '@/components/ui/v2/input';
-import * as Label from '@/components/ui/v2/label';
-import * as Radio from '@/components/ui/v2/radio';
+import * as Checkbox from '@coreui/ui/checkbox';
+import * as Input from '@coreui/ui/input';
+import * as Label from '@coreui/ui/label';
+import * as Radio from '@coreui/ui/radio';
 
 export default function LabelDemo() {
   const id = useId();
@@ -49,10 +49,10 @@ export const code = `'use client';
 
 import { useId } from 'react';
 
-import * as Checkbox from '@/components/ui/v2/checkbox';
-import * as Input from '@/components/ui/v2/input';
-import * as Label from '@/components/ui/v2/label';
-import * as Radio from '@/components/ui/v2/radio';
+import * as Checkbox from '@coreui/ui/checkbox';
+import * as Input from '@coreui/ui/input';
+import * as Label from '@coreui/ui/label';
+import * as Radio from '@coreui/ui/radio';
 
 export function LabelDemo() {
   const id = useId();

@@ -1,4 +1,4 @@
-import * as FileFormatIcon from '@/components/ui/file-format-icon';
+import * as FileFormatIcon from '@coreui/ui-v1/file-format-icon';
 
 const pdfColors = [
   'red',
@@ -41,7 +41,7 @@ export default function FileFormatIconDemo() {
   );
 }
 
-export const code = `import * as FileFormatIcon from '@/components/ui/file-format-icon';
+export const code = `import * as FileFormatIcon from '@coreui/ui-v1/file-format-icon';
 
 const pdfColors = [
   'red',

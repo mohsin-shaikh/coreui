@@ -1,5 +1,5 @@
-import * as Autocomplete from '@/components/ui/v2/autocomplete';
-import * as Field from '@/components/ui/v2/field';
+import * as Autocomplete from '@coreui/ui/autocomplete';
+import * as Field from '@coreui/ui/field';
 
 const cities = [
   { type: 'group' as const, label: 'Europe', items: ['Amsterdam', 'Berlin', 'Lisbon'] },
@@ -26,8 +26,8 @@ export default function AutocompleteFromDataDemo() {
   );
 }
 
-export const code = `import * as Autocomplete from '@/components/ui/v2/autocomplete';
-import * as Field from '@/components/ui/v2/field';
+export const code = `import * as Autocomplete from '@coreui/ui/autocomplete';
+import * as Field from '@coreui/ui/field';
 
 const cities = [
   { type: 'group' as const, label: 'Europe', items: ['Amsterdam', 'Berlin', 'Lisbon'] },

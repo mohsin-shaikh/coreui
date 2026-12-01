@@ -1,6 +1,6 @@
 import { RiLayoutGridLine, RiSettings2Line, RiDashboardLine } from '@remixicon/react';
 
-import * as Tabs from '@/components/ui/v2/tabs';
+import * as Tabs from '@coreui/ui/tabs';
 
 export default function TabsDemo() {
   return (
@@ -35,7 +35,7 @@ export default function TabsDemo() {
 
 export const code = `import { RiDashboardLine, RiLayoutGridLine, RiSettings2Line } from '@remixicon/react';
 
-import * as Tabs from '@/components/ui/v2/tabs';
+import * as Tabs from '@coreui/ui/tabs';
 
 export function TabsDemo() {
   return (

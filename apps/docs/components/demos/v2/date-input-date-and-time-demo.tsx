@@ -1,5 +1,5 @@
-import * as DateInput from '@/components/ui/v2/date-input';
-import * as Field from '@/components/ui/v2/field';
+import * as DateInput from '@coreui/ui/date-input';
+import * as Field from '@coreui/ui/field';
 
 export default function DateInputDateAndTimeDemo() {
   return (
@@ -10,8 +10,8 @@ export default function DateInputDateAndTimeDemo() {
   );
 }
 
-export const code = `import * as DateInput from '@/components/ui/v2/date-input';
-import * as Field from '@/components/ui/v2/field';
+export const code = `import * as DateInput from '@coreui/ui/date-input';
+import * as Field from '@coreui/ui/field';
 
 export function DateInputDateAndTimeDemo() {
   return (

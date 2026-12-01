@@ -1,5 +1,5 @@
-import * as Input from '@/components/ui/v2/input';
-import * as Label from '@/components/ui/v2/label';
+import * as Input from '@coreui/ui/input';
+import * as Label from '@coreui/ui/label';
 
 export default function LabelRequiredDemo() {
   return (
@@ -15,8 +15,8 @@ export default function LabelRequiredDemo() {
   );
 }
 
-export const code = `import * as Input from '@/components/ui/v2/input';
-import * as Label from '@/components/ui/v2/label';
+export const code = `import * as Input from '@coreui/ui/input';
+import * as Label from '@coreui/ui/label';
 
 export function LabelRequiredDemo() {
   return (

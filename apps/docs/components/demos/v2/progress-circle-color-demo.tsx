@@ -1,4 +1,4 @@
-import * as ProgressCircle from '@/components/ui/v2/progress-circle';
+import * as ProgressCircle from '@coreui/ui/progress-circle';
 
 const colors = ['primary', 'blue', 'red', 'orange', 'green'] as const;
 
@@ -12,7 +12,7 @@ export default function ProgressCircleColorDemo() {
   );
 }
 
-export const code = `import * as ProgressCircle from '@/components/ui/v2/progress-circle';
+export const code = `import * as ProgressCircle from '@coreui/ui/progress-circle';
 
 const colors = ['primary', 'blue', 'red', 'orange', 'green'] as const;
 

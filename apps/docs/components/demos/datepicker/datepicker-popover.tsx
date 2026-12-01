@@ -3,9 +3,9 @@
 import * as React from 'react';
 import { format } from 'date-fns';
 
-import * as Button from '@/components/ui/button';
-import * as DatepickerPrimivites from '@/components/ui/datepicker';
-import * as Popover from '@/components/ui/popover';
+import * as Button from '@coreui/ui-v1/button';
+import * as DatepickerPrimivites from '@coreui/ui-v1/datepicker';
+import * as Popover from '@coreui/ui-v1/popover';
 
 type SingleDatepickerProps = {
   defaultValue?: Date;
@@ -54,9 +54,9 @@ export const code = `'use client';
 import * as React from 'react';
 import { format } from 'date-fns';
 
-import * as Button from '@/components/ui/button';
-import * as DatepickerPrimivites from '@/components/ui/datepicker';
-import * as Popover from '@/components/ui/popover';
+import * as Button from '@coreui/ui-v1/button';
+import * as DatepickerPrimivites from '@coreui/ui-v1/datepicker';
+import * as Popover from '@coreui/ui-v1/popover';
 
 type SingleDatepickerProps = {
   defaultValue?: Date;

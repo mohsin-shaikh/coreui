@@ -1,4 +1,4 @@
-import * as Toggle from '@/components/ui/v2/toggle';
+import * as Toggle from '@coreui/ui/toggle';
 
 export default function ToggleSingleDemo() {
   return (
@@ -10,7 +10,7 @@ export default function ToggleSingleDemo() {
   );
 }
 
-export const code = `import * as Toggle from '@/components/ui/v2/toggle';
+export const code = `import * as Toggle from '@coreui/ui/toggle';
 
 export function ToggleSingleDemo() {
   return (

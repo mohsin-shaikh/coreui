@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as ProgressCircle from '@/components/ui/v2/progress-circle';
+import * as Button from '@coreui/ui/button';
+import * as ProgressCircle from '@coreui/ui/progress-circle';
 
 const sizes = ['80', '72', '64', '56', '48', '44'] as const;
 
@@ -46,8 +46,8 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as ProgressCircle from '@/components/ui/v2/progress-circle';
+import * as Button from '@coreui/ui/button';
+import * as ProgressCircle from '@coreui/ui/progress-circle';
 
 const sizes = ['80', '72', '64', '56', '48', '44'] as const;
 

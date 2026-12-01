@@ -1,4 +1,4 @@
-import * as Avatar from '@/components/ui/avatar';
+import * as Avatar from '@coreui/ui-v1/avatar';
 import { assetPath } from '@/lib/shared';
 
 export default function AvatarColor() {
@@ -31,7 +31,7 @@ export default function AvatarColor() {
   );
 }
 
-export const code = `import * as Avatar from '@/components/ui/avatar';
+export const code = `import * as Avatar from '@coreui/ui-v1/avatar';
 
 export function AvatarColor() {
   return (

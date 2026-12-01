@@ -1,8 +1,8 @@
 import type { ElementType } from 'react';
 
-import * as StatusBadge from '@/components/ui/status-badge';
-import type { statusBadgeVariants } from '@/components/ui/status-badge';
-import type { VariantProps } from '@/utils/tv';
+import * as StatusBadge from '@coreui/ui-v1/status-badge';
+import type { statusBadgeVariants } from '@coreui/ui-v1/status-badge';
+import type { VariantProps } from '@coreui/utils/tv';
 
 type StatusBadgeExamplesProps = {
   status: NonNullable<VariantProps<typeof statusBadgeVariants>['status']>;

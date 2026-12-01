@@ -1,8 +1,8 @@
 import { RiFileCopyLine, RiLinksLine } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
-import { cn } from '@/utils/cn';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
+import { cn } from '@coreui/utils/cn';
 
 export default function InputWithButton() {
   return (
@@ -33,9 +33,9 @@ export default function InputWithButton() {
 
 export const code = `import { RiFileCopyLine, RiLinksLine } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
-import { cn } from '@/utils/cn';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
+import { cn } from '@coreui/utils/cn';
 
 export function InputWithButton() {
   return (

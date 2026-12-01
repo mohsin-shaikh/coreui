@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as ButtonPrimitive from '@/components/ui/button';
-import { buttonVariants } from '@/components/ui/button';
-import type { VariantProps } from '@/utils/tv';
+import * as ButtonPrimitive from '@coreui/ui-v1/button';
+import { buttonVariants } from '@coreui/ui-v1/button';
+import type { VariantProps } from '@coreui/utils/tv';
 
 type ButtonProps = VariantProps<typeof buttonVariants> &
   React.ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -32,9 +32,9 @@ export default function ButtonComposition() {
 export const code = `import * as React from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as ButtonPrimitive from '@/components/ui/button';
-import type { VariantProps } from '@/utils/tv';
-import { buttonVariants } from '@/components/ui/button';
+import * as ButtonPrimitive from '@coreui/ui-v1/button';
+import type { VariantProps } from '@coreui/utils/tv';
+import { buttonVariants } from '@coreui/ui-v1/button';
 
 type ButtonProps = VariantProps<typeof buttonVariants> &
   React.ButtonHTMLAttributes<HTMLButtonElement> & {

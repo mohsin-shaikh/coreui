@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import * as VerticalStepper from '@/components/ui/vertical-stepper';
+import * as VerticalStepper from '@coreui/ui-v1/vertical-stepper';
 
 export default function VerticalStepperDemo() {
   const [activeStep, setActiveStep] = React.useState(0);
@@ -43,7 +43,7 @@ export const code = `'use client';
 
 import * as React from 'react';
 
-import * as VerticalStepper from '@/components/ui/vertical-stepper';
+import * as VerticalStepper from '@coreui/ui-v1/vertical-stepper';
 
 export function VerticalStepperDemo() {
   const [activeStep, setActiveStep] = React.useState(0);

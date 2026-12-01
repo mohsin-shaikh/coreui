@@ -1,4 +1,4 @@
-import * as Slider from '@/components/ui/v2/slider';
+import * as Slider from '@coreui/ui/slider';
 
 export default function SliderDisabledDemo() {
   return (
@@ -10,7 +10,7 @@ export default function SliderDisabledDemo() {
   );
 }
 
-export const code = `import * as Slider from '@/components/ui/v2/slider';
+export const code = `import * as Slider from '@coreui/ui/slider';
 
 export function SliderDisabledDemo() {
   return (

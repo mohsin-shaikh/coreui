@@ -1,5 +1,5 @@
-import * as ColorPicker from '@/components/ui/v2/color-picker';
-import * as Popover from '@/components/ui/v2/popover';
+import * as ColorPicker from '@coreui/ui/color-picker';
+import * as Popover from '@coreui/ui/popover';
 
 export default function ColorPickerWithPopoverDemo() {
   return (
@@ -23,8 +23,8 @@ export default function ColorPickerWithPopoverDemo() {
   );
 }
 
-export const code = `import * as ColorPicker from '@/components/ui/v2/color-picker';
-import * as Popover from '@/components/ui/v2/popover';
+export const code = `import * as ColorPicker from '@coreui/ui/color-picker';
+import * as Popover from '@coreui/ui/popover';
 
 export function ColorPickerWithPopoverDemo() {
   return (

@@ -1,4 +1,4 @@
-import * as ColorPicker from '@/components/ui/v2/color-picker';
+import * as ColorPicker from '@coreui/ui/color-picker';
 
 const presets = ['#ef4444', '#f97316', '#22c55e', '#0ea5e9', '#6366f1', '#ec4899'];
 
@@ -19,7 +19,7 @@ export default function ColorPickerChannelInputsDemo() {
   );
 }
 
-export const code = `import * as ColorPicker from '@/components/ui/v2/color-picker';
+export const code = `import * as ColorPicker from '@coreui/ui/color-picker';
 
 const presets = ['#ef4444', '#f97316', '#22c55e', '#0ea5e9', '#6366f1', '#ec4899'];
 

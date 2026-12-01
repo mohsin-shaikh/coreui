@@ -12,6 +12,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@coreui/tokens": "workspace:*",
+    "@coreui/ui": "workspace:*",
+    "@coreui/ui-v1": "workspace:*",
+    "@coreui/utils": "workspace:*",
     "@radix-ui/react-accordion": "^1.2.20",
     "@radix-ui/react-checkbox": "^1.3.11",
     "@radix-ui/react-dialog": "^1.1.23",
@@ -33,7 +37,6 @@
     "@ui-sdk/core": "0.1.0-beta.23",
     "@ui-sdk/react": "0.1.0-beta.23",
     "cmdk": "^1.1.1",
-    "cn": "0.5.2",
     "cnfast": "^0.1.0",
     "date-fns": "^3.6.0",
     "fumadocs-core": "16.14.0",
@@ -48,10 +51,10 @@
     "react-dom": "^19.2.8",
     "react-otp-input": "^3.1.1",
     "react-payment-inputs": "^1.2.0",
-    "sonner": "^2.0.7",
-    "tailwind-variants": "^3.3.0"
+    "sonner": "^2.0.7"
   },
   "devDependencies": {
+    "@coreui/config": "workspace:*",
     "@tailwindcss/postcss": "^4.3.3",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",

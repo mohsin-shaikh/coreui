@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import * as Tooltip from '@/components/ui/tooltip';
+import * as Tooltip from '@coreui/ui-v1/tooltip';
 
 export function DocsTooltipProvider({
   children,

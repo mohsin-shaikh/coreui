@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Checkbox from '@/components/ui/v2/checkbox';
-import * as Field from '@/components/ui/v2/field';
-import * as Input from '@/components/ui/v2/input';
-import * as Textarea from '@/components/ui/v2/textarea';
+import * as Button from '@coreui/ui/button';
+import * as Checkbox from '@coreui/ui/checkbox';
+import * as Field from '@coreui/ui/field';
+import * as Input from '@coreui/ui/input';
+import * as Textarea from '@coreui/ui/textarea';
 
 export default function FieldDemo() {
   const [result, setResult] = useState('');
@@ -68,11 +68,11 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Checkbox from '@/components/ui/v2/checkbox';
-import * as Field from '@/components/ui/v2/field';
-import * as Input from '@/components/ui/v2/input';
-import * as Textarea from '@/components/ui/v2/textarea';
+import * as Button from '@coreui/ui/button';
+import * as Checkbox from '@coreui/ui/checkbox';
+import * as Field from '@coreui/ui/field';
+import * as Input from '@coreui/ui/input';
+import * as Textarea from '@coreui/ui/textarea';
 
 export function FieldDemo() {
   const [result, setResult] = useState('');

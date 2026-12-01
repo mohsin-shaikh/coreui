@@ -1,6 +1,6 @@
 import { RiDeleteBinLine, RiFileCopyLine, RiPencilLine } from '@remixicon/react';
 
-import * as Dropdown from '@/components/ui/v2/dropdown';
+import * as Dropdown from '@coreui/ui/dropdown';
 
 export default function DropdownIconsAndShortcutsDemo() {
   return (
@@ -33,7 +33,7 @@ export default function DropdownIconsAndShortcutsDemo() {
 
 export const code = `import { RiDeleteBinLine, RiFileCopyLine, RiPencilLine } from '@remixicon/react';
 
-import * as Dropdown from '@/components/ui/v2/dropdown';
+import * as Dropdown from '@coreui/ui/dropdown';
 
 export function DropdownIconsAndShortcutsDemo() {
   return (

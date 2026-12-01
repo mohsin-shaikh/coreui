@@ -5,7 +5,7 @@ import {
   RiArrowRightSLine,
 } from '@remixicon/react';
 
-import * as Pagination from '@/components/ui/pagination';
+import * as Pagination from '@coreui/ui-v1/pagination';
 
 export default function PaginationGroup() {
   return (
@@ -40,7 +40,7 @@ export const code = `import {
   RiArrowRightSLine,
 } from '@remixicon/react';
 
-import * as Pagination from '@/components/ui/pagination';
+import * as Pagination from '@coreui/ui-v1/pagination';
 
 export function PaginationGroup() {
   return (

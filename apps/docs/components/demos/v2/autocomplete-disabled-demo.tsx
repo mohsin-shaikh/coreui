@@ -1,5 +1,5 @@
-import * as Autocomplete from '@/components/ui/v2/autocomplete';
-import * as Field from '@/components/ui/v2/field';
+import * as Autocomplete from '@coreui/ui/autocomplete';
+import * as Field from '@coreui/ui/field';
 
 export default function AutocompleteDisabledDemo() {
   return (
@@ -15,8 +15,8 @@ export default function AutocompleteDisabledDemo() {
   );
 }
 
-export const code = `import * as Autocomplete from '@/components/ui/v2/autocomplete';
-import * as Field from '@/components/ui/v2/field';
+export const code = `import * as Autocomplete from '@coreui/ui/autocomplete';
+import * as Field from '@coreui/ui/field';
 
 export function AutocompleteDisabledDemo() {
   return (

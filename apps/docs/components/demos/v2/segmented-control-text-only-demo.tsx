@@ -1,4 +1,4 @@
-import * as SegmentedControl from '@/components/ui/v2/segmented-control';
+import * as SegmentedControl from '@coreui/ui/segmented-control';
 
 export default function SegmentedControlTextOnlyDemo() {
   return (
@@ -12,7 +12,7 @@ export default function SegmentedControlTextOnlyDemo() {
   );
 }
 
-export const code = `import * as SegmentedControl from '@/components/ui/v2/segmented-control';
+export const code = `import * as SegmentedControl from '@coreui/ui/segmented-control';
 
 export function SegmentedControlTextOnlyDemo() {
   return (

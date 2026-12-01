@@ -1,6 +1,6 @@
 import { RiErrorWarningFill } from '@remixicon/react';
 
-import * as StatusBadge from '@/components/ui/status-badge';
+import * as StatusBadge from '@coreui/ui-v1/status-badge';
 
 export default function StatusBadgeFailed() {
   return (
@@ -31,7 +31,7 @@ export default function StatusBadgeFailed() {
 
 export const code = `import { RiErrorWarningFill } from '@remixicon/react';
 
-import * as StatusBadge from '@/components/ui/status-badge';
+import * as StatusBadge from '@coreui/ui-v1/status-badge';
 
 export function StatusBadgeFailed() {
   return (

@@ -1,6 +1,6 @@
 import { RiSearchLine, RiUser6Line } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
+import * as Input from '@coreui/ui-v1/input';
 
 export default function InputIcon() {
   return (
@@ -24,7 +24,7 @@ export default function InputIcon() {
 
 export const code = `import { RiSearchLine, RiUser6Line } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
+import * as Input from '@coreui/ui-v1/input';
 
 export function InputWithIcon() {
   return (

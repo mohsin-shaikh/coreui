@@ -6,6 +6,7 @@ import {
   parseDataAttributes,
   readWrapperParts,
 } from '@/lib/ui-sdk-data-attributes';
+import { sourceFilePath } from '@/lib/source-file';
 
 function InlineCode({ text }: { text: string }) {
   return text.split(/(`[^`]+`)/g).map((piece, index) =>
@@ -18,7 +19,7 @@ function InlineCode({ text }: { text: string }) {
 }
 
 export async function getDataAttributes(src: string) {
-  const source = await readFile(join(/* turbopackIgnore: true */ process.cwd(), src), 'utf8');
+  const source = await readFile(sourceFilePath(src), 'utf8');
   const { entries, names } = readWrapperParts(source, namespaceFor(src));
 
   const docs = await Promise.all(

@@ -39,7 +39,7 @@ v2 components are files you copy into your project. [UI SDK](https://ui-sdk.dev)
     Replace the top of your global stylesheet with the file below. The first line, `@layer ui-sdk;`, has to come before the Tailwind import. It puts UI SDK's base styles in a lower cascade layer, so CoreUI's utility classes always win.
 
     <ComponentSource
-      src="styles/coreui.css"
+      src="@coreui/tokens/coreui.css"
       title="app/globals.css"
       prepend={"@layer ui-sdk;\n\n@import 'tailwindcss';\n\n"}
       append={`\n/* CoreUI Body Styles */
@@ -77,7 +77,7 @@ v2 components are files you copy into your project. [UI SDK](https://ui-sdk.dev)
       </Tab>
     </Tabs>
 
-    <ComponentSource src="utils/cn.ts" title="utils/cn.ts" />
+    <ComponentSource src="@coreui/utils/src/cn.ts" title="utils/cn.ts" />
 
     The [cn](/docs/v1/utils/cn) page explains the merge config and editor setup.
   </Step>
@@ -104,7 +104,7 @@ v2 components are files you copy into your project. [UI SDK](https://ui-sdk.dev)
       </Tab>
     </Tabs>
 
-    <ComponentSource src="utils/v2/tv.ts" title="utils/tv.ts" />
+    <ComponentSource src="@coreui/utils/src/v2/tv.ts" title="utils/tv.ts" />
 
     Already using v1? Keep your existing `utils/tv.ts` for now. The [migration guide](/docs/v2/migrating-from-v1) explains why it works with v2 components too.
   </Step>

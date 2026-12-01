@@ -1,4 +1,4 @@
-import * as LinkButton from '@/components/ui/link-button';
+import * as LinkButton from '@coreui/ui-v1/link-button';
 import {
   SVGHeartFill,
   SVGHeartHalf,
@@ -6,7 +6,7 @@ import {
   SVGStarFill,
   SVGStarHalf,
   SVGStarLine,
-} from '@/components/ui/svg-rating-icons';
+} from '@coreui/ui-v1/svg-rating-icons';
 
 function StarRating({ rating }: { rating: number }) {
   const getStarIcon = (i: number) => {
@@ -72,7 +72,7 @@ export default function RatingReviewWithLabel() {
   );
 }
 
-export const code = `import * as LinkButton from '@/components/ui/link-button';
+export const code = `import * as LinkButton from '@coreui/ui-v1/link-button';
 import {
   SVGHeartFill,
   SVGHeartHalf,
@@ -80,7 +80,7 @@ import {
   SVGStarFill,
   SVGStarHalf,
   SVGStarLine,
-} from '@/components/ui/svg-rating-icons';
+} from '@coreui/ui-v1/svg-rating-icons';
 
 function StarRating({ rating }: { rating: number }) {
   const getStarIcon = (i: number) => {

@@ -1,7 +1,7 @@
 'use client';
 
-import * as Button from '@/components/ui/button';
-import { useNotification } from '@/hooks/use-notification';
+import * as Button from '@coreui/ui-v1/button';
+import { useNotification } from '@coreui/ui-v1/hooks/use-notification';
 
 export default function NotificationWithAction() {
   const { notification } = useNotification();
@@ -36,8 +36,8 @@ export default function NotificationWithAction() {
 
 export const code = `'use client';
 
-import * as Button from '@/components/ui/button';
-import { useNotification } from '@/hooks/use-notification';
+import * as Button from '@coreui/ui-v1/button';
+import { useNotification } from '@coreui/ui-v1/hooks/use-notification';
 
 export function NotificationWithAction() {
   const { notification } = useNotification();

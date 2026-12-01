@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import * as Field from '@/components/ui/v2/field';
-import * as TriggerMenu from '@/components/ui/v2/trigger-menu';
+import * as Field from '@coreui/ui/field';
+import * as TriggerMenu from '@coreui/ui/trigger-menu';
 
 const people: TriggerMenu.TriggerMenuData = [
   { type: 'group', label: 'Engineering', items: [{ value: 'ada', label: 'Ada Lovelace' }, { value: 'grace', label: 'Grace Hopper' }] },
@@ -30,8 +30,8 @@ export default function TriggerMenuDemo() {
 export const code = `'use client';
 
 import { useState } from 'react';
-import * as Field from '@/components/ui/v2/field';
-import * as TriggerMenu from '@/components/ui/v2/trigger-menu';
+import * as Field from '@coreui/ui/field';
+import * as TriggerMenu from '@coreui/ui/trigger-menu';
 
 const people: TriggerMenu.TriggerMenuData = [
   { type: 'group', label: 'Engineering', items: [{ value: 'ada', label: 'Ada Lovelace' }, { value: 'grace', label: 'Grace Hopper' }] },

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import * as Carousel from '@/components/ui/v2/carousel';
+import * as Carousel from '@coreui/ui/carousel';
 
 const slides = [
   { id: 'type', page: 1, title: 'Typography', mark: 'Aa', description: 'Build a clear hierarchy with the CoreUI type scale.', color: 'bg-information-lighter' },
@@ -31,7 +31,7 @@ export default function CarouselDemo() {
 export const code = `'use client';
 
 import { useState } from 'react';
-import * as Carousel from '@/components/ui/v2/carousel';
+import * as Carousel from '@coreui/ui/carousel';
 
 const slides = [
   { id: 'type', page: 1, title: 'Typography', mark: 'Aa', description: 'Build a clear hierarchy with the CoreUI type scale.', color: 'bg-information-lighter' },

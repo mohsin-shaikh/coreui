@@ -8,10 +8,10 @@ import {
   type ColumnDef,
 } from '@tanstack/react-table';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Badge from '@/components/ui/badge';
-import * as Checkbox from '@/components/ui/checkbox';
-import * as Table from '@/components/ui/table';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Badge from '@coreui/ui-v1/badge';
+import * as Checkbox from '@coreui/ui-v1/checkbox';
+import * as Table from '@coreui/ui-v1/table';
 
 type Member = {
   id: string;
@@ -192,10 +192,10 @@ import {
   type ColumnDef,
 } from '@tanstack/react-table';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Badge from '@/components/ui/badge';
-import * as Checkbox from '@/components/ui/checkbox';
-import * as Table from '@/components/ui/table';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Badge from '@coreui/ui-v1/badge';
+import * as Checkbox from '@coreui/ui-v1/checkbox';
+import * as Table from '@coreui/ui-v1/table';
 
 type Member = {
   id: string;

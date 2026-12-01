@@ -1,4 +1,4 @@
-import * as Button from '@/components/ui/v2/button';
+import * as Button from '@coreui/ui/button';
 
 export default function ButtonFullWidthDemo() {
   return (
@@ -10,7 +10,7 @@ export default function ButtonFullWidthDemo() {
   );
 }
 
-export const code = `import * as Button from '@/components/ui/v2/button';
+export const code = `import * as Button from '@coreui/ui/button';
 
 export function ButtonFullWidthDemo() {
   return (

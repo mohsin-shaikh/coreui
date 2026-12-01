@@ -1,6 +1,6 @@
 import { RiCheckboxCircleFill } from '@remixicon/react';
 
-import * as Dialog from '@/components/ui/v2/dialog';
+import * as Dialog from '@coreui/ui/dialog';
 
 export default function DialogWithHeaderDemo() {
   return (
@@ -30,7 +30,7 @@ export default function DialogWithHeaderDemo() {
 
 export const code = `import { RiCheckboxCircleFill } from '@remixicon/react';
 
-import * as Dialog from '@/components/ui/v2/dialog';
+import * as Dialog from '@coreui/ui/dialog';
 
 export function DialogWithHeaderDemo() {
   return (

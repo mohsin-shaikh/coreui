@@ -1,4 +1,4 @@
-import * as Badge from '@/components/ui/badge';
+import * as Badge from '@coreui/ui-v1/badge';
 
 import { BadgeDemoGrid } from './badge-demo-grid';
 
@@ -39,7 +39,7 @@ export default function BadgeColors() {
   );
 }
 
-export const code = `import * as Badge from '@/components/ui/badge';
+export const code = `import * as Badge from '@coreui/ui-v1/badge';
 
 import { BadgeDemoGrid } from './badge-demo-grid';
 

@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { RiAddLine } from '@remixicon/react';
 
-import * as CompactButtonPrimitive from '@/components/ui/compact-button';
-import { compactButtonVariants } from '@/components/ui/compact-button';
-import type { VariantProps } from '@/utils/tv';
+import * as CompactButtonPrimitive from '@coreui/ui-v1/compact-button';
+import { compactButtonVariants } from '@coreui/ui-v1/compact-button';
+import type { VariantProps } from '@coreui/utils/tv';
 
 type CompactButtonProps = VariantProps<typeof compactButtonVariants> &
   React.ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -29,9 +29,9 @@ export default function CompactButtonComposition() {
 export const code = `import * as React from 'react';
 import { RiAddLine } from '@remixicon/react';
 
-import * as CompactButtonPrimitive from '@/components/ui/compact-button';
-import { compactButtonVariants } from '@/components/ui/compact-button';
-import type { VariantProps } from '@/utils/tv';
+import * as CompactButtonPrimitive from '@coreui/ui-v1/compact-button';
+import { compactButtonVariants } from '@coreui/ui-v1/compact-button';
+import type { VariantProps } from '@coreui/utils/tv';
 
 type CompactButtonProps = VariantProps<typeof compactButtonVariants> &
   React.ButtonHTMLAttributes<HTMLButtonElement> & {

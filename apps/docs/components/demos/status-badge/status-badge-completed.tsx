@@ -1,6 +1,6 @@
 import { RiCheckboxCircleFill } from '@remixicon/react';
 
-import * as StatusBadge from '@/components/ui/status-badge';
+import * as StatusBadge from '@coreui/ui-v1/status-badge';
 
 export default function StatusBadgeCompleted() {
   return (
@@ -31,7 +31,7 @@ export default function StatusBadgeCompleted() {
 
 export const code = `import { RiCheckboxCircleFill } from '@remixicon/react';
 
-import * as StatusBadge from '@/components/ui/status-badge';
+import * as StatusBadge from '@coreui/ui-v1/status-badge';
 
 export function StatusBadgeCompleted() {
   return (

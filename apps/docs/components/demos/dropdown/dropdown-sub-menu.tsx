@@ -13,9 +13,9 @@ import {
   RiRocketLine,
 } from '@remixicon/react';
 
-import * as Button from '@/components/ui/button';
-import * as Divider from '@/components/ui/divider';
-import * as Dropdown from '@/components/ui/dropdown';
+import * as Button from '@coreui/ui-v1/button';
+import * as Divider from '@coreui/ui-v1/divider';
+import * as Dropdown from '@coreui/ui-v1/dropdown';
 
 export default function DropdownSubMenu() {
   return (
@@ -95,9 +95,9 @@ import {
   RiRocketLine,
 } from '@remixicon/react';
 
-import * as Button from '@/components/ui/button';
-import * as Divider from '@/components/ui/divider';
-import * as Dropdown from '@/components/ui/dropdown';
+import * as Button from '@coreui/ui-v1/button';
+import * as Divider from '@coreui/ui-v1/divider';
+import * as Dropdown from '@coreui/ui-v1/dropdown';
 
 export function DropdownSubMenu() {
   return (

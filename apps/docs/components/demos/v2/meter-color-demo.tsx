@@ -1,4 +1,4 @@
-import * as Meter from '@/components/ui/v2/meter';
+import * as Meter from '@coreui/ui/meter';
 
 const meters = [
   { label: 'Battery', value: 82, color: 'green' },
@@ -25,7 +25,7 @@ export default function MeterColorDemo() {
   );
 }
 
-export const code = `import * as Meter from '@/components/ui/v2/meter';
+export const code = `import * as Meter from '@coreui/ui/meter';
 
 const meters = [
   { label: 'Battery', value: 82, color: 'green' },

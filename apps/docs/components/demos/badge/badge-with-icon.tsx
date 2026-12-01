@@ -1,6 +1,6 @@
 import { RiStarFill } from '@remixicon/react';
 
-import * as Badge from '@/components/ui/badge';
+import * as Badge from '@coreui/ui-v1/badge';
 
 export default function BadgeWithIcon() {
   return (
@@ -13,7 +13,7 @@ export default function BadgeWithIcon() {
 
 export const code = `import { RiStarFill } from '@remixicon/react';
 
-import * as Badge from '@/components/ui/badge';
+import * as Badge from '@coreui/ui-v1/badge';
 
 export default function BadgeWithIcon() {
   return (

@@ -1,6 +1,6 @@
 import { RiAlignCenter, RiAlignLeft, RiAlignRight } from '@remixicon/react';
 
-import * as ButtonGroup from '@/components/ui/v2/button-group';
+import * as ButtonGroup from '@coreui/ui/button-group';
 
 export default function ButtonGroupIconOnlyDemo() {
   return (
@@ -26,7 +26,7 @@ export default function ButtonGroupIconOnlyDemo() {
 
 export const code = `import { RiAlignCenter, RiAlignLeft, RiAlignRight } from '@remixicon/react';
 
-import * as ButtonGroup from '@/components/ui/v2/button-group';
+import * as ButtonGroup from '@coreui/ui/button-group';
 
 export function ButtonGroupIconOnlyDemo() {
   return (

@@ -1,4 +1,4 @@
-import * as Select from '@/components/ui/v2/select';
+import * as Select from '@coreui/ui/select';
 
 export default function SelectDisabledDemo() {
   return (
@@ -16,7 +16,7 @@ export default function SelectDisabledDemo() {
   );
 }
 
-export const code = `import * as Select from '@/components/ui/v2/select';
+export const code = `import * as Select from '@coreui/ui/select';
 
 export function SelectDisabledDemo() {
   return (

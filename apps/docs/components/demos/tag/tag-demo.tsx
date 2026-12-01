@@ -1,4 +1,4 @@
-import * as Tag from '@/components/ui/tag';
+import * as Tag from '@coreui/ui-v1/tag';
 
 export default function TagDemo() {
   return (
@@ -8,7 +8,7 @@ export default function TagDemo() {
 
 export const code = `import { RiPriceTag3Line } from '@remixicon/react';
 
-import * as Tag from '@/components/ui/tag';
+import * as Tag from '@coreui/ui-v1/tag';
 
 export default function TagDemo() {
   return (

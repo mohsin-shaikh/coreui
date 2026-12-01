@@ -2,8 +2,8 @@ import { source } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 import { DocsTooltipProvider } from '@/components/docs-tooltip-provider';
-import { NotificationProvider } from '@/components/ui/notification-provider';
-import { Toaster } from '@/components/ui/toast';
+import { NotificationProvider } from '@coreui/ui-v1/notification-provider';
+import { Toaster } from '@coreui/ui-v1/toast';
 
 export default function Layout({ children }: LayoutProps<'/docs'>) {
   return (

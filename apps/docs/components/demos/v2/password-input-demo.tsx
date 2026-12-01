@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as PasswordInput from '@/components/ui/v2/password-input';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as PasswordInput from '@coreui/ui/password-input';
 
 export default function PasswordInputDemo() {
   const [result, setResult] = useState('');
@@ -57,9 +57,9 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as PasswordInput from '@/components/ui/v2/password-input';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as PasswordInput from '@coreui/ui/password-input';
 
 export function PasswordInputDemo() {
   const [result, setResult] = useState('');

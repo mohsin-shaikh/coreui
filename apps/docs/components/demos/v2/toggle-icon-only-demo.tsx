@@ -1,6 +1,6 @@
 import { RiBold, RiItalic, RiUnderline } from '@remixicon/react';
 
-import * as Toggle from '@/components/ui/v2/toggle';
+import * as Toggle from '@coreui/ui/toggle';
 
 export default function ToggleIconOnlyDemo() {
   return (
@@ -26,7 +26,7 @@ export default function ToggleIconOnlyDemo() {
 
 export const code = `import { RiBold, RiItalic, RiUnderline } from '@remixicon/react';
 
-import * as Toggle from '@/components/ui/v2/toggle';
+import * as Toggle from '@coreui/ui/toggle';
 
 export function ToggleIconOnlyDemo() {
   return (

@@ -1,7 +1,7 @@
 'use client';
 
 import NextLink from 'next/link';
-import * as NavigationMenu from '@/components/ui/v2/navigation-menu';
+import * as NavigationMenu from '@coreui/ui/navigation-menu';
 
 const guides = [
   { title: 'V2 introduction', href: '/docs/v2/introduction', description: 'Start building with the UI SDK components.' },
@@ -40,7 +40,7 @@ export default function NavigationMenuDemo() {
 export const code = `'use client';
 
 import NextLink from 'next/link';
-import * as NavigationMenu from '@/components/ui/v2/navigation-menu';
+import * as NavigationMenu from '@coreui/ui/navigation-menu';
 
 const guides = [
   { title: 'V2 introduction', href: '/docs/v2/introduction', description: 'Start building with the UI SDK components.' },

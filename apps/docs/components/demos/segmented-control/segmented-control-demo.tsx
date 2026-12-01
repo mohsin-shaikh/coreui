@@ -4,7 +4,7 @@ import {
   RiSunLine,
 } from '@remixicon/react';
 
-import * as SegmentedControl from '@/components/ui/segmented-control';
+import * as SegmentedControl from '@coreui/ui-v1/segmented-control';
 
 export default function SegmentedControlDemo() {
   return (
@@ -35,7 +35,7 @@ export const code = `import {
   RiSunLine,
 } from '@remixicon/react';
 
-import * as SegmentedControl from '@/components/ui/segmented-control';
+import * as SegmentedControl from '@coreui/ui-v1/segmented-control';
 
 export function SegmentedControlDemo() {
   return (

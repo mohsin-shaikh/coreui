@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import * as Tree from '@/components/ui/v2/tree';
+import * as Tree from '@coreui/ui/tree';
 
 const files: Tree.TreeItemData[] = [
   { value: 'app', label: 'app', children: [
@@ -37,7 +37,7 @@ export default function TreeDemo() {
 export const code = `'use client';
 
 import { useState } from 'react';
-import * as Tree from '@/components/ui/v2/tree';
+import * as Tree from '@coreui/ui/tree';
 
 const files: Tree.TreeItemData[] = [
   { value: 'app', label: 'app', children: [

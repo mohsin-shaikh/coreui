@@ -1,7 +1,7 @@
 'use client';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Select from '@/components/ui/select';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Select from '@coreui/ui-v1/select';
 import { assetPath } from '@/lib/shared';
 
 const users = [
@@ -55,8 +55,8 @@ export default function SelectUser() {
 
 export const code = `'use client';
 
-import * as Avatar from '@/components/ui/avatar';
-import * as Select from '@/components/ui/select';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Select from '@coreui/ui-v1/select';
 
 const users = [
   {

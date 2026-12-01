@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 
-import * as Label from '@/components/ui/label';
-import * as Switch from '@/components/ui/switch';
+import * as Label from '@coreui/ui-v1/label';
+import * as Switch from '@coreui/ui-v1/switch';
 
 export default function SwitchWithLabel() {
   const uniqueId = React.useId();
@@ -42,8 +42,8 @@ export const code = `'use client';
 
 import * as React from 'react';
 
-import * as Label from '@/components/ui/label';
-import * as Switch from '@/components/ui/switch';
+import * as Label from '@coreui/ui-v1/label';
+import * as Switch from '@coreui/ui-v1/switch';
 
 export function SwitchWithLabel() {
   const uniqueId = React.useId();

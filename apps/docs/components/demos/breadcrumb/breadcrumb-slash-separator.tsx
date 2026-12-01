@@ -4,7 +4,7 @@ import {
   RiSettings2Line,
 } from '@remixicon/react';
 
-import * as Breadcrumb from '@/components/ui/breadcrumb';
+import * as Breadcrumb from '@coreui/ui-v1/breadcrumb';
 
 export default function BreadcrumbSlashSeparator() {
   return (
@@ -37,7 +37,7 @@ export const code = `import {
   RiSettings2Line,
 } from '@remixicon/react';
 
-import * as Breadcrumb from '@/components/ui/breadcrumb';
+import * as Breadcrumb from '@coreui/ui-v1/breadcrumb';
 
 export function BreadcrumbSlashSeparator() {
   return (

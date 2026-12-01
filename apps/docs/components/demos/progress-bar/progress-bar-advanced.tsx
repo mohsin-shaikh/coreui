@@ -1,5 +1,5 @@
-import * as LinkButton from '@/components/ui/link-button';
-import * as ProgressBar from '@/components/ui/progress-bar';
+import * as LinkButton from '@coreui/ui-v1/link-button';
+import * as ProgressBar from '@coreui/ui-v1/progress-bar';
 
 export default function ProgressBarAdvanced() {
   return (
@@ -23,8 +23,8 @@ export default function ProgressBarAdvanced() {
   );
 }
 
-export const code = `import * as LinkButton from '@/components/ui/link-button';
-import * as ProgressBar from '@/components/ui/progress-bar';
+export const code = `import * as LinkButton from '@coreui/ui-v1/link-button';
+import * as ProgressBar from '@coreui/ui-v1/progress-bar';
 
 export default function ProgressBarAdvanced() {
   return (

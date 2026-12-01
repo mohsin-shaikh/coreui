@@ -8,7 +8,7 @@ import {
   RiUserSettingsLine,
 } from '@remixicon/react';
 
-import * as TabMenuHorizontal from '@/components/ui/tab-menu-horizontal';
+import * as TabMenuHorizontal from '@coreui/ui-v1/tab-menu-horizontal';
 
 const items = [
   {
@@ -66,7 +66,7 @@ export const code = `import {
   RiUserSettingsLine,
 } from '@remixicon/react';
 
-import * as TabMenuHorizontal from '@/components/ui/tab-menu-horizontal';
+import * as TabMenuHorizontal from '@coreui/ui-v1/tab-menu-horizontal';
 
 const items = [
   {

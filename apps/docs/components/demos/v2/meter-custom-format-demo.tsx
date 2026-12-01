@@ -1,4 +1,4 @@
-import * as Meter from '@/components/ui/v2/meter';
+import * as Meter from '@coreui/ui/meter';
 
 export default function MeterCustomFormatDemo() {
   return (
@@ -20,7 +20,7 @@ export default function MeterCustomFormatDemo() {
   );
 }
 
-export const code = `import * as Meter from '@/components/ui/v2/meter';
+export const code = `import * as Meter from '@coreui/ui/meter';
 
 export function MeterCustomFormatDemo() {
   return (

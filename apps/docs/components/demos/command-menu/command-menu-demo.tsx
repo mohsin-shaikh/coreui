@@ -14,13 +14,13 @@ import {
   RiSparklingLine,
 } from '@remixicon/react';
 
-import * as Button from '@/components/ui/button';
-import * as CommandMenu from '@/components/ui/command-menu';
-import * as CompactButton from '@/components/ui/compact-button';
-import * as Kbd from '@/components/ui/kbd';
-import * as LinkButton from '@/components/ui/link-button';
-import * as Tag from '@/components/ui/tag';
-import { cn } from '@/utils/cn';
+import * as Button from '@coreui/ui-v1/button';
+import * as CommandMenu from '@coreui/ui-v1/command-menu';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
+import * as Kbd from '@coreui/ui-v1/kbd';
+import * as LinkButton from '@coreui/ui-v1/link-button';
+import * as Tag from '@coreui/ui-v1/tag';
+import { cn } from '@coreui/utils/cn';
 
 export default function CommandMenuDemo() {
   const [open, setOpen] = React.useState(false);
@@ -216,13 +216,13 @@ import {
   RiSparklingLine,
 } from '@remixicon/react';
 
-import * as Button from '@/components/ui/button';
-import * as CommandMenu from '@/components/ui/command-menu';
-import * as CompactButton from '@/components/ui/compact-button';
-import * as Kbd from '@/components/ui/kbd';
-import * as LinkButton from '@/components/ui/link-button';
-import * as Tag from '@/components/ui/tag';
-import { cn } from '@/utils/cn';
+import * as Button from '@coreui/ui-v1/button';
+import * as CommandMenu from '@coreui/ui-v1/command-menu';
+import * as CompactButton from '@coreui/ui-v1/compact-button';
+import * as Kbd from '@coreui/ui-v1/kbd';
+import * as LinkButton from '@coreui/ui-v1/link-button';
+import * as Tag from '@coreui/ui-v1/tag';
+import { cn } from '@coreui/utils/cn';
 
 export function CommandMenuDemo() {
   const [open, setOpen] = React.useState(false);

@@ -1,6 +1,6 @@
 import { RiArrowRightSLine, RiHomeSmile2Line } from '@remixicon/react';
 
-import * as Breadcrumb from '@/components/ui/breadcrumb';
+import * as Breadcrumb from '@coreui/ui-v1/breadcrumb';
 
 export default function BreadcrumbDemo() {
   return (
@@ -22,7 +22,7 @@ export default function BreadcrumbDemo() {
 
 export const code = `import { RiArrowRightSLine, RiHomeSmile2Line } from '@remixicon/react';
 
-import * as Breadcrumb from '@/components/ui/breadcrumb';
+import * as Breadcrumb from '@coreui/ui-v1/breadcrumb';
 
 export function BreadcrumbDemo() {
   return (

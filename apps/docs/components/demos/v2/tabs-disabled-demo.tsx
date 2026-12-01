@@ -1,4 +1,4 @@
-import * as Tabs from '@/components/ui/v2/tabs';
+import * as Tabs from '@coreui/ui/tabs';
 
 export default function TabsDisabledDemo() {
   return (
@@ -18,7 +18,7 @@ export default function TabsDisabledDemo() {
   );
 }
 
-export const code = `import * as Tabs from '@/components/ui/v2/tabs';
+export const code = `import * as Tabs from '@coreui/ui/tabs';
 
 export function TabsDisabledDemo() {
   return (

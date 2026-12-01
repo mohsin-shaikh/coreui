@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as NumberInput from '@/components/ui/v2/number-input';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as NumberInput from '@coreui/ui/number-input';
 
 export default function NumberInputDemo() {
   const [quantity, setQuantity] = useState<number | null>(2);
@@ -75,9 +75,9 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as NumberInput from '@/components/ui/v2/number-input';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as NumberInput from '@coreui/ui/number-input';
 
 export function NumberInputDemo() {
   const [quantity, setQuantity] = useState<number | null>(2);

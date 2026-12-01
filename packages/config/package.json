@@ -1,0 +1,28 @@
+{
+  "name": "@coreui/config",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "description": "Shared TypeScript, oxlint, and Vitest setup for the CoreUI workspace.",
+  "exports": {
+    "./tsconfig/*": "./tsconfig/*",
+    "./oxlint.json": "./oxlint.json",
+    "./vitest/setup": "./vitest/setup.ts"
+  },
+  "peerDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "vitest": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@testing-library/react": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "vitest": "^5.1.2"
+  }
+}

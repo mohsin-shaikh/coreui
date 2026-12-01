@@ -1,4 +1,4 @@
-import * as Drawer from '@/components/ui/v2/drawer';
+import * as Drawer from '@coreui/ui/drawer';
 
 export default function DrawerStartSideDemo() {
   return (
@@ -23,7 +23,7 @@ export default function DrawerStartSideDemo() {
   );
 }
 
-export const code = `import * as Drawer from '@/components/ui/v2/drawer';
+export const code = `import * as Drawer from '@coreui/ui/drawer';
 
 export function DrawerStartSideDemo() {
   return (

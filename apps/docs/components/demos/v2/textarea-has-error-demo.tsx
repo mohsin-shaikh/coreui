@@ -1,5 +1,5 @@
-import * as Field from '@/components/ui/v2/field';
-import * as Textarea from '@/components/ui/v2/textarea';
+import * as Field from '@coreui/ui/field';
+import * as Textarea from '@coreui/ui/textarea';
 
 export default function TextareaHasErrorDemo() {
   return (
@@ -11,8 +11,8 @@ export default function TextareaHasErrorDemo() {
   );
 }
 
-export const code = `import * as Field from '@/components/ui/v2/field';
-import * as Textarea from '@/components/ui/v2/textarea';
+export const code = `import * as Field from '@coreui/ui/field';
+import * as Textarea from '@coreui/ui/textarea';
 
 export function TextareaHasErrorDemo() {
   return (

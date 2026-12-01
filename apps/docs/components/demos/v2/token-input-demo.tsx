@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as TokenInput from '@/components/ui/v2/token-input';
-import * as TriggerMenu from '@/components/ui/v2/trigger-menu';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as TokenInput from '@coreui/ui/token-input';
+import * as TriggerMenu from '@coreui/ui/trigger-menu';
 
 const draft: TokenInput.TokenInputValue = ['Review ', { id: 'launch-file', type: 'file', value: 'launch-checklist.md', label: 'launch-checklist.md' }, ' with ', { id: 'ada-mention', type: 'mention', value: 'ada', label: 'Ada Lovelace' }, '.'];
 const people = [{ value: 'ada', label: 'Ada Lovelace' }, { value: 'grace', label: 'Grace Hopper' }, { value: 'margaret', label: 'Margaret Hamilton' }];
@@ -32,10 +32,10 @@ export default function TokenInputDemo() {
 export const code = `'use client';
 
 import { useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as TokenInput from '@/components/ui/v2/token-input';
-import * as TriggerMenu from '@/components/ui/v2/trigger-menu';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as TokenInput from '@coreui/ui/token-input';
+import * as TriggerMenu from '@coreui/ui/trigger-menu';
 
 const draft: TokenInput.TokenInputValue = ['Review ', { id: 'launch-file', type: 'file', value: 'launch-checklist.md', label: 'launch-checklist.md' }, ' with ', { id: 'ada-mention', type: 'mention', value: 'ada', label: 'Ada Lovelace' }, '.'];
 const people = [{ value: 'ada', label: 'Ada Lovelace' }, { value: 'grace', label: 'Grace Hopper' }, { value: 'margaret', label: 'Margaret Hamilton' }];

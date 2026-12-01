@@ -3,10 +3,10 @@
 import * as React from 'react';
 import * as LabelPrimivites from '@radix-ui/react-label';
 
-import * as Badge from '@/components/ui/badge';
-import * as Checkbox from '@/components/ui/checkbox';
-import * as Label from '@/components/ui/label';
-import * as LinkButton from '@/components/ui/link-button';
+import * as Badge from '@coreui/ui-v1/badge';
+import * as Checkbox from '@coreui/ui-v1/checkbox';
+import * as Label from '@coreui/ui-v1/label';
+import * as LinkButton from '@coreui/ui-v1/link-button';
 
 export default function CheckboxWithAdvancedLabel() {
   const uniqueId = React.useId();
@@ -185,10 +185,10 @@ export const code = `'use client';
 import * as React from 'react';
 import * as LabelPrimivites from '@radix-ui/react-label';
 
-import * as Badge from '@/components/ui/badge';
-import * as Checkbox from '@/components/ui/checkbox';
-import * as Label from '@/components/ui/label';
-import * as LinkButton from '@/components/ui/link-button';
+import * as Badge from '@coreui/ui-v1/badge';
+import * as Checkbox from '@coreui/ui-v1/checkbox';
+import * as Label from '@coreui/ui-v1/label';
+import * as LinkButton from '@coreui/ui-v1/link-button';
 
 export function CheckboxWithAdvancedLabel() {
   const uniqueId = React.useId();

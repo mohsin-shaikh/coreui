@@ -2,9 +2,9 @@
 
 import { RiInformationFill } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
-import * as Label from '@/components/ui/label';
-import * as Select from '@/components/ui/select';
+import * as Hint from '@coreui/ui-v1/hint';
+import * as Label from '@coreui/ui-v1/label';
+import * as Select from '@coreui/ui-v1/select';
 
 const fruits = [
   {
@@ -57,9 +57,9 @@ export const code = `'use client';
 
 import { RiInformationFill } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
-import * as Label from '@/components/ui/label';
-import * as Select from '@/components/ui/select';
+import * as Hint from '@coreui/ui-v1/hint';
+import * as Label from '@coreui/ui-v1/label';
+import * as Select from '@coreui/ui-v1/select';
 
 const fruits = [
   {

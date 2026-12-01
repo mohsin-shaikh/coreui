@@ -1,6 +1,6 @@
 'use client';
 
-import * as Autocomplete from '@/components/ui/v2/autocomplete';
+import * as Autocomplete from '@coreui/ui/autocomplete';
 
 const groups = [
   { label: 'Europe', items: ['Amsterdam', 'Berlin', 'Lisbon', 'Paris'] },
@@ -41,7 +41,7 @@ export default function AutocompleteGroupsDemo() {
 
 export const code = `'use client';
 
-import * as Autocomplete from '@/components/ui/v2/autocomplete';
+import * as Autocomplete from '@coreui/ui/autocomplete';
 
 const groups = [
   { label: 'Europe', items: ['Amsterdam', 'Berlin', 'Lisbon', 'Paris'] },

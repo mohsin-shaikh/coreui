@@ -2,7 +2,7 @@
 
 import { RiPushpinFill } from '@remixicon/react';
 
-import * as Tag from '@/components/ui/tag';
+import * as Tag from '@coreui/ui-v1/tag';
 
 export default function TagDismissable() {
   return (
@@ -38,7 +38,7 @@ export const code = `'use client';
 
 import { RiPushpinFill } from '@remixicon/react';
 
-import * as Tag from '@/components/ui/tag';
+import * as Tag from '@coreui/ui-v1/tag';
 
 export function TagDismissable() {
   return (

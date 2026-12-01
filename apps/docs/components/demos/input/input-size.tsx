@@ -1,6 +1,6 @@
 import { RiUser6Line } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
+import * as Input from '@coreui/ui-v1/input';
 
 export default function InputSize() {
   return (
@@ -31,7 +31,7 @@ export default function InputSize() {
 
 export const code = `import { RiUser6Line } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
+import * as Input from '@coreui/ui-v1/input';
 
 export function InputSize() {
   return (

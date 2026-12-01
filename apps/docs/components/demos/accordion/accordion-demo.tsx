@@ -4,7 +4,7 @@ import {
   RiQuestionLine,
 } from '@remixicon/react';
 
-import * as Accordion from '@/components/ui/accordion';
+import * as Accordion from '@coreui/ui-v1/accordion';
 
 export default function AccordionDemo() {
   return (
@@ -57,7 +57,7 @@ export const code = `import {
   RiQuestionLine,
 } from '@remixicon/react';
 
-import * as Accordion from '@/components/ui/accordion';
+import * as Accordion from '@coreui/ui-v1/accordion';
 
 export function AccordionDemo() {
   return (

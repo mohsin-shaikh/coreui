@@ -1,4 +1,4 @@
-import * as Timeline from '@/components/ui/v2/timeline';
+import * as Timeline from '@coreui/ui/timeline';
 
 const steps = [
   { value: 'planning', title: 'Planning', status: 'complete' },
@@ -21,7 +21,7 @@ export default function TimelineTitlesOnlyDemo() {
   );
 }
 
-export const code = `import * as Timeline from '@/components/ui/v2/timeline';
+export const code = `import * as Timeline from '@coreui/ui/timeline';
 
 const steps = [
   { value: 'planning', title: 'Planning', status: 'complete' },

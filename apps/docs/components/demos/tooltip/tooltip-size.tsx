@@ -1,7 +1,7 @@
 'use client';
 
-import * as Button from '@/components/ui/button';
-import * as Tooltip from '@/components/ui/tooltip';
+import * as Button from '@coreui/ui-v1/button';
+import * as Tooltip from '@coreui/ui-v1/tooltip';
 
 export default function TooltipSize() {
   return (
@@ -44,8 +44,8 @@ export default function TooltipSize() {
 
 export const code = `'use client';
 
-import * as Button from '@/components/ui/button';
-import * as Tooltip from '@/components/ui/tooltip';
+import * as Button from '@coreui/ui-v1/button';
+import * as Tooltip from '@coreui/ui-v1/tooltip';
 
 export function TooltipSize() {
   return (

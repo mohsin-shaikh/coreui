@@ -1,7 +1,7 @@
 import { RiInformationFill } from '@remixicon/react';
 
-import * as Alert from '@/components/ui/alert';
-import * as LinkButton from '@/components/ui/link-button';
+import * as Alert from '@coreui/ui-v1/alert';
+import * as LinkButton from '@coreui/ui-v1/link-button';
 
 export default function AlertDemo() {
   return (
@@ -22,8 +22,8 @@ export default function AlertDemo() {
 
 export const code = `import { RiInformationFill } from '@remixicon/react';
 
-import * as Alert from '@/components/ui/alert';
-import * as LinkButton from '@/components/ui/link-button';
+import * as Alert from '@coreui/ui-v1/alert';
+import * as LinkButton from '@coreui/ui-v1/link-button';
 
 export function AlertDemo() {
   return (

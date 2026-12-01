@@ -1,6 +1,6 @@
 import { RiUserLine } from '@remixicon/react';
 
-import * as Avatar from '@/components/ui/v2/avatar';
+import * as Avatar from '@coreui/ui/avatar';
 
 export default function AvatarPlaceholderDemo() {
   return (
@@ -20,7 +20,7 @@ export default function AvatarPlaceholderDemo() {
 
 export const code = `import { RiUserLine } from '@remixicon/react';
 
-import * as Avatar from '@/components/ui/v2/avatar';
+import * as Avatar from '@coreui/ui/avatar';
 
 export function AvatarPlaceholderDemo() {
   return (

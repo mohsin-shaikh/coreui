@@ -1,4 +1,4 @@
-import * as Command from '@/components/ui/v2/command';
+import * as Command from '@coreui/ui/command';
 
 export default function CommandInlineDemo() {
   return (
@@ -24,7 +24,7 @@ export default function CommandInlineDemo() {
   );
 }
 
-export const code = `import * as Command from '@/components/ui/v2/command';
+export const code = `import * as Command from '@coreui/ui/command';
 
 export function CommandInlineDemo() {
   return (

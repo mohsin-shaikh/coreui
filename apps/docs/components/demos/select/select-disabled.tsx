@@ -1,6 +1,6 @@
 'use client';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 
 const countries = [
   { value: 'us', label: 'United States' },
@@ -29,7 +29,7 @@ export default function SelectDisabled() {
 
 export const code = `'use client';
 
-import * as Select from '@/components/ui/select';
+import * as Select from '@coreui/ui-v1/select';
 
 const countries = [
   { value: 'us', label: 'United States' },

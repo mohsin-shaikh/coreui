@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-import * as Field from '@/components/ui/v2/field';
-import * as Textarea from '@/components/ui/v2/textarea';
+import * as Field from '@coreui/ui/field';
+import * as Textarea from '@coreui/ui/textarea';
 
 const max = 200;
 
@@ -25,8 +25,8 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Field from '@/components/ui/v2/field';
-import * as Textarea from '@/components/ui/v2/textarea';
+import * as Field from '@coreui/ui/field';
+import * as Textarea from '@coreui/ui/textarea';
 
 const max = 200;
 

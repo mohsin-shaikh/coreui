@@ -1,10 +1,10 @@
-import * as Button from '@/components/ui/v2/button';
+import * as Button from '@coreui/ui/button';
 
 export default function ButtonDemo() {
   return <Button.Root>Button</Button.Root>;
 }
 
-export const code = `import * as Button from '@/components/ui/v2/button';
+export const code = `import * as Button from '@coreui/ui/button';
 
 export function ButtonDemo() {
   return <Button.Root>Button</Button.Root>;

@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as DatePicker from '@/components/ui/v2/date-picker';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as DatePicker from '@coreui/ui/date-picker';
+import * as Field from '@coreui/ui/field';
 
 export default function DatePickerDemo() {
   const [saved, setSaved] = useState<string | null>(null);
@@ -37,9 +37,9 @@ export default function DatePickerDemo() {
 export const code = `'use client';
 
 import { useState } from 'react';
-import * as Button from '@/components/ui/v2/button';
-import * as DatePicker from '@/components/ui/v2/date-picker';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as DatePicker from '@coreui/ui/date-picker';
+import * as Field from '@coreui/ui/field';
 
 export function DatePickerDemo() {
   const [saved, setSaved] = useState<string | null>(null);

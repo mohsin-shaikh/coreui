@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 
-import * as Calendar from '@/components/ui/v2/calendar';
+import * as Calendar from '@coreui/ui/calendar';
 
 export default function CalendarDemo() {
   const id = useId();
@@ -29,7 +29,7 @@ export const code = `'use client';
 
 import { useId, useState } from 'react';
 
-import * as Calendar from '@/components/ui/v2/calendar';
+import * as Calendar from '@coreui/ui/calendar';
 
 export function CalendarDemo() {
   const id = useId();

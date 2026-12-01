@@ -9,9 +9,9 @@ import {
   NumberField as ReactAriaNumberField,
 } from 'react-aria-components';
 
-import { compactButtonVariants } from '@/components/ui/compact-button';
-import { inputVariants } from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import { compactButtonVariants } from '@coreui/ui-v1/compact-button';
+import { inputVariants } from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 export default function InputCounterReactAria() {
   const { root: inputRoot, wrapper: inputWrapper, input } = inputVariants();
@@ -59,9 +59,9 @@ import {
   NumberField as ReactAriaNumberField,
 } from 'react-aria-components';
 
-import { compactButtonVariants } from '@/components/ui/compact-button';
-import { inputVariants } from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import { compactButtonVariants } from '@coreui/ui-v1/compact-button';
+import { inputVariants } from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 export function CounterInputDemo() {
   const { root: inputRoot, wrapper: inputWrapper, input } = inputVariants();

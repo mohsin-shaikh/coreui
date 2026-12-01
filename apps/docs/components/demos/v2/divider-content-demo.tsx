@@ -1,4 +1,4 @@
-import * as Divider from '@/components/ui/v2/divider';
+import * as Divider from '@coreui/ui/divider';
 
 export default function DividerContentDemo() {
   return (
@@ -10,7 +10,7 @@ export default function DividerContentDemo() {
   );
 }
 
-export const code = `import * as Divider from '@/components/ui/v2/divider';
+export const code = `import * as Divider from '@coreui/ui/divider';
 
 export function DividerContentDemo() {
   return (

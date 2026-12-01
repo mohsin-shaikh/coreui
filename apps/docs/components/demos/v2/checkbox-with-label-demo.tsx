@@ -1,5 +1,5 @@
-import * as Checkbox from '@/components/ui/v2/checkbox';
-import * as Label from '@/components/ui/v2/label';
+import * as Checkbox from '@coreui/ui/checkbox';
+import * as Label from '@coreui/ui/label';
 
 export default function CheckboxWithLabelDemo() {
   return (
@@ -13,8 +13,8 @@ export default function CheckboxWithLabelDemo() {
   );
 }
 
-export const code = `import * as Checkbox from '@/components/ui/v2/checkbox';
-import * as Label from '@/components/ui/v2/label';
+export const code = `import * as Checkbox from '@coreui/ui/checkbox';
+import * as Label from '@coreui/ui/label';
 
 export function CheckboxWithLabelDemo() {
   return (

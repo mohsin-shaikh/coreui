@@ -1,5 +1,5 @@
-import * as Avatar from '@/components/ui/avatar';
-import * as Tag from '@/components/ui/tag';
+import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Tag from '@coreui/ui-v1/tag';
 import { assetPath } from '@/lib/shared';
 
 export default function TagWithAvatar() {
@@ -17,8 +17,8 @@ export default function TagWithAvatar() {
   );
 }
 
-export const code = `import * as Avatar from '@/components/ui/avatar';
-import * as Tag from '@/components/ui/tag';
+export const code = `import * as Avatar from '@coreui/ui-v1/avatar';
+import * as Tag from '@coreui/ui-v1/tag';
 
 export function TagWithAvatar() {
   return (

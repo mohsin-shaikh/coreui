@@ -10,6 +10,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 /** @type {import('next').NextConfig} */
 const config = {
   output: 'export',
+  // Workspace packages ship TypeScript source.
+  transpilePackages: ['@coreui/ui', '@coreui/ui-v1', '@coreui/utils'],
   reactStrictMode: true,
   basePath,
   images: {

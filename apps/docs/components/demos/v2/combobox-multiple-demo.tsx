@@ -1,5 +1,5 @@
-import * as Combobox from '@/components/ui/v2/combobox';
-import * as Field from '@/components/ui/v2/field';
+import * as Combobox from '@coreui/ui/combobox';
+import * as Field from '@coreui/ui/field';
 
 const frameworks = [
   { value: 'next', label: 'Next.js' },
@@ -39,8 +39,8 @@ export default function ComboboxMultipleDemo() {
   );
 }
 
-export const code = `import * as Combobox from '@/components/ui/v2/combobox';
-import * as Field from '@/components/ui/v2/field';
+export const code = `import * as Combobox from '@coreui/ui/combobox';
+import * as Field from '@coreui/ui/field';
 
 const frameworks = [
   { value: 'next', label: 'Next.js' },

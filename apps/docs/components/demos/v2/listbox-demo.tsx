@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as Listbox from '@/components/ui/v2/listbox';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as Listbox from '@coreui/ui/listbox';
 
 const workspaces = [
   { value: 'personal', label: 'Personal workspace' },
@@ -71,9 +71,9 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Field from '@/components/ui/v2/field';
-import * as Listbox from '@/components/ui/v2/listbox';
+import * as Button from '@coreui/ui/button';
+import * as Field from '@coreui/ui/field';
+import * as Listbox from '@coreui/ui/listbox';
 
 const workspaces = [
   { value: 'personal', label: 'Personal workspace' },

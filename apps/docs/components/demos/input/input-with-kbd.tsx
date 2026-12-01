@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { RiSearch2Line } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Kbd from '@/components/ui/kbd';
+import * as Input from '@coreui/ui-v1/input';
+import * as Kbd from '@coreui/ui-v1/kbd';
 
 function IconCmd(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -41,8 +41,8 @@ export default function InputWithKbd() {
 export const code = `import * as React from 'react';
 import { RiSearch2Line } from '@remixicon/react';
 
-import * as Input from '@/components/ui/input';
-import * as Kbd from '@/components/ui/kbd';
+import * as Input from '@coreui/ui-v1/input';
+import * as Kbd from '@coreui/ui-v1/kbd';
 
 function IconCmd(props: React.SVGProps<SVGSVGElement>) {
   return (

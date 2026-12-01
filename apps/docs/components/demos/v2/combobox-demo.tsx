@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Combobox from '@/components/ui/v2/combobox';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as Combobox from '@coreui/ui/combobox';
+import * as Field from '@coreui/ui/field';
 
 const frameworks = [
   { value: 'next', label: 'Next.js' },
@@ -88,9 +88,9 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as Combobox from '@/components/ui/v2/combobox';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as Combobox from '@coreui/ui/combobox';
+import * as Field from '@coreui/ui/field';
 
 const frameworks = [
   { value: 'next', label: 'Next.js' },

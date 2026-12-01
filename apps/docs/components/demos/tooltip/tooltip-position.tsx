@@ -1,7 +1,7 @@
 'use client';
 
-import * as Button from '@/components/ui/button';
-import * as Tooltip from '@/components/ui/tooltip';
+import * as Button from '@coreui/ui-v1/button';
+import * as Tooltip from '@coreui/ui-v1/tooltip';
 
 export default function TooltipPosition() {
   return (
@@ -54,8 +54,8 @@ export default function TooltipPosition() {
 
 export const code = `'use client';
 
-import * as Button from '@/components/ui/button';
-import * as Tooltip from '@/components/ui/tooltip';
+import * as Button from '@coreui/ui-v1/button';
+import * as Tooltip from '@coreui/ui-v1/tooltip';
 
 export function TooltipPosition() {
   return (

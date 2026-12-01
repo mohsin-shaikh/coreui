@@ -2,9 +2,9 @@
 
 import * as React from 'react';
 
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
-import * as Tag from '@/components/ui/tag';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
+import * as Tag from '@coreui/ui-v1/tag';
 
 export default function InputWithTags() {
   const [tags, setTags] = React.useState(['Berlin', 'London', 'Paris']);
@@ -55,9 +55,9 @@ export const code = `'use client';
 
 import * as React from 'react';
 
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
-import * as Tag from '@/components/ui/tag';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
+import * as Tag from '@coreui/ui-v1/tag';
 
 export function InputWithTags() {
   const [tags, setTags] = React.useState(['Berlin', 'London', 'Paris']);

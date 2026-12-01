@@ -1,4 +1,4 @@
-import * as ButtonGroup from '@/components/ui/v2/button-group';
+import * as ButtonGroup from '@coreui/ui/button-group';
 
 const sizes = ['small', 'xsmall', 'xxsmall'] as const;
 
@@ -16,7 +16,7 @@ export default function ButtonGroupSizeDemo() {
   );
 }
 
-export const code = `import * as ButtonGroup from '@/components/ui/v2/button-group';
+export const code = `import * as ButtonGroup from '@coreui/ui/button-group';
 
 const sizes = ['small', 'xsmall', 'xxsmall'] as const;
 

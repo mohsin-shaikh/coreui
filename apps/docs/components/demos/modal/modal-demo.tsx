@@ -3,8 +3,8 @@
 import * as React from 'react';
 import { RiCheckboxCircleFill } from '@remixicon/react';
 
-import * as Button from '@/components/ui/button';
-import * as Modal from '@/components/ui/modal';
+import * as Button from '@coreui/ui-v1/button';
+import * as Modal from '@coreui/ui-v1/modal';
 
 export default function ModalDemo() {
   const [open, setOpen] = React.useState(false);
@@ -60,8 +60,8 @@ export const code = `'use client';
 import * as React from 'react';
 import { RiCheckboxCircleFill } from '@remixicon/react';
 
-import * as Button from '@/components/ui/button';
-import * as Modal from '@/components/ui/modal';
+import * as Button from '@coreui/ui-v1/button';
+import * as Modal from '@coreui/ui-v1/modal';
 
 export function ModalDemo() {
   const [open, setOpen] = React.useState(false);

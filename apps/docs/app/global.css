@@ -6,7 +6,11 @@
 @import 'fumadocs-ui/css/preset.css';
 
 /* Design system consumed by `components/ui/*` */
-@import '../styles/coreui.css';
+@import '@coreui/tokens/coreui.css';
+
+/* Components live in workspace packages, outside Tailwind's automatic scan. */
+@source '../../../packages/ui/src';
+@source '../../../packages/ui-v1/src';
 
 /* Documentation site chrome — safe to drop if the docs move out of this repo. */
 @import '../styles/docs.css';

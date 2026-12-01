@@ -3,10 +3,10 @@
 import * as React from 'react';
 import * as LabelPrimivites from '@radix-ui/react-label';
 
-import * as Badge from '@/components/ui/badge';
-import * as Label from '@/components/ui/label';
-import * as LinkButton from '@/components/ui/link-button';
-import * as Radio from '@/components/ui/radio';
+import * as Badge from '@coreui/ui-v1/badge';
+import * as Label from '@coreui/ui-v1/label';
+import * as LinkButton from '@coreui/ui-v1/link-button';
+import * as Radio from '@coreui/ui-v1/radio';
 
 export default function RadioWithAdvancedLabel() {
   const uniqueId = React.useId();
@@ -108,10 +108,10 @@ export const code = `'use client';
 import * as React from 'react';
 import * as LabelPrimivites from '@radix-ui/react-label';
 
-import * as Badge from '@/components/ui/badge';
-import * as Label from '@/components/ui/label';
-import * as LinkButton from '@/components/ui/link-button';
-import * as Radio from '@/components/ui/radio';
+import * as Badge from '@coreui/ui-v1/badge';
+import * as Label from '@coreui/ui-v1/label';
+import * as LinkButton from '@coreui/ui-v1/link-button';
+import * as Radio from '@coreui/ui-v1/radio';
 
 export function RadioWithAdvancedLabel() {
   const uniqueId = React.useId();

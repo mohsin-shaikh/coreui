@@ -1,6 +1,6 @@
 import { RiPushpinFill } from '@remixicon/react';
 
-import * as Tag from '@/components/ui/tag';
+import * as Tag from '@coreui/ui-v1/tag';
 
 export default function TagGray() {
   return (
@@ -16,7 +16,7 @@ export default function TagGray() {
 
 export const code = `import { RiPushpinFill } from '@remixicon/react';
 
-import * as Tag from '@/components/ui/tag';
+import * as Tag from '@coreui/ui-v1/tag';
 
 export function TagGray() {
   return (

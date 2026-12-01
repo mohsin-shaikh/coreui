@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as TimeInput from '@/components/ui/v2/time-input';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as TimeInput from '@coreui/ui/time-input';
+import * as Field from '@coreui/ui/field';
 
 export default function TimeInputDemo() {
   const [submitted, setSubmitted] = useState<string | null>(null);
@@ -38,9 +38,9 @@ export const code = `'use client';
 
 import { useState } from 'react';
 
-import * as Button from '@/components/ui/v2/button';
-import * as TimeInput from '@/components/ui/v2/time-input';
-import * as Field from '@/components/ui/v2/field';
+import * as Button from '@coreui/ui/button';
+import * as TimeInput from '@coreui/ui/time-input';
+import * as Field from '@coreui/ui/field';
 
 export function TimeInputDemo() {
   const [submitted, setSubmitted] = useState<string | null>(null);

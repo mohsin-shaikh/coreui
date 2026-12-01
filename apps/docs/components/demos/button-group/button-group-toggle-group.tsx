@@ -2,7 +2,7 @@
 
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 
-import * as ButtonGroup from '@/components/ui/button-group';
+import * as ButtonGroup from '@coreui/ui-v1/button-group';
 
 export default function ButtonGroupToggleGroup() {
   return (
@@ -26,7 +26,7 @@ export const code = `'use client';
 
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 
-import * as ButtonGroup from '@/components/ui/button-group';
+import * as ButtonGroup from '@coreui/ui-v1/button-group';
 
 export default function ButtonGroupToggleGroup() {
   return (

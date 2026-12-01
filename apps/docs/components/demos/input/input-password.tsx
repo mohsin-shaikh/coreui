@@ -8,9 +8,9 @@ import {
   RiLock2Line,
 } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import * as Hint from '@coreui/ui-v1/hint';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 export default function InputPassword() {
   const [showPassword, setShowPassword] = React.useState(false);
@@ -57,9 +57,9 @@ import {
   RiLock2Line,
 } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import * as Hint from '@coreui/ui-v1/hint';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 export function InputPassword() {
   const [showPassword, setShowPassword] = React.useState(false);

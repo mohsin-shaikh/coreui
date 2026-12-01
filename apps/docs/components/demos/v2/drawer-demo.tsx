@@ -1,4 +1,4 @@
-import * as Drawer from '@/components/ui/v2/drawer';
+import * as Drawer from '@coreui/ui/drawer';
 
 function CloseIcon() {
   return (
@@ -41,7 +41,7 @@ export default function DrawerDemo() {
   );
 }
 
-export const code = `import * as Drawer from '@/components/ui/v2/drawer';
+export const code = `import * as Drawer from '@coreui/ui/drawer';
 
 function CloseIcon() {
   return (

@@ -3,7 +3,7 @@
 import * as React from 'react';
 import * as TabsPrimitives from '@radix-ui/react-tabs';
 
-import * as DotStepper from '@/components/ui/dot-stepper';
+import * as DotStepper from '@coreui/ui-v1/dot-stepper';
 
 const STEPS = [
   { id: '0', label: 'Step 1', content: 'content 1' },
@@ -52,7 +52,7 @@ export const code = `'use client';
 import * as React from 'react';
 import * as TabsPrimitives from '@radix-ui/react-tabs';
 
-import * as DotStepper from '@/components/ui/dot-stepper';
+import * as DotStepper from '@coreui/ui-v1/dot-stepper';
 
 const STEPS = [
   { id: '0', label: 'Step 1', content: 'content 1' },

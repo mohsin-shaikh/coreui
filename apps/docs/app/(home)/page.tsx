@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { RiArrowRightLine } from '@remixicon/react';
 
-import * as FancyButton from '@/components/ui/fancy-button';
+import * as FancyButton from '@coreui/ui-v1/fancy-button';
 import { appName, assetPath } from '@/lib/shared';
 
 const description =

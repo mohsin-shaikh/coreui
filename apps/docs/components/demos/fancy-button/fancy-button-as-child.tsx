@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import * as FancyButton from '@/components/ui/fancy-button';
+import * as FancyButton from '@coreui/ui-v1/fancy-button';
 
 export default function FancyButtonAsChild() {
   return (
@@ -12,7 +12,7 @@ export default function FancyButtonAsChild() {
 
 export const code = `import Link from 'next/link';
 
-import * as FancyButton from '@/components/ui/fancy-button';
+import * as FancyButton from '@coreui/ui-v1/fancy-button';
 
 export default function FancyButtonAsChild() {
   return (

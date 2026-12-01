@@ -1,8 +1,8 @@
 import { RiInformationFill } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import * as Hint from '@coreui/ui-v1/hint';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 export default function InputWithLabelAndHint() {
   return (
@@ -27,9 +27,9 @@ export default function InputWithLabelAndHint() {
 
 export const code = `import { RiInformationFill } from '@remixicon/react';
 
-import * as Hint from '@/components/ui/hint';
-import * as Input from '@/components/ui/input';
-import * as Label from '@/components/ui/label';
+import * as Hint from '@coreui/ui-v1/hint';
+import * as Input from '@coreui/ui-v1/input';
+import * as Label from '@coreui/ui-v1/label';
 
 export function InputWithLabelAndHint() {
   return (

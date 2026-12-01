@@ -1,4 +1,4 @@
-import * as Avatar from '@/components/ui/v2/avatar';
+import * as Avatar from '@coreui/ui/avatar';
 import { assetPath } from '@/lib/shared';
 
 const sizes = ['80', '72', '64', '56', '48', '40', '32', '24', '20'] as const;
@@ -16,7 +16,7 @@ export default function AvatarSizeDemo() {
   );
 }
 
-export const code = `import * as Avatar from '@/components/ui/v2/avatar';
+export const code = `import * as Avatar from '@coreui/ui/avatar';
 import { assetPath } from '@/lib/shared';
 
 const sizes = ['80', '72', '64', '56', '48', '40', '32', '24', '20'] as const;

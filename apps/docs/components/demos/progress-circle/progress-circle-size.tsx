@@ -1,4 +1,4 @@
-import * as ProgressCircle from '@/components/ui/progress-circle';
+import * as ProgressCircle from '@coreui/ui-v1/progress-circle';
 
 export default function ProgressCircleSize() {
   return (
@@ -72,7 +72,7 @@ export default function ProgressCircleSize() {
   );
 }
 
-export const code = `import * as ProgressCircle from '@/components/ui/progress-circle';
+export const code = `import * as ProgressCircle from '@coreui/ui-v1/progress-circle';
 
 export function ProgressCircleDemo() {
   return (
