@@ -571,6 +571,16 @@ import V2ToastDemo, { code as v2ToastDemoCode } from './v2/toast-demo';
 import V2CalendarDemo, { code as v2CalendarDemoCode } from './v2/calendar-demo';
 import V2DateInputDemo, { code as v2DateInputDemoCode } from './v2/date-input-demo';
 import V2TimeInputDemo, { code as v2TimeInputDemoCode } from './v2/time-input-demo';
+import V2ColorPickerDemo, { code as v2ColorPickerDemoCode } from './v2/color-picker-demo';
+import V2NavigationMenuDemo, { code as v2NavigationMenuDemoCode } from './v2/navigation-menu-demo';
+import V2CarouselDemo, { code as v2CarouselDemoCode } from './v2/carousel-demo';
+import V2PreferencesDemo, { code as v2PreferencesDemoCode } from './v2/preferences-demo';
+import V2TokenInputDemo, { code as v2TokenInputDemoCode } from './v2/token-input-demo';
+import V2TriggerMenuDemo, { code as v2TriggerMenuDemoCode } from './v2/trigger-menu-demo';
+import V2ImageCropperDemo, { code as v2ImageCropperDemoCode } from './v2/image-cropper-demo';
+import V2WaterfallDemo, { code as v2WaterfallDemoCode } from './v2/waterfall-demo';
+import V2TreeDemo, { code as v2TreeDemoCode } from './v2/tree-demo';
+import V2DatePickerDemo, { code as v2DatePickerDemoCode } from './v2/date-picker-demo';
 import TabMenuHorizontalOverflowing, {
   code as tabMenuHorizontalOverflowingCode,
 } from './tab-menu-horizontal/tab-menu-horizontal-overflowing';
@@ -1614,6 +1624,34 @@ export const Index: Record<
   'v2-collapsible-demo': {
     component: V2CollapsibleDemo,
     code: v2CollapsibleDemoCode,
+  },
+  'v2-date-picker-demo': {
+    component: V2DatePickerDemo,
+    code: v2DatePickerDemoCode,
+  },
+  'v2-tree-demo': {
+    component: V2TreeDemo,
+    code: v2TreeDemoCode,
+  },
+  'v2-token-input-demo': { component: V2TokenInputDemo, code: v2TokenInputDemoCode },
+  'v2-image-cropper-demo': { component: V2ImageCropperDemo, code: v2ImageCropperDemoCode },
+  'v2-waterfall-demo': { component: V2WaterfallDemo, code: v2WaterfallDemoCode },
+  'v2-trigger-menu-demo': { component: V2TriggerMenuDemo, code: v2TriggerMenuDemoCode },
+  'v2-preferences-demo': {
+    component: V2PreferencesDemo,
+    code: v2PreferencesDemoCode,
+  },
+  'v2-carousel-demo': {
+    component: V2CarouselDemo,
+    code: v2CarouselDemoCode,
+  },
+  'v2-navigation-menu-demo': {
+    component: V2NavigationMenuDemo,
+    code: v2NavigationMenuDemoCode,
+  },
+  'v2-color-picker-demo': {
+    component: V2ColorPickerDemo,
+    code: v2ColorPickerDemoCode,
   },
   'v2-time-input-demo': {
     component: V2TimeInputDemo,

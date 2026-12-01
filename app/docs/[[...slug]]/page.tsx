@@ -12,16 +12,20 @@ import { docsPageLinks } from '@/lib/docs-page-links';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 
-const defaultDocsPath = '/docs/v0.1/introduction';
+const defaultDocsPath = '/docs/v1/introduction';
 
 const versionIndexRedirects: Record<string, string> = {
-  'v0.1': '/docs/v0.1/introduction',
+  'v1': '/docs/v1/introduction',
   v2: '/docs/v2/introduction',
 };
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
   if (!params.slug?.length) redirect(defaultDocsPath);
+
+  if (params.slug[0] === 'v0.1') {
+    redirect(`/docs/v1/${params.slug.slice(1).join('/') || 'introduction'}`);
+  }
 
   if (params.slug.length === 1) {
     const destination = versionIndexRedirects[params.slug[0]];
@@ -55,14 +59,18 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 }
 
 export async function generateStaticParams() {
-  return [{ slug: [] }, ...source.generateParams()];
+  const pages = source.generateParams();
+  const legacyPages = pages
+    .filter(({ slug }) => slug?.[0] === 'v1')
+    .map(({ slug }) => ({ slug: ['v0.1', ...slug!.slice(1)] }));
+  return [{ slug: [] }, ...pages, ...legacyPages];
 }
 
 export async function generateMetadata(
   props: PageProps<'/docs/[[...slug]]'>,
 ): Promise<Metadata> {
   const params = await props.params;
-  if (!params.slug?.length) return {};
+  if (!params.slug?.length || params.slug[0] === 'v0.1') return {};
 
   const page = source.getPage(params.slug);
   if (!page) notFound();

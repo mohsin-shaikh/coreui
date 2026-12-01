@@ -39,7 +39,7 @@ export default function HomePage() {
 
       <div className="mt-5">
         <span className="bg-fd-secondary text-fd-muted-foreground inline-flex h-7 items-center rounded-lg border border-fd-border px-2 text-xs font-medium">
-          v0.1
+          v1
         </span>
       </div>
 
@@ -53,7 +53,7 @@ export default function HomePage() {
 
       <div className="mt-8 flex flex-col items-center gap-4">
         <FancyButton.Root asChild>
-          <Link href="/docs/v0.1/introduction">
+          <Link href="/docs/v1/introduction">
             Get started
             <FancyButton.Icon as={RiArrowRightLine} />
           </Link>

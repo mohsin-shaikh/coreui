@@ -1,0 +1,15 @@
+{
+  "title": "v1",
+  "description": "CoreUI documentation for v1",
+  "root": true,
+  "pagesIndex": "index",
+  "pages": [
+    "(getting-started)",
+    "---",
+    "foundation",
+    "---",
+    "ui",
+    "---",
+    "utils"
+  ]
+}
