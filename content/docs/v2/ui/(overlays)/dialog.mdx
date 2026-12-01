@@ -31,6 +31,18 @@ import * as Dialog from '@/components/ui/dialog';
 
 `Title` names the dialog and `Description` describes it. Every dialog needs a title. `Close` closes it; give an icon-only close button an `aria-label`. For a confirmation with two clear choices, use [Alert Dialog](/docs/v2/ui/alert-dialog) instead.
 
+## Examples
+
+### With Header
+
+<ComponentPreview name="v2-dialog-with-header-demo" />
+
+### Keyboard Shortcut
+
+<ComponentPreview name="v2-dialog-keyboard-shortcut-demo" />
+
+A trigger's `shortcut` opens the dialog from the keyboard, and `Shortcut` shows the keys. `mod` is Command on Apple platforms and Control elsewhere.
+
 ## Focus and dismissal
 
 Opening moves focus into the content, and Tab stays inside while the dialog is open. Escape, the close button, or a press on the backdrop closes it, and focus returns to the trigger. `initialFocus` on `Content` chooses where focus starts.

@@ -26,6 +26,28 @@ import * as Tooltip from '@/components/ui/tooltip';
 
 `Content` includes the arrow. A tooltip names a trigger that has no text, like an icon button, and describes any other trigger. Keep it to plain text: it can't be focused, so links or buttons inside it can't be reached. For anything interactive, use a [Popover](/docs/v2/ui/popover).
 
+## Examples
+
+### Light
+
+<ComponentPreview name="v2-tooltip-light-demo" />
+
+### Size
+
+<ComponentPreview name="v2-tooltip-size-demo" />
+
+### Position
+
+<ComponentPreview name="v2-tooltip-position-demo" />
+
+`side` picks where the tooltip opens. It flips when there is no room.
+
+### Rich Content
+
+<ComponentPreview name="v2-tooltip-rich-content-demo" />
+
+A tooltip is a hint, so keep its content short and don't put links or buttons in it: people can't reach them. Use a [Popover](/docs/v2/ui/popover) for that.
+
 ## Opening and closing
 
 Hover opens the tooltip after `delay` milliseconds, 600 by default; while another tooltip is open, or was a moment ago, the next one opens at once. Focus opens it immediately. Escape closes it without closing a dialog or menu around it, and pressing the trigger closes it too. Set `closeOnPress={false}` to keep it open, like a copy button whose tooltip turns into "Copied".

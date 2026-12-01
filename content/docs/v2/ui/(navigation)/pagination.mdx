@@ -21,6 +21,22 @@ Use `pageCount`, or `total` with `pageSize`, to describe the results. `defaultPa
 
 `First`, `Previous`, `Next`, and `Last` have text labels by default. When replacing their text with icons, give each an `aria-label` as in the demo. Tab moves between controls, and Enter or Space activates buttons. Controls at the ends stay focusable and report `aria-disabled`. Set `disabled` on the root while results load. The demo updates its page number without loading results.
 
+## Examples
+
+### variant="rounded"
+
+<ComponentPreview name="v2-pagination-rounded-demo" />
+
+### variant="group"
+
+<ComponentPreview name="v2-pagination-group-demo" />
+
+### As Link
+
+<ComponentPreview name="v2-pagination-links-demo" />
+
+Pass `getHref` and pages render as links. Add `render={<Link />}` to the parts to use your router.
+
 ## Links and routing
 
 Pass ``getHref={(page) => `/posts?page=${page}`}`` to render page controls as anchors. They then support normal navigation and modifier clicks, and work before JavaScript loads. Endpoint controls lose their `href` when unavailable.

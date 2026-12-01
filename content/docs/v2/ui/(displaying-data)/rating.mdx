@@ -25,6 +25,20 @@ Name an interactive rating with `aria-label`, or use a UI SDK Field label. Tab e
 
 Use `defaultValue` for an initial score, or `value` with `onValueChange` for controlled state. `null` means no score. Set `deselectable` to clear the current score by pressing it again or pressing Space. Hover previews change the displayed stars without changing the saved score. Partial fill follows UI SDK's `--rating-fill`, including in right-to-left layouts.
 
+## Examples
+
+### Read Only
+
+<ComponentPreview name="v2-rating-read-only-demo" />
+
+A read-only rating shows a value, like an average, and accepts fractions.
+
+### Half Steps
+
+<ComponentPreview name="v2-rating-half-steps-demo" />
+
+`step={0.5}` allows half stars.
+
 ## Read-only and disabled
 
 Use `readOnly` to display an average such as `value={4.2}`. It becomes one accessible image and accepts arbitrary fractional values. Use `getValueLabel` to include both the context and score in its name, as in the demo; an `aria-label` would replace that name.

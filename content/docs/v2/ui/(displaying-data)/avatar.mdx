@@ -28,6 +28,26 @@ Use `role="img"` and an accessible name on the root to identify the person in ev
 
 If you use the image and fallback to provide the accessible name themselves, give `Image` meaningful `alt` text and include the full name in `Fallback`, using visually hidden text alongside the initials. Leave `role="img"` off the root in that composition.
 
+## Examples
+
+### Color
+
+<ComponentPreview name="v2-avatar-color-demo" />
+
+### Size
+
+<ComponentPreview name="v2-avatar-size-demo" />
+
+### Text Content
+
+<ComponentPreview name="v2-avatar-text-content-demo" />
+
+### Placeholder
+
+<ComponentPreview name="v2-avatar-placeholder-demo" />
+
+The fallback shows while the image loads, and stays when it fails or there is none.
+
 ## Size and color
 
 Set `size` to `"80"` (default), `"72"`, `"64"`, `"56"`, `"48"`, `"40"`, `"32"`, `"24"`, or `"20"`. The image and fallback fill the root, and the initials' typography follows its size.

@@ -31,6 +31,18 @@ import * as Field from '@/components/ui/field';
 
 Root supplies Group, Input, Trigger, Hint, and Content when children are omitted. Content supplies a styled calendar grid for each `months` offset. All V2 Calendar parts work inside it. Custom compositions can add Clear, presets, or a different calendar layout.
 
+## Examples
+
+### Range
+
+<ComponentPreview name="v2-date-picker-range-demo" />
+
+`mode="range"` uses one `Input` for the start and another with `end` for the end.
+
+### Disabled
+
+<ComponentPreview name="v2-date-picker-disabled-demo" />
+
 ## Typed and selected values
 
 Single mode uses an ISO date string or `null`. Range mode uses `[start, end]` or `null`. A date carries no time or time zone. Use `defaultValue`, or `value` with `onValueChange(value, details)` for controlled state. Changes can be canceled with `details.cancel()`.

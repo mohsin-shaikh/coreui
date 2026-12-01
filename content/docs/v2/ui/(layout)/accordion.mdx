@@ -33,6 +33,20 @@ import * as Accordion from '@/components/ui/accordion';
 
 Give each `Item` a `value`. `Header` renders an `h3`; pass `render={<h2 />}` when another level fits the page. `Icon` holds a decorative icon before the text, and `Arrow` shows a plus or a minus as the item opens and closes.
 
+## Examples
+
+### Arrow Position
+
+<ComponentPreview name="v2-accordion-arrow-position-demo" />
+
+Put `Arrow` before the text to show it at the start.
+
+### Multiple Open
+
+<ComponentPreview name="v2-accordion-multiple-demo" />
+
+`multiple` lets several items stay open at once.
+
 ## Open items
 
 By default, opening one item closes the others. Set `multiple` to let several stay open. Without `collapsible`, one item always stays open; with it, the open item can close too.

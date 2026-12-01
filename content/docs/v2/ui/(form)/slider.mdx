@@ -25,6 +25,22 @@ import * as Slider from '@/components/ui/slider';
 
 `Root` draws the track and the filled range, and each `Thumb` is one handle. Name each thumb with `aria-label`, or a [Field](/docs/v2/ui/field) label. The wrapper is horizontal.
 
+## Examples
+
+### Range
+
+<ComponentPreview name="v2-slider-range-demo" />
+
+Pass an array for a range and render one `Thumb` per value, each with its `index` and its own name.
+
+### With Value
+
+<ComponentPreview name="v2-slider-with-value-demo" />
+
+### Disabled
+
+<ComponentPreview name="v2-slider-disabled-demo" />
+
 ## Ranges
 
 Pass a list as the value and add one `Thumb` for each number. `minStepsBetweenThumbs` keeps them apart, and they never pass each other.

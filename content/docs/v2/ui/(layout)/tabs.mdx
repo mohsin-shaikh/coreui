@@ -31,6 +31,18 @@ import * as Tabs from '@/components/ui/tabs';
 
 Match each `Tab` to a `Panel` by `value`. Name the list with `aria-label`. `Indicator` slides under the selected tab, and `Icon` holds a decorative icon in a tab.
 
+## Examples
+
+### Text Only
+
+<ComponentPreview name="v2-tabs-text-only-demo" />
+
+### Disabled Tab
+
+<ComponentPreview name="v2-tabs-disabled-demo" />
+
+Arrow keys still reach a disabled tab so people can find it, but it cannot be selected.
+
 ## Keyboard
 
 Tab enters the list on the selected tab and leaves it on the next Tab. Left and Right Arrow move between tabs and select them, following the reading direction. Home and End go to the first and last tabs. Set `activation="manual"` to only move focus with the arrows, and select with Enter or Space, when a panel is slow to load.
