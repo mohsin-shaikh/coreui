@@ -11,27 +11,14 @@ import { expect, test } from 'vitest';
 const v2Dir = join(process.cwd(), 'components/ui/v2');
 const sdkDist = join(process.cwd(), 'node_modules/@ui-sdk/react/dist');
 
-/**
- * SDK exports a wrapper doesn't offer yet, each with the reason. Remove an
- * entry when the wrapper gains it; the test fails while a stale entry remains.
- */
-const notYetWrapped: Record<string, Record<string, string>> = {
+/** SDK exports a wrapper deliberately doesn't offer, each with the reason. */
+const notWrapped: Record<string, Record<string, string>> = {
   'alert-dialog': {
-    AlertDialogShortcut: 'To style: keyboard shortcut that opens the dialog',
-    confirm: 'To add: imperative confirm helper',
+    confirm: 'Renders UI SDK\'s built-in unstyled dialog. Use createConfirm with the styled Alert Dialog instead',
   },
-  autocomplete: {
-    AutocompleteArrow: 'To style: popup arrow',
-    AutocompleteItems: 'To add: render options from data',
+  command: {
+    CommandItems: 'Renders bare commands. Styled lists render from the List state.items, as UI SDK recommends',
   },
-  'color-picker': { ColorPickerChannelInput: 'To style: numeric input for one channel' },
-  combobox: {
-    ComboboxArrow: 'To style: popup arrow',
-    ComboboxChipsOverflow: 'To style: keep chips on one line',
-    ComboboxItems: 'To add: render options from data',
-    ComboboxValueIcon: 'To style: icon of the selected value',
-  },
-  command: { CommandItems: 'To add: render commands from data' },
   'date-picker': Object.fromEntries(
     [
       'CalendarDay',
@@ -44,42 +31,13 @@ const notYetWrapped: Record<string, Record<string, string>> = {
       'CalendarWeekdays',
       'CalendarWeeks',
       'CalendarYearSelect',
-    ].map((part) => [part, 'Intentional: provided by the v2 Calendar wrapper']),
+    ].map((part) => [part, 'Provided by the v2 Calendar wrapper']),
   ),
-  dialog: { DialogShortcut: 'To style: keyboard shortcut that opens the dialog' },
-  drawer: {
-    DrawerHandle: 'To style: drag handle that resizes the sheet',
-    DrawerOutlet: 'To style: scales the page behind the drawer',
-    DrawerShortcut: 'To style: keyboard shortcut that opens the drawer',
-    sheetPhysics: 'To add: motion presets for the sheet',
-  },
-  dropdown: { MenuItems: 'To add: render items from data' },
-  listbox: { ListboxItems: 'To add: render options from data' },
-  menubar: {
-    MenuContextTrigger: 'To style: context menu trigger',
-    MenuGroup: 'To style: labelled group of items',
-    MenuItemIcon: 'To style: item icon',
-    MenuItems: 'To add: render items from data',
-  },
-  'number-input': {
-    NumberInputScrubArea: 'To style: drag to change the value',
-    NumberInputScrubAreaCursor: 'To style: cursor shown while scrubbing',
-  },
-  popover: { PopoverShortcut: 'To style: keyboard shortcut that opens the popover' },
+  menubar: { MenuContextTrigger: 'Right-click menus use Dropdown.ContextTrigger' },
   'progress-circle': {
-    ProgressIndicator: 'Intentional: the ring is drawn with its own SVG',
-    ProgressTrack: 'Intentional: the ring is drawn with its own SVG',
+    ProgressIndicator: 'The ring is drawn with its own SVG',
+    ProgressTrack: 'The ring is drawn with its own SVG',
   },
-  select: {
-    SelectArrow: 'To style: popup arrow',
-    SelectItemIcon: 'To style: item icon',
-    SelectItems: 'To add: render options from data',
-    SelectStatus: 'To style: loading state and result counts',
-    SelectValueIcon: 'To style: icon of the selected value',
-  },
-  slider: { SliderValue: 'To style: shows the current value' },
-  tooltip: { TooltipShortcut: 'To style: keyboard shortcut shown in the tooltip' },
-  tree: { TreeItems: 'To add: render items from data' },
 };
 
 /** SDK parts whose `className` only accepts a string, so `cn(…, className)` is right. */
@@ -108,6 +66,29 @@ function sdkImports(source: string) {
   return { used, modules };
 }
 
+/** Names a wrapper exports, after `as` renames. */
+function wrapperExports(source: string) {
+  const exported = new Set<string>();
+  for (const match of source.matchAll(/^export\s*(?:type\s*)?\{([^}]*)\}/gm)) {
+    for (const name of names(match[1])) exported.add(name.split(/\s+as\s+/).pop()!);
+  }
+  return exported;
+}
+
+const pascal = (module: string) =>
+  module
+    .split('-')
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join('');
+
+/** `SelectItems` is covered when the select wrapper exports its own styled `Items`. */
+function replacedBy(part: string, modules: Set<string>, exported: Set<string>) {
+  return [...modules].some((module) => {
+    const prefix = pascal(module);
+    return part.startsWith(prefix) && exported.has(part.slice(prefix.length));
+  });
+}
+
 function sdkExports(module: string) {
   const file = join(sdkDist, `${module}.d.ts`);
   if (!existsSync(file)) return new Set<string>();
@@ -123,17 +104,20 @@ function sdkExports(module: string) {
   return exported;
 }
 
-test('every wrapper offers what its UI SDK module exports, or says why not', () => {
+test('every wrapper offers what its UI SDK module exports, or says why it does not', () => {
   const missing: Record<string, string[]> = {};
 
   for (const { name, source } of wrappers) {
     const { used, modules } = sdkImports(source);
-    const gaps = [...modules].flatMap((module) => [...sdkExports(module)]).filter((part) => !used.has(part));
+    const exported = wrapperExports(source);
+    const gaps = [...modules]
+      .flatMap((module) => [...sdkExports(module)])
+      .filter((part) => !used.has(part) && !replacedBy(part, modules, exported));
     if (gaps.length) missing[name] = [...new Set(gaps)].sort();
   }
 
   const listed = Object.fromEntries(
-    Object.entries(notYetWrapped).map(([name, parts]) => [name, Object.keys(parts).sort()]),
+    Object.entries(notWrapped).map(([name, parts]) => [name, Object.keys(parts).sort()]),
   );
   expect(missing).toEqual(listed);
 });

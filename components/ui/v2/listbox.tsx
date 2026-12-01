@@ -10,6 +10,7 @@ import {
   ListboxSeparator,
   type ListboxProps,
 } from '@ui-sdk/react/listbox';
+import type { ListData } from '@ui-sdk/react/listbox';
 
 import { cn } from '@/utils/cn';
 
@@ -110,5 +111,34 @@ function Separator({ className, ...props }: React.ComponentProps<typeof ListboxS
   );
 }
 
-export { Root, Item, Indicator, Icon, Group, GroupLabel, Separator };
+
+/** Renders `ListData` with the styled parts above, like UI SDK's own `Items`. */
+function Items({ items }: { items: ListData }) {
+  return items.map((entry, index) => {
+    if (typeof entry === 'string') {
+      return (
+        <Item key={entry} value={entry}>
+          {entry}
+        </Item>
+      );
+    }
+    if ('type' in entry && entry.type === 'separator') return <Separator key={`separator-${index}`} />;
+    if ('type' in entry && entry.type === 'group') {
+      return (
+        <Group key={`group-${entry.label ?? index}`}>
+          {entry.label ? <GroupLabel>{entry.label}</GroupLabel> : null}
+          <Items items={entry.items} />
+        </Group>
+      );
+    }
+    const { value, label, disabled } = entry;
+    return (
+      <Item key={typeof value === 'object' ? index : String(value)} value={value} label={label} disabled={disabled}>
+        {label}
+      </Item>
+    );
+  });
+}
+
+export { Root, Item, Items, Indicator, Icon, Group, GroupLabel, Separator };
 export { createListboxController } from '@ui-sdk/react/listbox';

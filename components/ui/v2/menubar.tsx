@@ -11,10 +11,13 @@ import {
   MenuItemIndicator,
   MenuSubTrigger,
   MenuSubContent,
+  MenuGroup,
   MenuGroupLabel,
+  MenuItemIcon,
   MenuSeparator,
   MenuShortcut,
 } from '@ui-sdk/react/menu';
+import { MenuSub, type MenuData } from '@ui-sdk/react/menu';
 
 import { cn } from '@/utils/cn';
 
@@ -81,6 +84,14 @@ function SubContent<Payload = unknown>({ className, sideOffset = 4, collisionPad
   return <MenuSubContent<Payload> sideOffset={sideOffset} collisionPadding={collisionPadding} className={(state) => cn(contentClasses, typeof className === 'function' ? className(state) : className)} {...props} />;
 }
 
+function Group({ className, ...props }: React.ComponentProps<typeof MenuGroup>) {
+  return <MenuGroup className={(state) => cn('flex flex-col', typeof className === 'function' ? className(state) : className)} {...props} />;
+}
+
+function ItemIcon({ className, ...props }: React.ComponentProps<typeof MenuItemIcon>) {
+  return <MenuItemIcon className={(state) => cn('inline-flex size-5 shrink-0 items-center justify-center text-text-sub-600 [&_svg]:size-5 in-data-disabled:text-text-disabled-300 data-mirror:rtl:-scale-x-100', typeof className === 'function' ? className(state) : className)} {...props} />;
+}
+
 function GroupLabel({ className, ...props }: React.ComponentProps<typeof MenuGroupLabel>) {
   return <MenuGroupLabel className={(state) => cn('px-2 py-1.5 text-label-xs text-text-sub-600', typeof className === 'function' ? className(state) : className)} {...props} />;
 }
@@ -93,6 +104,74 @@ function Shortcut({ className, ...props }: React.ComponentProps<typeof MenuShort
   return <MenuShortcut className={(state) => cn('ms-auto shrink-0 text-label-xs text-text-sub-600 empty:hidden', typeof className === 'function' ? className(state) : className)} {...props} />;
 }
 
-export { Root, Trigger, Content, Item, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, SubTrigger, SubContent, GroupLabel, Separator, Shortcut };
+
+/** Renders `MenuData` with the styled parts above, like UI SDK's own `MenuItems`. */
+function Items({ items }: { items: MenuData }) {
+  return items.map((entry, index) => {
+    const item = typeof entry === 'string' ? { value: entry, label: entry } : entry;
+    if (!('type' in item) || item.type === undefined || item.type === 'item') {
+      return (
+        <Item
+          key={String(item.value)}
+          value={item.value}
+          disabled={item.disabled}
+          shortcut={'shortcut' in item ? item.shortcut : undefined}
+          closeOnSelect={'closeOnSelect' in item ? item.closeOnSelect : undefined}
+          destructive={'destructive' in item ? item.destructive : undefined}
+        >
+          {item.label}
+        </Item>
+      );
+    }
+    switch (item.type) {
+      case 'separator':
+        return <Separator key={`separator-${index}`} />;
+      case 'group':
+        return (
+          <Group key={`group-${index}`}>
+            {item.label ? <GroupLabel>{item.label}</GroupLabel> : null}
+            <Items items={item.items} />
+          </Group>
+        );
+      case 'checkbox':
+        return (
+          <CheckboxItem
+            key={item.value}
+            value={item.value}
+            disabled={item.disabled}
+            checked={item.checked}
+            defaultChecked={item.defaultChecked}
+            closeOnSelect={item.closeOnSelect}
+          >
+            <ItemIndicator />
+            {item.label}
+          </CheckboxItem>
+        );
+      case 'radio-group':
+        return (
+          <RadioGroup key={item.name} name={item.name} value={item.value} defaultValue={item.defaultValue}>
+            {item.label ? <GroupLabel>{item.label}</GroupLabel> : null}
+            {item.items.map((radio) => (
+              <RadioItem key={radio.value} value={radio.value} disabled={radio.disabled}>
+              <ItemIndicator />
+                {radio.label}
+              </RadioItem>
+            ))}
+          </RadioGroup>
+        );
+      case 'submenu':
+        return (
+          <MenuSub key={`submenu-${index}`}>
+            <SubTrigger disabled={item.disabled}>{item.label}</SubTrigger>
+            <SubContent>
+              <Items items={item.items} />
+            </SubContent>
+          </MenuSub>
+        );
+    }
+  });
+}
+
+export { Root, Trigger, Content, Item, Items, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, ItemIcon, SubTrigger, SubContent, Group, GroupLabel, Separator, Shortcut };
 export { Menu, MenuSub as Sub, createMenuController } from '@ui-sdk/react/menu';
 export { createMenubarController } from '@ui-sdk/react/menubar';

@@ -5,6 +5,7 @@ import {
   TooltipArrow,
   TooltipContent,
   TooltipTrigger,
+  TooltipShortcut,
 } from '@ui-sdk/react/tooltip';
 
 import { cn } from '@/utils/cn';
@@ -69,5 +70,19 @@ function Content({
   );
 }
 
-export { Root, Trigger, Content };
+
+/** Shows the tooltip's `shortcut` keys, hidden from screen readers. Put it inside `Content`. */
+function Shortcut({ className, ...props }: React.ComponentProps<typeof TooltipShortcut>) {
+  return (
+    <TooltipShortcut
+      className={(state) => cn(
+        'ms-2 inline-flex shrink-0 items-center whitespace-nowrap text-label-xs opacity-70',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export { Root, Trigger, Content, Shortcut };
 export { createTooltipController } from '@ui-sdk/react/tooltip';

@@ -18,6 +18,7 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from '@ui-sdk/react/menu';
+import { MenuSub, type MenuData } from '@ui-sdk/react/menu';
 
 import { cn } from '@/utils/cn';
 
@@ -251,12 +252,78 @@ function Shortcut({ className, ...props }: React.ComponentProps<typeof MenuShort
   );
 }
 
+
+/** Renders `MenuData` with the styled parts above, like UI SDK's own `MenuItems`. */
+function Items({ items }: { items: MenuData }) {
+  return items.map((entry, index) => {
+    const item = typeof entry === 'string' ? { value: entry, label: entry } : entry;
+    if (!('type' in item) || item.type === undefined || item.type === 'item') {
+      return (
+        <Item
+          key={String(item.value)}
+          value={item.value}
+          disabled={item.disabled}
+          shortcut={'shortcut' in item ? item.shortcut : undefined}
+          closeOnSelect={'closeOnSelect' in item ? item.closeOnSelect : undefined}
+          destructive={'destructive' in item ? item.destructive : undefined}
+        >
+          {item.label}
+        </Item>
+      );
+    }
+    switch (item.type) {
+      case 'separator':
+        return <Separator key={`separator-${index}`} />;
+      case 'group':
+        return (
+          <Group key={`group-${index}`}>
+            {item.label ? <GroupLabel>{item.label}</GroupLabel> : null}
+            <Items items={item.items} />
+          </Group>
+        );
+      case 'checkbox':
+        return (
+          <CheckboxItem
+            key={item.value}
+            value={item.value}
+            disabled={item.disabled}
+            checked={item.checked}
+            defaultChecked={item.defaultChecked}
+            closeOnSelect={item.closeOnSelect}
+          >
+            {item.label}
+          </CheckboxItem>
+        );
+      case 'radio-group':
+        return (
+          <RadioGroup key={item.name} name={item.name} value={item.value} defaultValue={item.defaultValue}>
+            {item.label ? <GroupLabel>{item.label}</GroupLabel> : null}
+            {item.items.map((radio) => (
+              <RadioItem key={radio.value} value={radio.value} disabled={radio.disabled}>
+                {radio.label}
+              </RadioItem>
+            ))}
+          </RadioGroup>
+        );
+      case 'submenu':
+        return (
+          <MenuSub key={`submenu-${index}`}>
+            <SubTrigger disabled={item.disabled}>{item.label}</SubTrigger>
+            <SubContent>
+              <Items items={item.items} />
+            </SubContent>
+          </MenuSub>
+        );
+    }
+  });
+}
+
 export {
   Root,
   Trigger,
   ContextTrigger,
   Content,
-  Item,
+  Item, Items,
   ItemIcon,
   ItemIndicator,
   CheckboxItem,

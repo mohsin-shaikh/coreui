@@ -8,6 +8,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
+  DialogShortcut,
 } from '@ui-sdk/react/dialog';
 
 import { cn } from '@/utils/cn';
@@ -117,5 +118,19 @@ function Close({
   );
 }
 
-export { Root, Trigger, Backdrop, Content, Title, Description, Close };
+
+/** Shows the trigger's `shortcut` keys. Put it inside `Trigger`. */
+function Shortcut({ className, ...props }: React.ComponentProps<typeof DialogShortcut>) {
+  return (
+    <DialogShortcut
+      className={(state) => cn(
+        'ms-2 inline-flex h-5 shrink-0 items-center gap-0.5 whitespace-nowrap rounded bg-bg-white-0 px-1.5 text-subheading-xs text-text-soft-400 ring-1 ring-inset ring-stroke-soft-200',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export { Root, Trigger, Backdrop, Content, Title, Description, Close, Shortcut };
 export { createDialogController } from '@ui-sdk/react/dialog';

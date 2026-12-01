@@ -19,7 +19,12 @@ import {
   SelectTrigger,
   SelectValue,
   type SelectProps,
+  SelectArrow,
+  SelectItemIcon,
+  SelectStatus,
+  SelectValueIcon,
 } from '@ui-sdk/react/select';
+import type { ListData } from '@ui-sdk/react/select';
 
 import { cn } from '@/utils/cn';
 
@@ -240,6 +245,78 @@ function Separator({ className, ...props }: React.ComponentProps<typeof SelectSe
   );
 }
 
+
+/** Renders `ListData` with the styled parts above, like UI SDK's own `Items`. */
+function Items({ items }: { items: ListData }) {
+  return items.map((entry, index) => {
+    if (typeof entry === 'string') {
+      return (
+        <Item key={entry} value={entry}>
+          {entry}
+        </Item>
+      );
+    }
+    if ('type' in entry && entry.type === 'separator') return <Separator key={`separator-${index}`} />;
+    if ('type' in entry && entry.type === 'group') {
+      return (
+        <Group key={`group-${entry.label ?? index}`}>
+          {entry.label ? <GroupLabel>{entry.label}</GroupLabel> : null}
+          <Items items={entry.items} />
+        </Group>
+      );
+    }
+    const { value, label, disabled } = entry;
+    return (
+      <Item key={typeof value === 'object' ? index : String(value)} value={value} label={label} disabled={disabled}>
+        {label}
+      </Item>
+    );
+  });
+}
+
+/** An arrow on the popup edge that points at the trigger. Put it inside `Content`. */
+function Arrow({ className, ...props }: React.ComponentProps<typeof SelectArrow>) {
+  return (
+    <SelectArrow
+      className={(state) => cn('size-[11px] border border-stroke-soft-200 bg-bg-white-0 rounded-bl-[3px] [clip-path:polygon(0_100%,0_0,100%_100%)]', 'data-[side=top]:-bottom-[4.5px] data-[side=top]:-rotate-45 data-[side=bottom]:-top-[4.5px] data-[side=bottom]:rotate-135', 'data-[side=left]:-right-[4.5px] data-[side=left]:rotate-45 data-[side=right]:-left-[4.5px] data-[side=right]:-rotate-135', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+/** An icon beside an option. Hidden from the option name. */
+function ItemIcon({ className, ...props }: React.ComponentProps<typeof SelectItemIcon>) {
+  return (
+    <SelectItemIcon
+      className={(state) => cn('inline-flex size-5 shrink-0 items-center justify-center text-text-sub-600 [&_svg]:size-5 data-mirror:rtl:-scale-x-100', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+/** Shows the selected option's `ItemIcon` in the trigger. */
+function ValueIcon({ className, ...props }: React.ComponentProps<typeof SelectValueIcon>) {
+  return (
+    <SelectValueIcon
+      className={(state) => cn('inline-flex size-5 shrink-0 items-center justify-center text-text-sub-600 [&_svg]:size-5 data-mirror:rtl:-scale-x-100', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+/** Loading state and result counts for async options. Announced to screen readers. */
+function Status({ className, children, ...props }: React.ComponentProps<typeof SelectStatus>) {
+  return (
+    <SelectStatus className={(state) => cn('px-2 py-1.5 text-paragraph-xs text-text-soft-400 empty:p-0', typeof className === 'function' ? className(state) : className)} {...props}>
+      {(state) => {
+        if (children !== undefined) return typeof children === 'function' ? children(state) : children;
+        if (state.loading) return 'Searching…';
+        return state.count ? `${state.count} ${state.count === 1 ? 'result' : 'results'}` : '';
+      }}
+    </SelectStatus>
+  );
+}
+
 export {
   Root,
   Label,
@@ -250,11 +327,15 @@ export {
   Input,
   List,
   Empty,
-  Item,
+  Item, Items,
   ItemText,
   SelectAll,
   Group,
   GroupLabel,
   Separator,
+  Arrow,
+  ItemIcon,
+  ValueIcon,
+  Status,
 };
 export { createSelectController } from '@ui-sdk/react/select';

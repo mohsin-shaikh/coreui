@@ -23,7 +23,11 @@ import {
   ComboboxChip,
   ComboboxChipRemove,
   type ComboboxProps,
+  ComboboxArrow,
+  ComboboxChipsOverflow,
+  ComboboxValueIcon,
 } from '@ui-sdk/react/combobox';
+import type { ListData } from '@ui-sdk/react/combobox';
 
 import { cn } from '@/utils/cn';
 
@@ -309,5 +313,63 @@ function Create({ className, children, ...props }: React.ComponentProps<typeof C
   );
 }
 
-export { Root, Label, InputGroup, Input, Trigger, Clear, Content, List, Item, ItemText, ItemIndicator, Empty, Chips, Chip, ChipRemove, Group, GroupLabel, Separator, ItemIcon, Status, SelectAll, Create };
+
+/** Renders `ListData` with the styled parts above, like UI SDK's own `Items`. */
+function Items({ items }: { items: ListData }) {
+  return items.map((entry, index) => {
+    if (typeof entry === 'string') {
+      return (
+        <Item key={entry} value={entry}>
+          {entry}
+        </Item>
+      );
+    }
+    if ('type' in entry && entry.type === 'separator') return <Separator key={`separator-${index}`} />;
+    if ('type' in entry && entry.type === 'group') {
+      return (
+        <Group key={`group-${entry.label ?? index}`}>
+          {entry.label ? <GroupLabel>{entry.label}</GroupLabel> : null}
+          <Items items={entry.items} />
+        </Group>
+      );
+    }
+    const { value, label, disabled, keywords } = entry;
+    return (
+      <Item key={typeof value === 'object' ? index : String(value)} value={value} label={label} disabled={disabled} keywords={keywords}>
+        {label}
+      </Item>
+    );
+  });
+}
+
+/** An arrow on the popup edge that points at the trigger. Put it inside `Content`. */
+function Arrow({ className, ...props }: React.ComponentProps<typeof ComboboxArrow>) {
+  return (
+    <ComboboxArrow
+      className={(state) => cn('size-[11px] border border-stroke-soft-200 bg-bg-white-0 rounded-bl-[3px] [clip-path:polygon(0_100%,0_0,100%_100%)]', 'data-[side=top]:-bottom-[4.5px] data-[side=top]:-rotate-45 data-[side=bottom]:-top-[4.5px] data-[side=bottom]:rotate-135', 'data-[side=left]:-right-[4.5px] data-[side=left]:rotate-45 data-[side=right]:-left-[4.5px] data-[side=right]:-rotate-135', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+/** Shows the selected option's `ItemIcon` beside the input. */
+function ValueIcon({ className, ...props }: React.ComponentProps<typeof ComboboxValueIcon>) {
+  return (
+    <ComboboxValueIcon
+      className={(state) => cn('inline-flex size-5 shrink-0 items-center justify-center text-text-sub-600 [&_svg]:size-5 data-mirror:rtl:-scale-x-100', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+/** Keeps chips on one line and shows how many are hidden. Put it inside `Chips`. */
+function ChipsOverflow({ className, children, ...props }: React.ComponentProps<typeof ComboboxChipsOverflow>) {
+  return (
+    <ComboboxChipsOverflow className={(state) => cn('inline-flex shrink-0 items-center rounded-md bg-bg-weak-50 px-2 py-0.5 text-label-sm text-text-sub-600 ring-1 ring-inset ring-stroke-soft-200 empty:hidden', typeof className === 'function' ? className(state) : className)} {...props}>
+      {(state) => (children !== undefined ? (typeof children === 'function' ? children(state) : children) : state.count ? `+${state.count}` : null)}
+    </ComboboxChipsOverflow>
+  );
+}
+
+export { Root, Label, InputGroup, Input, Trigger, Clear, Content, List, Item, Items, ItemText, ItemIndicator, Empty, Chips, Chip, ChipRemove, Group, GroupLabel, Separator, ItemIcon, Status, SelectAll, Create, Arrow, ValueIcon, ChipsOverflow };
 export { ComboboxValue as Value, createComboboxController } from '@ui-sdk/react/combobox';

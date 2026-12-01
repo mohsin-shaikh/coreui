@@ -6,6 +6,7 @@ import {
   SliderIndicator,
   SliderThumb,
   SliderTrack,
+  SliderValue,
 } from '@ui-sdk/react/slider';
 
 import { cn } from '@/utils/cn';
@@ -50,5 +51,15 @@ function Thumb({
   );
 }
 
-export { Root, Thumb };
+/** Shows the formatted value, or a range joined with an en dash. Put it inside `Root`. */
+function Value({ className, ...props }: React.ComponentProps<typeof SliderValue>) {
+  return (
+    <SliderValue
+      className={(state) => cn('pointer-events-none absolute -top-7 end-0 text-label-xs text-text-sub-600 tabular-nums', typeof className === 'function' ? className(state) : className)}
+      {...props}
+    />
+  );
+}
+
+export { Root, Thumb, Value };
 export { createSliderController } from '@ui-sdk/react/slider';
