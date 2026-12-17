@@ -12,7 +12,7 @@ const MonthsContext = createContext(1);
 function Root({ className, children, months = 1, ...props }: React.ComponentProps<typeof DatePicker>) {
   return <MonthsContext value={months}><DatePicker months={months} className={(state) => cn('group/date-picker flex min-w-0 flex-col gap-1.5', typeof className === 'function' ? className(state) : className)} {...props}>
     {children ?? ((state) => <>
-      <Group><Input aria-label={state.mode === 'range' ? 'Start date' : undefined} />{state.mode === 'range' && <Input end aria-label="End date" />}<Trigger /></Group>
+      <Group><Input aria-label={state.mode === 'range' ? 'Start date' : 'Date'} />{state.mode === 'range' && <Input end aria-label="End date" />}<Trigger /></Group>
       <Hint /><Content />
     </>)}
   </DatePicker></MonthsContext>;
@@ -36,8 +36,8 @@ function Trigger({ className, children, ...props }: React.ComponentProps<typeof 
   return <DatePickerTrigger className={(state) => cn(iconButton, typeof className === 'function' ? className(state) : className)} {...props}>{children ?? <RiCalendarLine aria-hidden="true" className="size-5" />}</DatePickerTrigger>;
 }
 
-function Clear({ className, children, ...props }: React.ComponentProps<typeof DatePickerClear>) {
-  return <DatePickerClear className={(state) => cn(iconButton, 'data-empty:hidden', typeof className === 'function' ? className(state) : className)} {...props}>{children ?? <RiCloseLine aria-hidden="true" className="size-4" />}</DatePickerClear>;
+function Clear({ className, children, 'aria-label': label, ...props }: React.ComponentProps<typeof DatePickerClear>) {
+  return <DatePickerClear aria-label={label ?? (children == null ? 'Clear date' : undefined)} className={(state) => cn(iconButton, 'data-empty:hidden', typeof className === 'function' ? className(state) : className)} {...props}>{children ?? <RiCloseLine aria-hidden="true" className="size-4" />}</DatePickerClear>;
 }
 
 function Hint({ className, ...props }: React.ComponentProps<typeof DatePickerHint>) {

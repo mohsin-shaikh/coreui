@@ -9,6 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogShortcut,
+  DialogViewport,
 } from '@ui-sdk/react/dialog';
 
 import { buttonVariants, type ButtonVariantProps } from './button';
@@ -60,6 +61,7 @@ function Content({
     <DialogContent
       className={(state) => cn(
         'fixed top-1/2 left-1/2 z-50 w-[min(440px,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2',
+        'data-viewport:data-[presentation=dialog]:static data-viewport:data-[presentation=dialog]:inset-auto data-viewport:data-[presentation=dialog]:mx-auto data-viewport:data-[presentation=dialog]:translate-none',
         'rounded-20 bg-bg-white-0 shadow-regular-md outline-none',
         'transition duration-200 ease-out',
         'data-starting-style:scale-95 data-starting-style:opacity-0',
@@ -70,6 +72,18 @@ function Content({
     >
       {children}
     </DialogContent>
+  );
+}
+
+function Viewport({ className, ...props }: React.ComponentProps<typeof DialogViewport>) {
+  return (
+    <DialogViewport
+      className={(state) => cn(
+        'data-[presentation=dialog]:fixed data-[presentation=dialog]:inset-0 data-[presentation=dialog]:z-50 data-[presentation=dialog]:overflow-y-auto data-[presentation=dialog]:overscroll-contain data-[presentation=dialog]:p-4',
+        typeof className === 'function' ? className(state) : className,
+      )}
+      {...props}
+    />
   );
 }
 
@@ -127,5 +141,5 @@ function Shortcut({ className, ...props }: React.ComponentProps<typeof DialogSho
   );
 }
 
-export { Root, Trigger, Backdrop, Content, Title, Description, Close, Shortcut };
+export { Root, Trigger, Backdrop, Viewport, Content, Title, Description, Close, Shortcut };
 export { createDialogController } from '@ui-sdk/react/dialog';

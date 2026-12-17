@@ -10,7 +10,7 @@ import * as NumberInput from '@coreui/ui/number-input';
 
 const agent = createAgent();
 
-const quantityInput = () => screen.findByRole<HTMLInputElement>('spinbutton', { name: 'Quantity' });
+const quantityInput = () => screen.findByRole<HTMLInputElement>('textbox', { name: 'Quantity' });
 
 function formFor(input: HTMLInputElement) {
   return input.closest('form')!;
@@ -21,9 +21,6 @@ test('demo fields have names, descriptions, required semantics, and named step b
   render(<NumberInputDemo />);
   const quantity = await quantityInput();
   expect(quantity.value).toBe('2');
-  expect(quantity.getAttribute('aria-valuemin')).toBe('1');
-  expect(quantity.getAttribute('aria-valuemax')).toBe('8');
-  expect(quantity.getAttribute('aria-valuenow')).toBe('2');
   expect(quantity.getAttribute('aria-describedby')).toBe(screen.getByText('Choose between 1 and 8 items. Use the arrow keys to step.').id);
   expect(quantity.hasAttribute('aria-disabled')).toBe(false);
   expect(quantity.required).toBe(true);
@@ -38,7 +35,7 @@ test('demo fields have names, descriptions, required semantics, and named step b
   await user.click(screen.getByText('Quantity'));
   expect(document.activeElement).toBe(quantity);
   await user.tab();
-  expect(document.activeElement).toBe(screen.getByRole('spinbutton', { name: 'Unit price' }));
+  expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Unit price' }));
 });
 
 test('demo step buttons and keyboard directions keep quantity within its bounds and report changes', async () => {
@@ -49,7 +46,6 @@ test('demo step buttons and keyboard directions keep quantity within its bounds 
   const increase = screen.getByRole<HTMLButtonElement>('button', { name: 'Increase quantity' });
   await user.click(increase);
   expect(quantity.value).toBe('3');
-  expect(quantity.getAttribute('aria-valuenow')).toBe('3');
   expect(screen.getByText('Current quantity: 3')).toBeTruthy();
   await user.click(decrease);
   expect(quantity.value).toBe('2');
@@ -84,7 +80,7 @@ test('demo step buttons and keyboard directions keep quantity within its bounds 
 test('prices step by cents, format on commit, and submit the unformatted number', async () => {
   const user = userEvent.setup();
   render(<NumberInputDemo />);
-  const price = await screen.findByRole<HTMLInputElement>('spinbutton', { name: 'Unit price' });
+  const price = await screen.findByRole<HTMLInputElement>('textbox', { name: 'Unit price' });
   expect(price.value).toBe('$19.99');
   await user.click(screen.getByRole('button', { name: 'Increase unit price' }));
   expect(price.value).toBe('$20.00');
@@ -105,7 +101,7 @@ test('required quantity shows a connected error, then saves and resets all edita
   const quantity = await quantityInput();
   expect(screen.queryByText('Enter a quantity.')).toBeNull();
   await user.clear(quantity);
-  expect(quantity.hasAttribute('aria-valuenow')).toBe(false);
+  expect(quantity.value).toBe('');
   await user.click(screen.getByRole('button', { name: 'Save order' }));
   const error = await screen.findByText('Enter a quantity.');
   expect(quantity.getAttribute('aria-invalid')).toBe('true');
@@ -120,7 +116,7 @@ test('required quantity shows a connected error, then saves and resets all edita
   await user.click(screen.getByRole('button', { name: 'Reset order' }));
   await waitFor(() => expect(quantity.value).toBe('2'));
   expect(screen.getByText('Current quantity: 2')).toBeTruthy();
-  expect(screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Unit price' }).value).toBe('$19.99');
+  expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Unit price' }).value).toBe('$19.99');
   expect(screen.getByRole('status', { name: 'Order result' }).textContent).toBe('');
   await user.clear(quantity);
   await user.click(screen.getByRole('button', { name: 'Save order' }));
@@ -132,8 +128,8 @@ test('required quantity shows a connected error, then saves and resets all edita
 test('read-only inputs remain focusable and submitted while disabled inputs cannot change or submit', async () => {
   const user = userEvent.setup();
   render(<NumberInputDemo />);
-  const seats = await screen.findByRole<HTMLInputElement>('spinbutton', { name: 'Seats included' });
-  const stock = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Available stock' });
+  const seats = await screen.findByRole<HTMLInputElement>('textbox', { name: 'Seats included' });
+  const stock = screen.getByRole<HTMLInputElement>('textbox', { name: 'Available stock' });
   expect(seats.readOnly).toBe(true);
   expect(seats.hasAttribute('data-readonly')).toBe(true);
   await user.click(seats);
@@ -176,7 +172,7 @@ test('custom parts keep refs, render props, state classes and button children wo
   expect(rootRef.current?.classList.contains('root-value-0')).toBe(true);
   expect(groupRef.current?.tagName).toBe('SECTION');
   expect(groupRef.current?.classList.contains('custom-group')).toBe(true);
-  expect(controlRef.current).toBe(screen.getByRole('spinbutton', { name: 'Level' }));
+  expect(controlRef.current).toBe(screen.getByRole('textbox', { name: 'Level' }));
   expect(controlRef.current?.classList.contains('custom-control')).toBe(true);
   expect(decrementRef.current?.classList.contains('min-bound')).toBe(true);
   expect(incrementRef.current?.textContent).toBe('More');
@@ -206,7 +202,7 @@ test('controlled values and controllers preserve decimal steps, commits, cancell
     );
   }
   render(<Controlled />);
-  const hours = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Hours' });
+  const hours = screen.getByRole<HTMLInputElement>('textbox', { name: 'Hours' });
   await user.click(hours);
   await user.keyboard('{Shift>}{ArrowUp}{/Shift}');
   expect(hours.value).toBe('2.5');
@@ -226,26 +222,21 @@ test('controlled values and controllers preserve decimal steps, commits, cancell
   expect(document.activeElement).toBe(hours);
 });
 
-test('numeric ARIA values follow controlled values, bounds, and empty state', () => {
+test('a controlled number field stays a textbox and shows the value', () => {
   const fixture = (value: number | null, min?: number, max?: number) => (
     <NumberInput.Root value={value} min={min} max={max} onValueChange={() => {}}>
       {(state) => <NumberInput.Group data-current={state.value ?? 'empty'}><NumberInput.Control aria-label="Adjusted value" /></NumberInput.Group>}
     </NumberInput.Root>
   );
   const { rerender } = render(fixture(2, 0, 5));
-  const control = screen.getByRole('spinbutton', { name: 'Adjusted value' });
-  expect(control.getAttribute('aria-valuenow')).toBe('2');
-  expect(control.getAttribute('aria-valuemin')).toBe('0');
-  expect(control.getAttribute('aria-valuemax')).toBe('5');
+  const control = screen.getByRole<HTMLInputElement>('textbox', { name: 'Adjusted value' });
+  expect(screen.queryByRole('spinbutton')).toBeNull();
+  expect(control.value).toBe('2');
   rerender(fixture(7, 5, 10));
-  expect(control.getAttribute('aria-valuenow')).toBe('7');
-  expect(control.getAttribute('aria-valuemin')).toBe('5');
-  expect(control.getAttribute('aria-valuemax')).toBe('10');
+  expect(control.value).toBe('7');
   expect(control.parentElement?.getAttribute('data-current')).toBe('7');
   rerender(fixture(null));
-  expect(control.hasAttribute('aria-valuenow')).toBe(false);
-  expect(control.hasAttribute('aria-valuemin')).toBe(false);
-  expect(control.hasAttribute('aria-valuemax')).toBe(false);
+  expect(control.value).toBe('');
   expect(control.parentElement?.getAttribute('data-current')).toBe('empty');
 });
 
@@ -283,7 +274,7 @@ test('an agent can find numeric fields, change editable values, submit, and rese
   expect(result).toMatchObject({ ok: true });
   expect(quantity.value).toBe('6');
   expect(screen.getByText('Current quantity: 6')).toBeTruthy();
-  expect(screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Unit price' }).value).toBe('$12.50');
+  expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Unit price' }).value).toBe('$12.50');
   expect(screen.getByRole('status', { name: 'Order result' }).textContent).toBe('Saved 6 items at $12.5 each.');
   expect(await agent.act({ steps: [{ ref: 'Reset order', action: 'press' }] })).toMatchObject({ ok: true });
   expect(quantity.value).toBe('2');

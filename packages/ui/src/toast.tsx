@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  Toast, ToastAction, ToastClose, ToastDescription, ToastRegion, ToastTitle,
+  Toast, ToastAction, ToastClose, ToastDescription, ToastProgress, ToastRegion, ToastTitle,
   type ToastType,
 } from '@ui-sdk/react/toast';
 import { RiCheckboxCircleLine, RiCloseLine, RiErrorWarningLine, RiInformationLine, RiLoader4Line } from '@remixicon/react';
@@ -67,6 +67,13 @@ function Close({ className, children, 'aria-label': label, ...props }: React.Com
   </ToastClose>;
 }
 
-export { Region, Root, Title, Description, Action, Close };
+function Progress({ className, ...props }: React.ComponentProps<typeof ToastProgress>) {
+  return <ToastProgress className={(state) => cn(
+    'absolute start-0 bottom-0 h-0.5 w-full bg-text-soft-400 [animation:coreui-toast-progress_var(--toast-duration)_linear_forwards] data-paused:[animation-play-state:paused]',
+    typeof className === 'function' ? className(state) : className,
+  )} {...props} />;
+}
+
+export { Region, Root, Title, Description, Action, Close, Progress };
 export { createToaster, toast } from '@ui-sdk/react/toast';
 export type { Toaster, ToastData, ToastOptions, ToastType, ToastDismissDetails, ToastActionDetails } from '@ui-sdk/react/toast';
