@@ -5,8 +5,6 @@ description: Switch between related panels, with one tab selected at a time.
 
 <ComponentPreview name="tabs-demo" className="w-full max-w-none" />
 
-Tabs in v2 use [UI SDK](https://ui-sdk.dev) for keyboard, focus, and ARIA. CoreUI supplies the styles.
-
 ## Installation
 
 <V2Installation name="tabs" />
@@ -52,7 +50,5 @@ Tab enters the list on the selected tab and leaves it on the next Tab. Left and 
 Use `defaultValue`, or `value` with `onValueChange(value, details)` to control the selected tab. Only the selected panel is rendered; set `keepMounted` on a `Panel` to keep it in the page, or `hiddenUntilFound` on `Root` so find in page can reach text in hidden panels.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/tabs.tsx" />

@@ -7,8 +7,6 @@ description: Inspect nested spans on a shared, keyboard-accessible time axis.
 
 Inspect a sample dashboard request. Expand or collapse spans, select a row to read its timing, and switch between the full trace and a backend time range. The example uses local sample data.
 
-Waterfall wraps the **experimental** [UI SDK Waterfall](https://ui-sdk.dev/docs/react/components/waterfall) API. It presents a treegrid with expandable spans, one keyboard tab stop, and a shared time axis. CoreUI styles its rows, cells, bars, ruler, and markers.
-
 ## Installation
 
 <V2Installation name="waterfall" />
@@ -99,7 +97,5 @@ For large traces, combine `visibleWaterfallRows` with a virtualizer. `onHighligh
 All styled parts preserve refs, SDK `render`, functional `className`/`style`, native attributes, and children. The API is experimental. Actual bar/ruler alignment, clipping, narrow-screen scrolling, and focus appearance remain browser checks.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/waterfall.tsx" />

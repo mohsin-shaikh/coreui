@@ -60,9 +60,6 @@ export async function V2Installation({ name }: { name: string }) {
         </h3>
         <ComponentSource src={file} title={`components/ui/${name}.tsx`} />
       </Step>
-      <Step>
-        <h3>Check the import paths to ensure they match your project setup.</h3>
-      </Step>
     </Steps>
   );
 }

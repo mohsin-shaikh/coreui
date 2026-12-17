@@ -7,8 +7,6 @@ description: Choose and export a region of an image with keyboard and pointer co
 
 Choose a ratio, move or resize the landscape crop, and adjust its zoom, rotation, or flips. Crop image creates a local PNG result and a download link. Reset crop fits the initial box to your chosen ratio and clears transforms. The source image is embedded, so this demo needs no external image host.
 
-Image Cropper wraps the **experimental** [UI SDK Image Cropper](https://ui-sdk.dev/docs/react/components/image-cropper) API in the installed beta release. The SDK manages geometry, pointer gestures, keyboard interaction, image loading, and accessibility; CoreUI adds styles.
-
 ## Installation
 
 <V2Installation name="image-cropper" />
@@ -98,7 +96,5 @@ Create a stable `createImageCropperController()` and pass it to Root. It exposes
 Root, Viewport, Image, Selection, Grid, Handle, Zoom, Rotate, and Flip preserve refs, SDK `render`, functional `className`/`style`, native attributes, and supported children. Grid draws thirds with decorative spans by default. The public API is experimental. Native image decoding, canvas output, dragging, touch gestures, viewport fit, and focus appearance still require a browser check.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/image-cropper.tsx" />

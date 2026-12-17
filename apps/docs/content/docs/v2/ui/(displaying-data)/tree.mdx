@@ -7,8 +7,6 @@ description: Browse a hierarchy with expandable branches, selection, and optiona
 
 Browse project files and choose a row, then select topics with cascading checkboxes. The examples demonstrate a single selected file and a separate checkable tree with mixed branch states. They only update the demo.
 
-Tree uses [UI SDK](https://ui-sdk.dev/docs/react/components/tree) for hierarchy, keyboard focus, selection, expansion, checking, and actions. CoreUI supplies row styles, indicators, checkbox icons, indentation, and a styled data renderer.
-
 ## Installation
 
 <V2Installation name="tree" />
@@ -97,7 +95,5 @@ Multiple mode supports Shift+Up/Down ranges and Control/Command+A for visible it
 All six SDK parts preserve refs, `render`, state-based class/style callbacks, and custom children. Items is the styled recursive data renderer and takes `items` and `checkable`. `treeFromPaths`, `visibleTreeRows`, `treeCheckedStates`, `toggleTreeChecked`, `TreeItemData`, `TreeMode`, `TreeController`, and `TreeCheckStrategy` are exported.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/tree.tsx" />
