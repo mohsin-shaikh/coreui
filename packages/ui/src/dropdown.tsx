@@ -17,6 +17,7 @@ import {
   MenuSubContent,
   MenuSubTrigger,
   MenuTrigger,
+  MenuArrow,
 } from '@ui-sdk/react/menu';
 import { MenuSub, type MenuData } from '@ui-sdk/react/menu';
 
@@ -318,6 +319,20 @@ function Items({ items }: { items: MenuData }) {
   });
 }
 
+function Arrow({ className, ...props }: React.ComponentProps<typeof MenuArrow>) {
+  return (
+    <MenuArrow
+      className={(state) => cn(
+        'size-[11px] border border-stroke-soft-200 bg-bg-white-0 rounded-bl-[3px] [clip-path:polygon(0_100%,0_0,100%_100%)]',
+        'data-[side=top]:-bottom-[4.5px] data-[side=top]:-rotate-45 data-[side=bottom]:-top-[4.5px] data-[side=bottom]:rotate-135',
+        'data-[side=left]:-right-[4.5px] data-[side=left]:-rotate-135 data-[side=right]:-left-[4.5px] data-[side=right]:rotate-45',
+        resolve(className, state),
+      )}
+      {...props}
+    />
+  );
+}
+
 export {
   Root,
   Trigger,
@@ -335,5 +350,6 @@ export {
   GroupLabel,
   Separator,
   Shortcut,
+  Arrow,
 };
 export { MenuSub as Sub, createMenuController } from '@ui-sdk/react/menu';

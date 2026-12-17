@@ -1,6 +1,5 @@
 'use client';
 
-import { createContext, useContext } from 'react';
 import {
   NumberInput,
   NumberInputControl,
@@ -13,9 +12,7 @@ import {
 
 import { cn } from '@coreui/utils/cn';
 
-const ValueContext = createContext<{ value: number | null; min?: number; max?: number } | null>(null);
-
-function Root({ className, children, ...props }: React.ComponentProps<typeof NumberInput>) {
+function Root({ className, ...props }: React.ComponentProps<typeof NumberInput>) {
   return (
     <NumberInput
       className={(state) => cn(
@@ -23,13 +20,7 @@ function Root({ className, children, ...props }: React.ComponentProps<typeof Num
         typeof className === 'function' ? className(state) : className,
       )}
       {...props}
-    >
-      {(state) => (
-        <ValueContext value={{ value: state.value, min: props.min, max: props.max }}>
-          {typeof children === 'function' ? children(state) : children}
-        </ValueContext>
-      )}
-    </NumberInput>
+    />
   );
 }
 
@@ -53,15 +44,8 @@ function Group({ className, ...props }: React.ComponentProps<typeof NumberInputG
 }
 
 function Control({ className, ...props }: React.ComponentProps<typeof NumberInputControl>) {
-  const numeric = useContext(ValueContext);
-
   return (
     <NumberInputControl
-      // ui-sdk keeps a plain text input with only the spinbutton keyboard; we also expose the role and value range.
-      role="spinbutton"
-      aria-valuenow={numeric?.value ?? undefined}
-      aria-valuemin={numeric?.min}
-      aria-valuemax={numeric?.max}
       className={(state) => cn(
         'h-full w-full min-w-0 bg-transparent px-2 text-center text-paragraph-sm text-text-strong-950 outline-none',
         'placeholder:text-text-sub-600 disabled:text-text-disabled-300 disabled:placeholder:text-text-disabled-300',

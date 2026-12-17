@@ -43,6 +43,9 @@ const notWrapped: Record<string, Record<string, string>> = {
 /** SDK parts whose `className` only accepts a string, so `cn(…, className)` is right. */
 const stringClassNameParts = new Set(['preferences:Preferences']);
 
+/** SDK roots that render no element, so the wrapper's `className` is a string on its own div. */
+const stringClassNameFiles = new Set(['select']);
+
 const wrappers = readdirSync(v2Dir)
   .filter((file) => file.endsWith('.tsx') && !file.endsWith('.test.tsx'))
   .map((file) => ({ name: file.slice(0, -4), source: readFileSync(join(v2Dir, file), 'utf8') }));
@@ -130,7 +133,9 @@ test("a wrapped part's className can still read the part's state", () => {
       if (!used.has(part) || stringClassNameParts.has(`${name}:${part}`)) continue;
       expect(args.trim().endsWith('className,') || args.trim().endsWith('className'), `${name}: <${part}> passes className to cn directly`).toBe(false);
     }
-    expect(source, `${name} narrows className to a string`).not.toMatch(/className\?:\s*string;/);
+    if (!stringClassNameFiles.has(name)) {
+      expect(source, `${name} narrows className to a string`).not.toMatch(/className\?:\s*string\b/);
+    }
   }
 });
 

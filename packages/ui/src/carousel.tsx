@@ -22,20 +22,20 @@ function Item({ className, ...props }: React.ComponentProps<typeof CarouselItem>
 
 const stepClasses = 'inline-flex size-9 shrink-0 items-center justify-center rounded-10 bg-bg-white-0 text-text-sub-600 ring-1 ring-inset ring-stroke-soft-200 outline-none hover:bg-bg-weak-50 focus-visible:ring-2 focus-visible:ring-primary-base data-disabled:cursor-not-allowed data-disabled:text-text-disabled-300 data-disabled:hover:bg-transparent';
 
-function Previous({ className, children, ...props }: React.ComponentProps<typeof CarouselPrevious>) {
-  return <CarouselPrevious className={(state) => cn(stepClasses, typeof className === 'function' ? className(state) : className)} {...props}>{children ?? <RiArrowLeftSLine aria-hidden="true" className="size-5 rtl:rotate-180 group-data-[orientation=vertical]/carousel:rotate-90" />}</CarouselPrevious>;
+function Previous({ className, children, 'aria-label': label, ...props }: React.ComponentProps<typeof CarouselPrevious>) {
+  return <CarouselPrevious aria-label={label ?? (children == null ? 'Previous slide' : undefined)} className={(state) => cn(stepClasses, typeof className === 'function' ? className(state) : className)} {...props}>{children ?? <RiArrowLeftSLine aria-hidden="true" className="size-5 rtl:rotate-180 group-data-[orientation=vertical]/carousel:rotate-90" />}</CarouselPrevious>;
 }
 
-function Next({ className, children, ...props }: React.ComponentProps<typeof CarouselNext>) {
-  return <CarouselNext className={(state) => cn(stepClasses, typeof className === 'function' ? className(state) : className)} {...props}>{children ?? <RiArrowRightSLine aria-hidden="true" className="size-5 rtl:rotate-180 group-data-[orientation=vertical]/carousel:rotate-90" />}</CarouselNext>;
+function Next({ className, children, 'aria-label': label, ...props }: React.ComponentProps<typeof CarouselNext>) {
+  return <CarouselNext aria-label={label ?? (children == null ? 'Next slide' : undefined)} className={(state) => cn(stepClasses, typeof className === 'function' ? className(state) : className)} {...props}>{children ?? <RiArrowRightSLine aria-hidden="true" className="size-5 rtl:rotate-180 group-data-[orientation=vertical]/carousel:rotate-90" />}</CarouselNext>;
 }
 
-function IndicatorGroup({ className, ...props }: React.ComponentProps<typeof CarouselIndicatorGroup>) {
-  return <CarouselIndicatorGroup className={(state) => cn('flex flex-wrap items-center justify-center gap-1', typeof className === 'function' ? className(state) : className)} {...props} />;
+function IndicatorGroup({ className, 'aria-label': label = 'Choose a page', ...props }: React.ComponentProps<typeof CarouselIndicatorGroup>) {
+  return <CarouselIndicatorGroup aria-label={label} className={(state) => cn('flex flex-wrap items-center justify-center gap-1', typeof className === 'function' ? className(state) : className)} {...props} />;
 }
 
-function Indicator({ className, ...props }: React.ComponentProps<typeof CarouselIndicator>) {
-  return <CarouselIndicator className={(state) => cn('relative inline-flex size-7 shrink-0 items-center justify-center rounded-full outline-none before:size-2 before:rounded-full before:bg-bg-soft-200 hover:before:bg-text-sub-600 data-selected:before:bg-primary-base focus-visible:ring-2 focus-visible:ring-primary-base', typeof className === 'function' ? className(state) : className)} {...props} />;
+function Indicator({ className, children, ...props }: React.ComponentProps<typeof CarouselIndicator>) {
+  return <CarouselIndicator className={(state) => cn('relative inline-flex size-7 shrink-0 items-center justify-center rounded-full outline-none before:size-2 before:rounded-full before:bg-bg-soft-200 hover:before:bg-text-sub-600 data-selected:before:bg-primary-base focus-visible:ring-2 focus-visible:ring-primary-base', typeof className === 'function' ? className(state) : className)} {...props}>{children ?? ((state) => <span className="sr-only">{state.page > 0 ? `Page ${state.page}` : 'Page'}</span>)}</CarouselIndicator>;
 }
 
 function PlayToggle({ className, children, ...props }: React.ComponentProps<typeof CarouselPlayToggle>) {

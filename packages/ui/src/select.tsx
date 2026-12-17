@@ -1,6 +1,6 @@
 'use client';
 
-import { RiArrowDownSLine, RiCheckLine, RiCloseLine, RiSearchLine, RiSubtractLine } from '@remixicon/react';
+import { RiArrowDownSLine, RiArrowUpSLine, RiCheckLine, RiCloseLine, RiSearchLine, RiSubtractLine } from '@remixicon/react';
 import {
   Select as SelectRoot,
   SelectClear,
@@ -21,6 +21,8 @@ import {
   type SelectProps,
   SelectArrow,
   SelectItemIcon,
+  SelectScrollDownArrow,
+  SelectScrollUpArrow,
   SelectStatus,
   SelectValueIcon,
 } from '@ui-sdk/react/select';
@@ -40,6 +42,7 @@ const optionClasses = cn(
   'data-disabled:pointer-events-none data-disabled:text-text-disabled-300',
 );
 
+// UI SDK's Select renders no element, so width and className live on this div.
 function Root({
   className,
   children,
@@ -100,9 +103,10 @@ function Value({ className, ...props }: React.ComponentProps<typeof SelectValue>
   );
 }
 
-function Clear({ className, children, ...props }: React.ComponentProps<typeof SelectClear>) {
+function Clear({ className, children, 'aria-label': label, ...props }: React.ComponentProps<typeof SelectClear>) {
   return (
     <SelectClear
+      aria-label={label ?? (children == null ? 'Clear selection' : undefined)}
       className={(state) => cn(
         'inline-flex size-10 shrink-0 items-center justify-center rounded-10 text-text-sub-600 outline-none',
         'transition duration-200 ease-out hover:bg-bg-weak-50 hover:text-text-strong-950',
@@ -274,6 +278,30 @@ function Items({ items }: { items: ListData }) {
   });
 }
 
+const scrollArrowClasses = 'sticky z-10 flex h-6 shrink-0 items-center justify-center bg-bg-white-0 text-text-sub-600';
+
+function ScrollUpArrow({ className, children, ...props }: React.ComponentProps<typeof SelectScrollUpArrow>) {
+  return (
+    <SelectScrollUpArrow
+      className={(state) => cn(scrollArrowClasses, 'top-0', resolve(className, state))}
+      {...props}
+    >
+      {children ?? <RiArrowUpSLine aria-hidden className="size-4" />}
+    </SelectScrollUpArrow>
+  );
+}
+
+function ScrollDownArrow({ className, children, ...props }: React.ComponentProps<typeof SelectScrollDownArrow>) {
+  return (
+    <SelectScrollDownArrow
+      className={(state) => cn(scrollArrowClasses, 'bottom-0', resolve(className, state))}
+      {...props}
+    >
+      {children ?? <RiArrowDownSLine aria-hidden className="size-4" />}
+    </SelectScrollDownArrow>
+  );
+}
+
 /** An arrow on the popup edge that points at the trigger. Put it inside `Content`. */
 function Arrow({ className, ...props }: React.ComponentProps<typeof SelectArrow>) {
   return (
@@ -334,6 +362,8 @@ export {
   GroupLabel,
   Separator,
   Arrow,
+  ScrollUpArrow,
+  ScrollDownArrow,
   ItemIcon,
   ValueIcon,
   Status,
