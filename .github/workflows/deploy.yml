@@ -48,7 +48,7 @@ jobs:
       # Turborepo runs the docs app's build; NEXT_PUBLIC_* reach it through
       # the `env` list in turbo.json.
       - name: Build with Next.js
-        run: pnpm build
+        run: pnpm exec turbo run build --filter=@coreui/docs
         env:
           # Project sites are served from https://<user>.github.io/<repo>.
           # Derived from the repo name so renaming it can't silently break the

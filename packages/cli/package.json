@@ -1,0 +1,50 @@
+{
+  "name": "@coreui/cli",
+  "version": "0.0.20",
+  "description": "Set up CoreUI styles in a Tailwind CSS v4 project.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "coreui-cli": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohsin-shaikh/coreui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/mohsin-shaikh/coreui/issues"
+  },
+  "homepage": "https://mohsin-shaikh.github.io/coreui/",
+  "keywords": [
+    "cli",
+    "coreui",
+    "design system"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "types:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@antfu/ni": "^0.22.4",
+    "@clack/prompts": "^0.7.0",
+    "commander": "^12.1.0",
+    "execa": "^9.3.1",
+    "fast-glob": "^3.3.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@coreui/config": "workspace:*",
+    "@coreui/tokens": "workspace:*",
+    "@types/node": "^26.1.2",
+    "oxlint": "^1.76.0",
+    "tsup": "^8.5.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -5,7 +5,7 @@
     "build": {
       "dependsOn": ["^build"],
       "env": ["NEXT_PUBLIC_*"],
-      "outputs": [".next/**", "!.next/cache/**", "out/**", ".source/**"]
+      "outputs": [".next/**", "!.next/cache/**", "out/**", ".source/**", "dist/**"]
     },
     "dev": {
       "cache": false,
