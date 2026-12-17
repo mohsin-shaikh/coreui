@@ -1,0 +1,31 @@
+{
+  "name": "@coreui/agent-demo",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Local playground for driving CoreUI v2 through the UI SDK agent bridge.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "types:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@coreui/tokens": "workspace:*",
+    "@coreui/ui": "workspace:*",
+    "@coreui/utils": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@ui-sdk/react": "0.1.0-beta.25",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3",
+    "vite": "^7.3.0"
+  }
+}

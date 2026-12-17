@@ -1,0 +1,19 @@
+@layer ui-sdk;
+
+@import 'tailwindcss';
+@import '@coreui/tokens/coreui.css';
+
+/* Component classes live in the workspace package, outside this app. */
+@source '../../../packages/ui/src';
+
+body {
+  background: var(--color-bg-weak-50);
+  color: var(--color-text-strong-950);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+button:not(:disabled),
+[role='button']:not(:disabled):not([aria-disabled='true']) {
+  cursor: pointer;
+}
