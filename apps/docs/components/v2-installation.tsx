@@ -31,13 +31,6 @@ export async function V2Installation({ name }: { name: string }) {
   return (
     <Steps>
       <Step>
-        <h3>Set up CoreUI v2</h3>
-        <p>
-          Once per project, follow the <Link href="/docs/v2/installation">installation guide</Link> to add the
-          CoreUI styles, the UI SDK cascade layer, and the <code>cn</code> and <code>tv</code> utilities.
-        </p>
-      </Step>
-      <Step>
         <h3>Install the following dependencies:</h3>
         <Tabs items={managers.map(([manager]) => manager)}>
           {managers.map(([manager, command]) => (
@@ -66,9 +59,6 @@ export async function V2Installation({ name }: { name: string }) {
           Create <code>{`components/ui/${name}.tsx`}</code> and paste the following code into it.
         </h3>
         <ComponentSource src={file} title={`components/ui/${name}.tsx`} />
-      </Step>
-      <Step>
-        <h3>Check the import paths to ensure they match your project setup.</h3>
       </Step>
     </Steps>
   );

@@ -7,8 +7,6 @@ description: Page through slides with native scrolling, keyboard controls, and o
 
 Use Previous, Next, or a named indicator to browse the design foundations. Rotation starts off; use Start rotation to opt in. The visible position text updates with the selected page and stays silent while rotating.
 
-Carousel uses [UI SDK](https://ui-sdk.dev/docs/react/components/carousel) for native scrolling, page measurement, keyboard navigation, drag behavior, focus recovery, rotation, and accessibility. CoreUI supplies the slide sizing and styled controls.
-
 ## Installation
 
 <V2Installation name="carousel" />
@@ -76,7 +74,5 @@ All nine parts preserve refs, `render`, state-based class and style callbacks, a
 The integration tests supply fixed geometry because jsdom does not lay out slides. Actual responsive sizing, scrolling, swipes, dragging, motion, and visibility-based rotation remain browser checks.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/carousel.tsx" />

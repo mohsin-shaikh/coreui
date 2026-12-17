@@ -5,8 +5,6 @@ description: Group actions, toggles, links, and fields in one keyboard focus ord
 
 <ComponentPreview name="v2-toolbar-demo" />
 
-Toolbar in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/toolbar) for one Tab stop, arrow-key navigation, disabled state, and composition with other controls. CoreUI supplies the container, controls, groups, focus rings, and separators.
-
 ## Installation
 
 <V2Installation name="toolbar" />
@@ -60,7 +58,5 @@ All six parts accept refs, `render`, and state-based classes and styles. Use `da
 Create one controller with `useState(Toolbar.createToolbarController)` and pass it to Root. Calling `focus()` returns to the item focused last, or the first item initially. The demo's Focus toolbar button uses it.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/toolbar.tsx" />

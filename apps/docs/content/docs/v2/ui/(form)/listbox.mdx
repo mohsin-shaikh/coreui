@@ -5,8 +5,6 @@ description: Choose one or several options from an always-visible list.
 
 <ComponentPreview name="v2-listbox-demo" />
 
-Listbox in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/listbox) for selection, focus, keyboard navigation, typeahead, and native form integration. CoreUI supplies the list surface, option states, group labels, and checkmarks.
-
 ## Installation
 
 <V2Installation name="listbox" />
@@ -69,7 +67,5 @@ All seven parts accept refs, `render`, and state-based classes and styles. Root 
 `createListboxController` is re-exported for `setValue`, `clear`, `selectAll`, `highlight`, and `focus`. Changes use the same callbacks and cancellation rules as user selection. `Indicator` accepts custom children and `keepMounted` when you want to style its unselected state.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/listbox.tsx" />

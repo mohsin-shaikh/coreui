@@ -7,7 +7,7 @@ description: Display dated events with status markers and keyboard navigation.
 
 Tab into a timeline and use arrow keys to move between events. The order journey runs vertically; the release milestones run horizontally and scroll on narrow screens. **Jump to delivery update** focuses the current delivery event.
 
-Timeline in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/timeline) for list semantics, event names, status, keyboard focus, and feed behavior. CoreUI supplies the event spacing, markers, connectors, and typography. The SDK currently marks this API as experimental.
+The SDK currently marks this API as experimental.
 
 ## Installation
 
@@ -71,7 +71,5 @@ Set `feed` on Root for a feed of articles. The SDK supplies each article's posit
 All seven parts forward refs, `render`, and state-based classes and styles. Root state includes orientation, feed, and busy. Item and its parts expose orientation and status. The SDK provides `--timeline-count` on Root and `--timeline-index` on each item when mounted, together with first and last attributes for dynamic collections.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/timeline.tsx" />

@@ -5,8 +5,6 @@ description: Choose a star rating or display a read-only average.
 
 <ComponentPreview name="v2-rating-demo" />
 
-Rating in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/rating) for selection, hover previews, keyboard navigation, and form values. CoreUI supplies the star icons, partial fill, and focus rings.
-
 ## Installation
 
 <V2Installation name="rating" />
@@ -52,7 +50,5 @@ Add `name` to submit the selected score as a single form value. `required` block
 `getValueLabel` also names the individual scores, and `max` changes the number of stars. Both parts support `render`, refs, and state-based classes. An item's children function receives its `fill`, `checked`, and `highlighted` state for custom content. Call `details.cancel()` inside `onValueChange` to reject a change.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/rating.tsx" />

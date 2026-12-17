@@ -7,8 +7,6 @@ description: Search commands, run actions, and navigate nested command pages.
 
 Click **Open command menu** to open the palette. Running an action closes it and returns focus to the opening button. Close it with the top-right close icon or Escape; opening it again starts with an empty search on the first page.
 
-Command in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/command) for filtering, keyboard navigation, shortcuts, action execution, and nested pages. CoreUI supplies the search frame, command surface, groups, match styling, and shortcut hints.
-
 ## Installation
 
 <V2Installation name="command" />
@@ -85,7 +83,5 @@ Command itself handles search and actions; it submits no selected form value. Us
 Styled SDK parts forward refs, `render`, and state-based classes and styles. InputGroup takes native div props and refs. ItemIcon hides decorative icons from assistive technology and supports `mirror` for directional icons in right-to-left layouts. Shortcut formats its inherited item shortcut or an explicit `shortcut`, and accepts custom children. Page is the SDK's render helper.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/command.tsx" />

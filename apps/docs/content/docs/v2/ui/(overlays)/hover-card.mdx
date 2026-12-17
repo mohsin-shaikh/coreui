@@ -7,8 +7,6 @@ description: Preview a link on hover or keyboard focus while preserving navigati
 
 Hover or focus **CoreUI v2** to preview the documentation. Clicking the link opens its destination. The second link demonstrates disabling the preview while keeping navigation available.
 
-Hover Card in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/hover-card) for hover delays, keyboard focus, dismissal, and positioning. CoreUI supplies the link, preview surface, and optional arrow styles.
-
 ## Installation
 
 <V2Installation name="hover-card" />
@@ -67,7 +65,5 @@ For one card shared by several links, pass the controller and a `payload` to eac
 Trigger, Content, and Arrow forward refs, `render`, and state-based classes and styles. They expose `data-open` and `data-closed`; Content and Arrow also expose placement attributes. Content uses the SDK's transform origin and enter/exit states, with reduced-motion support. The named trigger link identifies its preview to agents, which can open or close it through the SDK's actions.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/hover-card.tsx" />

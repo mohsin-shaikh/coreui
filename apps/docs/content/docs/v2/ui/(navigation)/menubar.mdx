@@ -7,8 +7,6 @@ description: Navigate application menus with one tab stop, arrow keys, and neste
 
 Use File and Edit for document actions, or View for checkbox settings and appearance choices. Share demonstrates an unavailable menu. Actions in this demo update the result below the bar.
 
-Menubar in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/menubar) to connect Menu triggers, keyboard navigation, focus, and dismissal. CoreUI supplies the bar, triggers, popups, items, and indicators.
-
 ## Installation
 
 <V2Installation name="menubar" />
@@ -93,7 +91,5 @@ Menus inside a menubar use the popover presentation. Content defaults to an 8 px
 Styled parts forward refs, `render`, and state-based classes and styles. Root follows `data-orientation`, `data-disabled`, and `data-open`. Triggers and items show their SDK states; focused controls have visible rings. Content and SubContent support generic payload state and reduced-motion transitions. ItemIndicator accepts custom children, and SubTrigger preserves render-function children alongside its chevron. RadioGroup preserves typed string values.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/menubar.tsx" />

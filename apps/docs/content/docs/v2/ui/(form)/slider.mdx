@@ -5,8 +5,6 @@ description: Adjust a number along a track.
 
 <ComponentPreview name="v2-slider-demo" />
 
-Slider in v2 uses [UI SDK](https://ui-sdk.dev) for the thumb, keyboard, and form value. CoreUI supplies the track and the thumb.
-
 ## Installation
 
 <V2Installation name="slider" />
@@ -61,7 +59,5 @@ Focus a thumb to move it. Arrow keys move it one `step`, swapped for Left and Ri
 Use `defaultValue`, or `value` with `onValueChange(value, details)` to control it. `onValueCommit` runs once a drag or key press ends, which suits saving. `format` takes `Intl.NumberFormat` options for what screen readers hear, like a percent or a currency. Give `Root` a `name` to submit the value with a form.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/slider.tsx" />

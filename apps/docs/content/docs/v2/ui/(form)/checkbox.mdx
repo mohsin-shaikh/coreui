@@ -5,8 +5,6 @@ description: Choose or clear an option.
 
 <ComponentPreview name="v2-checkbox-demo" />
 
-Checkbox in v2 uses [UI SDK](https://ui-sdk.dev) for the checked state, keyboard, and form value. CoreUI supplies the box and the mark.
-
 ## Installation
 
 <V2Installation name="checkbox" />
@@ -45,7 +43,5 @@ Wrap the checkbox and its text in a label. The label names the option and stays 
 `Group` keeps one list of checked values. Give each checkbox a `value`, and name the group with `aria-labelledby` or `aria-label`. A checkbox with `parent` checks or clears the whole group and shows a mixed state when only some are checked. Pass `allValues` so it renders right on the server.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/checkbox.tsx" />

@@ -5,8 +5,6 @@ description: Show and hide sections of content from their headings.
 
 <ComponentPreview name="v2-accordion-demo" />
 
-Accordion in v2 uses [UI SDK](https://ui-sdk.dev) for opening one section at a time. CoreUI supplies the cards, the icons, and the plus that becomes a minus.
-
 ## Installation
 
 <V2Installation name="accordion" />
@@ -64,7 +62,5 @@ Use `defaultValue` with the values that start open, or `value` with `onValueChan
 Set `hiddenUntilFound` on `Root` to keep closed panels in the page as `hidden="until-found"`. The browser's find in page can then match their text and open the item. Tab moves between triggers, and Enter or Space opens and closes a panel.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/accordion.tsx" />

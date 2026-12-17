@@ -7,8 +7,6 @@ description: Choose a color using an area, channel sliders, text input, and pres
 
 Adjust the brand color, opacity, or preset, then save or reset the form. The text input accepts CSS colors. Saving only updates the demo.
 
-Color Picker uses the **experimental** [UI SDK Color Picker](https://ui-sdk.dev/docs/react/components/color-picker) API in the installed beta release. CoreUI supplies the area, thumbs, tracks, swatches, and input styles. The experimental API may change.
-
 ## Installation
 
 <V2Installation name="color-picker" />
@@ -92,7 +90,5 @@ The canvas paints the area pixel by pixel. `gamut` defaults to sRGB, accepts `"p
 All eleven parts forward refs, `render`, and state-based class and style callbacks. Optional children and custom thumbs are preserved. `Color`, `ColorChannel`, `ColorFormat`, `ColorGamut`, `ColorPickerSpace`, and `ColorPickerController` are re-exported. The underlying API remains experimental in this SDK release.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/color-picker.tsx" />

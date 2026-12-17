@@ -7,8 +7,6 @@ description: Edit text and atomic tokens in a multiline message field.
 
 Mix ordinary text with file and mention chips. The demo starts with a file and a person: type `@` to add another person, remove chips with the small cross or Backspace, and preview the readable message. Preview stays on this page.
 
-CoreUI styles the installed [UI SDK Token Input](https://ui-sdk.dev/docs/react/components/token-input) editor and token parts. The SDK owns the contenteditable DOM, selection, serialization, undo history, and keyboard handling.
-
 ## Installation
 
 <V2Installation name="token-input" />
@@ -95,7 +93,5 @@ Create a stable `createTokenInputController()` and pass it to Root. It exposes `
 Editor, Token, and TokenRemove forward refs, SDK `render`, functional `className`/`style`, and native attributes. Token supports functional children with its token and selection state. Root forwards SDK options, children, and `renderToken`. State styles include empty, disabled, read-only, selected, pending, and unresolved tokens; pending animation respects reduced motion. Native caret movement, clipboard behavior, IME input, and popup placement should also be tested in your browser.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/token-input.tsx" />

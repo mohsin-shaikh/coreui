@@ -7,8 +7,6 @@ description: Suggest mentions and commands at the text caret.
 
 Type `@` to find a person or `/` to insert a writing template. The list filters as you type. Choose with the keyboard or pointer; templates insert text locally and do not execute commands.
 
-CoreUI styles [UI SDK Trigger Menu](https://ui-sdk.dev/docs/react/components/trigger-menu), including its caret popup, data-rendered suggestions, groups, loading/empty states, and argument hints.
-
 ## Installation
 
 <V2Installation name="trigger-menu" />
@@ -84,7 +82,5 @@ Content supports `side`, `align`, offsets, collision padding, `anchor`, `contain
 All styled parts forward refs, `render`, functional `className`/`style`, and SDK/native attributes. Content, List, Empty, Status, and Hint preserve functional children. Root forwards generic SDK options and children. ItemIcon is decorative and supports the SDK `mirror` option. Status defaults to visually hidden, and Hint is noninteractive ghost text.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/trigger-menu.tsx" />

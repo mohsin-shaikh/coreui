@@ -5,8 +5,6 @@ description: Choose one option from a short list.
 
 <ComponentPreview name="v2-radio-demo" />
 
-Radio in v2 uses [UI SDK](https://ui-sdk.dev) for the group, arrow keys, and form value. CoreUI supplies the ring and the center.
-
 ## Installation
 
 <V2Installation name="radio" />
@@ -55,7 +53,5 @@ The group is one tab stop. Tab enters on the checked radio, or the first enabled
 Use `defaultValue`, or `value` with `onValueChange(value, details)` to control it. Give the group a `name` to submit the checked value with a form, and `required` to block an empty submission. `disabled` on the group or an item stops changes; `readOnly` keeps the radios focusable and the value submitted.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/radio.tsx" />

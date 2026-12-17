@@ -5,8 +5,6 @@ description: Separate content groups with horizontal, vertical, or decorative li
 
 <ComponentPreview name="v2-divider-demo" />
 
-Divider in v2 uses [UI SDK's Separator](https://ui-sdk.dev/docs/react/components/separator) for the role and orientation. CoreUI supplies the thin line and layout styles.
-
 ## Installation
 
 <V2Installation name="divider" />
@@ -62,7 +60,5 @@ For a text divider, use [`Label`](#examples), or place a label between two decor
 Use `render={<hr />}` for another element. The part supplies its role, orientation, handlers, and ref. Both string and state-based `className` props work; a state callback receives `orientation`. Style the two layouts with `data-orientation` rather than a generated ID.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/divider.tsx" />

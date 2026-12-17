@@ -5,8 +5,6 @@ description: Move between result pages with numbered links and navigation contro
 
 <ComponentPreview name="v2-pagination-demo" />
 
-Pagination in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/pagination) for page state, ranges, focus, and navigation. CoreUI supplies the compact buttons, current-page outline, and focus rings.
-
 ## Installation
 
 <V2Installation name="pagination" />
@@ -54,7 +52,5 @@ import Link from 'next/link';
 Set `getHref` on the root when using router links, and keep the controlled `page` synchronized with your route. Call `details.cancel()` in `onPageChange` to reject a page change and stop its navigation.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/pagination.tsx" />

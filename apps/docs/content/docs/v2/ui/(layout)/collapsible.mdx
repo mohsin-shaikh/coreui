@@ -5,8 +5,6 @@ description: Expand a single panel with keyboard support and optional preserved 
 
 <ComponentPreview name="v2-collapsible-demo" />
 
-Collapsible in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/collapsible) for open state, keyboard behavior, focus recovery, and mounting. CoreUI supplies the card, trigger, arrow, and height transition.
-
 ## Installation
 
 <V2Installation name="collapsible" />
@@ -60,7 +58,5 @@ Create a `createCollapsibleController()` once and pass it to the root's `control
 `Root`, `Trigger`, and `Panel` support `render`, refs, and state-based classes. Their state includes `open` and `disabled`. Use [Accordion](/docs/v2/ui/accordion) when several related panels should share navigation or selection behavior.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/collapsible.tsx" />

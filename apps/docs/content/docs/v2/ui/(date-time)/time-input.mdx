@@ -7,8 +7,6 @@ description: Enter a time in accessible segments, with 12-hour or 24-hour clocks
 
 Edit the meeting time, then save or reset the form. It accepts times from 9:00 AM to 5:00 PM. The second example uses a 24-hour clock with seconds. Saving only updates this demo.
 
-Time Input in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/time-input) for segmented editing, locale formatting, keyboard navigation, validation, and form integration. CoreUI supplies the field box and segment styles.
-
 ## Installation
 
 <V2Installation name="time-input" />
@@ -89,7 +87,5 @@ Root and Segment preserve refs, `render`, and state-based class and style callba
 `TimeInputController`, `TimeInputGranularity`, `TimeInputSegmentData`, `TimeInputSegmentType`, and `HourCycle` are re-exported.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/time-input.tsx" />

@@ -7,8 +7,6 @@ description: Site navigation with disclosure panels, native links, and keyboard 
 
 Open Guides or Components by clicking or hovering, then follow a documentation link. Overview marks the current page; Resources demonstrates a disabled trigger. Links navigate to the actual V1 and V2 documentation.
 
-Navigation Menu uses [UI SDK](https://ui-sdk.dev/docs/react/components/navigation-menu) for disclosure behavior, hover delays, keyboard navigation, focus, and popup placement. CoreUI supplies the triggers, links, indicator, and shared viewport styling.
-
 ## Installation
 
 <V2Installation name="navigation-menu" />
@@ -77,7 +75,5 @@ Content accepts `keepMounted` to retain hidden panels in the DOM, and `hiddenUnt
 All nine parts forward refs, `render`, and state-based class and style callbacks. Customize Link children and Content layouts while preserving supplied roles, references, and handlers. Popup sizing, viewport collision handling, and pointer travel remain manual browser checks.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/navigation-menu.tsx" />

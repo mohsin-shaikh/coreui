@@ -5,8 +5,6 @@ description: Ask for confirmation with clear choices, focus management, and opti
 
 <ComponentPreview name="v2-alert-dialog-demo" />
 
-Alert Dialog in v2 uses [UI SDK](https://ui-sdk.dev/docs/react/components/alert-dialog) for modal focus, dismissal, return values, and async confirmation. CoreUI supplies the backdrop, dialog surface, typography, and action styles.
-
 ## Installation
 
 <V2Installation name="alert-dialog" />
@@ -79,7 +77,5 @@ Use `defaultOpen`, or `open` with `onOpenChange` for controlled state. Call `det
 `createAlertDialogController` is re-exported for opening, closing, payloads, and focus. `createConfirm` supplies a confirmation function with its own controller for questions started elsewhere in the app. These helpers use UI SDK's lifecycle and return-value rules.
 
 ## Data attributes
-
-Style each part by its `data-slot` and the state attributes below. They come from the installed UI SDK docs, so they stay in step with the version you use.
 
 <DataAttributes src="@coreui/ui/src/alert-dialog.tsx" />
